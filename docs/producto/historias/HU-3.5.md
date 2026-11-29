@@ -1,6 +1,6 @@
 # HU-3.5 · Verificación para otros sistemas
 
-**Dueño: por asignar · Funcional · Verificabilidad internacional · Prioridad Alta · 3 pts · Sprint por planificar**
+**Dueño: Aldo Bovell · Funcional · Verificabilidad internacional · Prioridad Alta · 3 pts · Sprint 9**
 
 ## Redacción
 
@@ -26,19 +26,20 @@ Se abre `/api/verificar/{código}` con el código de una credencial y aparece el
 
 - Reutiliza `VerificacionService.consultar`: lo que la verificación pública decide (formato del código, solo APROBADOS, enmascarado) lo decide igual la API.
 - La ruta nueva se declara pública en `SecurityConfig` (`permitAll()` antes de `anyRequest()`).
-- Cuando [HU-3.2](HU-3.2.md) (revocado y sustituido) y [HU-2.8](HU-2.8.md) (huella de integridad) entren a main, cada una agrega su dato a la respuesta de la API.
+- Cuando [HU-3.2](HU-3.2.md) (revocado y sustituido) entre a main, agrega su estado a la respuesta de la API. Con [HU-2.8](HU-2.8.md) (huella de integridad) hay un acuerdo (ver Dependencias).
 
 ## Dependencias
 
 - Necesita la verificación pública ([HU-3.1](HU-3.1.md)), ya completa.
-- Comparte `VerificacionService` con [HU-4.12](HU-4.12.md) (que cuenta las verificaciones): archivo compartido, no dependencia; quien fusione después trae main.
+- Comparte `VerificacionService` con [HU-4.12](HU-4.12.md) (que cuenta las verificaciones) y con [HU-2.8](HU-2.8.md): archivo compartido, no dependencia; quien fusione después trae main.
+- **Acuerdo entre [HU-2.8](HU-2.8.md) y [HU-3.5](HU-3.5.md)** (planificación del Sprint 9), para que la API y la página de verificación digan lo mismo: cuando las dos estén en main, la respuesta 200 de `/api/verificar/{código}` incluye `huella` (los 64 caracteres en minúsculas, sin espacios), y un título cuya huella no coincide responde 409 con `{"valido":false,"mensaje":"No coincide con la emisión · Does not match the issued record"}`, sin los datos del título. El 409 le permite al otro sistema distinguir «no existe» de «existe, pero sus datos cambiaron». Lo agrega, con su prueba, quien fusione segundo.
 
 ## Tareas
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-3.5.1 | Ruta `/api/verificar/{código}`, respuesta JSON con las fechas en formato ISO, encabezados y regla pública en `SecurityConfig` (CA1 a CA5). | — | — |
-| T-3.5.2 | Pruebas con MockMvc (CA1 a CA6), documentación en `docs/tecnico/` (CA7) y evidencia: captura del JSON y del 404 en el navegador. | — | — |
+| T-3.5.1 | Ruta `/api/verificar/{código}`, respuesta JSON con las fechas en formato ISO, encabezados y regla pública en `SecurityConfig` (CA1 a CA5). | Aldo Bovell | — |
+| T-3.5.2 | Pruebas con MockMvc (CA1 a CA6), documentación en `docs/tecnico/` (CA7) y evidencia: captura del JSON y del 404 en el navegador. | Aldo Bovell | — |
 
 ## Estado
 

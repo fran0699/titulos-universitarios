@@ -1,6 +1,6 @@
 # HU-2.8 · Huella de integridad
 
-**Dueño: por asignar · Funcional · Precisión / Verificabilidad internacional · Prioridad Alta · 3 pts (antes 2) · Sprint por planificar**
+**Dueño: Maria Gonzalez · Funcional · Precisión / Verificabilidad internacional · Prioridad Alta · 3 pts (antes 2) · Sprint 9**
 
 ## Redacción
 
@@ -65,14 +65,17 @@ Una huella SHA-256 es un código de 64 caracteres que se calcula a partir de un 
 - Necesita la credencial con QR ([HU-2.5](HU-2.5.md)) y la verificación pública ([HU-3.1](HU-3.1.md)), ya completas.
 - Comparte la página de resultado de la verificación con [HU-3.2](HU-3.2.md), que agrega los estados revocado y sustituido. Para la planificación: las dos al mismo responsable o en sprints distintos, porque cambian los mismos estados.
 - No necesita cambios manuales en la base de datos: `ddl-auto=update` agrega la columna nueva.
+- **Acuerdo entre [HU-2.8](HU-2.8.md) y [HU-3.5](HU-3.5.md)** (planificación del Sprint 9), para que la API y la página de verificación digan lo mismo: cuando las dos estén en main, la respuesta 200 de `/api/verificar/{código}` incluye `huella` (los 64 caracteres en minúsculas, sin espacios), y un título cuya huella no coincide responde 409 con `{"valido":false,"mensaje":"No coincide con la emisión · Does not match the issued record"}`, sin los datos del título. El 409 le permite al otro sistema distinguir «no existe» de «existe, pero sus datos cambiaron». Lo agrega, con su prueba, quien fusione segundo.
+- **Acuerdo entre [HU-2.8](HU-2.8.md) y [HU-4.12](HU-4.12.md)** (planificación del Sprint 9): una verificación cuya huella no coincide se cuenta en `titulos_verificaciones_total` con `resultado="no_coincide"` y no suma hojas. Lo agrega, con su prueba, quien fusione segundo.
+- Comparte `VerificacionService` con [HU-3.5](HU-3.5.md) y [HU-4.12](HU-4.12.md), y `CredencialPdfService` con HU-4.12: archivos compartidos, no dependencias; quien fusione después trae main.
 
 ## Tareas
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-2.8.1 | Cálculo de la huella con el texto de las reglas de negocio; se guarda al aprobar (columna `huella_integridad`); los aprobados sin huella la reciben al iniciar la aplicación. Pruebas de CA1, CA5 y CA6. | — | — |
-| T-2.8.2 | La credencial imprime la huella. Prueba que lee el PDF (CA2 y CA7). | — | — |
-| T-2.8.3 | La verificación muestra la huella y el estado «No coincide con la emisión». Pruebas de integración (CA3, CA4 y CA7); evidencia: la credencial y la verificación en los dos estados (para el segundo, cambiar el nombre del graduado en pgAdmin). | — | — |
+| T-2.8.1 | Cálculo de la huella con el texto de las reglas de negocio; se guarda al aprobar (columna `huella_integridad`); los aprobados sin huella la reciben al iniciar la aplicación. Pruebas de CA1, CA5 y CA6. | Maria Gonzalez | — |
+| T-2.8.2 | La credencial imprime la huella. Prueba que lee el PDF (CA2 y CA7). | Maria Gonzalez | — |
+| T-2.8.3 | La verificación muestra la huella y el estado «No coincide con la emisión». Pruebas de integración (CA3, CA4 y CA7); evidencia: la credencial y la verificación en los dos estados (para el segundo, cambiar el nombre del graduado en pgAdmin). | Maria Gonzalez | — |
 
 ## Estado
 
