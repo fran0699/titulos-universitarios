@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.Optional;
 
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -32,12 +33,15 @@ class VerificacionServiceTest {
     private TituloRepository tituloRepository;
 
     private VerificacionService servicio;
+    private SimpleMeterRegistry registro;
 
     @BeforeEach
     void crearServicio() {
         // 26/10/2026 19:35 UTC = 14:35 en Panama (UTC-5).
         Clock reloj = Clock.fixed(Instant.parse("2026-10-26T19:35:00Z"), ZoneOffset.UTC);
-        servicio = new VerificacionService(tituloRepository, reloj, "Institucion de Prueba");
+        registro = new SimpleMeterRegistry();
+        servicio = new VerificacionService(tituloRepository, reloj, "Institucion de Prueba",
+                new IndicadorEcologico(registro, 1, 2));
     }
 
     private Titulo titulo(EstadoTitulo estado) {
@@ -159,5 +163,40 @@ class VerificacionServiceTest {
         sinFecha.setGraduado(new Graduado(TipoDocumento.CEDULA, "8-123-4567", "Ana Perez"));
         when(tituloRepository.findByIdentificador(CODIGO)).thenReturn(Optional.of(sinFecha));
         assertTrue(servicio.consultar(CODIGO).isEmpty());
+    }
+
+    // T-4.12.2 (HU-4.12, CA2 y CA3): la consulta valida se cuenta y suma 2 hojas.
+    @Test
+    void consultar_cuentaLaVerificacionValidaYSusHojas() {
+        Titulo titulo = titulo(EstadoTitulo.APROBADO);
+        titulo.setNombreGraduado("Ana Perez");
+        titulo.setNombreTitulo("Licenciatura en Ingenieria de Software");
+        titulo.setFechaRevision(LocalDateTime.of(2026, 10, 10, 9, 0));
+        titulo.setGraduado(new Graduado(TipoDocumento.CEDULA, "8-123-4567", "Ana Perez"));
+        when(tituloRepository.findByIdentificador(CODIGO)).thenReturn(Optional.of(titulo));
+
+        assertTrue(servicio.consultar(CODIGO).isPresent());
+        assertEquals(1, contarVerificaciones("valida"));
+        assertEquals(0, contarVerificaciones("no_encontrada"));
+        assertEquals(2, registro.get(IndicadorEcologico.HOJAS).counter().count());
+    }
+
+    // T-4.12.2 (HU-4.12, CA2 y CA3): un codigo inexistente o invalido se cuenta sin hojas.
+    @Test
+    void consultar_codigoInexistenteOInvalido_cuentaComoNoEncontradaSinHojas() {
+        when(tituloRepository.findByIdentificador(CODIGO)).thenReturn(Optional.empty());
+
+        assertTrue(servicio.consultar(CODIGO).isEmpty());
+        assertTrue(servicio.consultar("no-es-un-uuid").isEmpty());
+        assertEquals(2, contarVerificaciones("no_encontrada"));
+        assertEquals(0, contarVerificaciones("valida"));
+        assertEquals(0, registro.get(IndicadorEcologico.HOJAS).counter().count());
+    }
+
+    private double contarVerificaciones(String resultado) {
+        return registro.get(IndicadorEcologico.VERIFICACIONES)
+                .tag(IndicadorEcologico.RESULTADO, resultado)
+                .counter()
+                .count();
     }
 }
