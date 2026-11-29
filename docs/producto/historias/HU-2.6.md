@@ -1,6 +1,6 @@
 # HU-2.6 · Detalle del título
 
-**Dueño: por asignar · Funcional · Precisión · Prioridad Alta · 3 pts · Sprint por planificar**
+**Dueño: Carolina Rodriguez · Funcional · Precisión · Prioridad Alta · 3 pts · Sprint 9**
 
 ## Redacción
 
@@ -17,7 +17,7 @@
 1. **CA1.** `/titulos/{id}` muestra, para el registrador y el aprobador: nombre del graduado, estado con texto e icono, tipo y número de documento completo, título, fecha de registro, revisado por y fecha de revisión («—» si está pendiente) e identificador («—» si no está aprobado).
 2. **CA2.** Si el título está APROBADO, la pantalla tiene «Descargar PDF», que baja la misma credencial de HU-2.4 y HU-2.5. Si no está aprobado, el botón no aparece.
 3. **CA3.** La pantalla muestra el historial del título (registro, aprobación o rechazo) con fecha y hora, acción, usuario y detalle, del más antiguo al más reciente.
-4. **CA4.** Si el título está PENDIENTE, el aprobador ve «Aprobar» y «Rechazar» (formularios POST con CSRF); al usarlos vuelve al detalle, con el mensaje de éxito y el estado nuevo. El registrador no ve esos botones, y si envía el formulario igual, el servidor lo rechaza.
+4. **CA4.** Si el título está PENDIENTE, el aprobador ve «Aprobar» y «Rechazar». «Aprobar» es un formulario POST con CSRF y vuelve al detalle, con el mensaje de éxito y el estado nuevo. «Rechazar» lleva a la página de confirmación de [HU-2.7](HU-2.7.md), que termina en la bandeja como hoy. El registrador no ve esos botones, y si envía el formulario igual, el servidor lo rechaza.
 5. **CA5.** Se llega al detalle desde «Ver» en la lista de títulos (P2) y en la bandeja de revisión (P4), desde «Título afectado» en la auditoría (P6) y desde el aviso de título duplicado al registrar (P3).
 6. **CA6.** En la lista de títulos (P2), la columna «Credencial» se reemplaza por «Ver»: la credencial se descarga desde el detalle, como dice la guía.
 7. **CA7.** Si el título no existe o el número de la dirección no es válido, se vuelve a la lista de títulos con el mensaje «El título solicitado no existe», sin la «Whitelabel Error Page».
@@ -27,7 +27,7 @@
 
 - El botón para copiar el identificador: necesita JavaScript, que el proyecto todavía no usa. El identificador se puede seleccionar y copiar a mano.
 - La vista del QR en la pantalla: necesita una dirección que devuelva la imagen. El QR ya está en la credencial.
-- «Revocar» y «Sustituir» llegan con [HU-3.2](HU-3.2.md), y la confirmación antes de rechazar, con [HU-2.7](HU-2.7.md).
+- «Revocar» y «Sustituir» llegan con [HU-3.2](HU-3.2.md).
 
 Los dos primeros siguen en la guía como diseño objetivo y se anotan en su tabla de estado.
 
@@ -35,7 +35,7 @@ Los dos primeros siguen en la guía como diseño objetivo y se anotan en su tabl
 
 - Los dos roles ven el detalle completo, con el documento sin enmascarar: es una pantalla interna.
 - Las acciones dependen del rol y del estado: solo el APROBADOR aprueba o rechaza, y solo un título PENDIENTE.
-- Después de aprobar o rechazar, la vuelta es a la bandeja o al detalle, según desde dónde se hizo. Es un valor fijo de la aplicación, nunca una dirección que llegue en el formulario (así nadie puede usar el formulario para mandar al usuario a otro sitio).
+- Después de aprobar, la vuelta es a la bandeja o al detalle, según desde dónde se hizo. Es un valor fijo de la aplicación, nunca una dirección que llegue en el formulario (así nadie puede usar el formulario para mandar al usuario a otro sitio). Rechazar pasa siempre por la página de confirmación de [HU-2.7](HU-2.7.md), que termina en la bandeja.
 - El historial es de solo lectura y sale del registro de auditoría ([HU-3.3](HU-3.3.md)).
 
 ## Validaciones
@@ -66,7 +66,8 @@ Los dos primeros siguen en la guía como diseño objetivo y se anotan en su tabl
 ## Dependencias
 
 - Usa la credencial (HU-2.4 y HU-2.5) y el registro de auditoría (HU-3.3 y HU-3.4), ya completos.
-- [HU-3.2](HU-3.2.md) (revocar y sustituir) y [HU-2.7](HU-2.7.md) (confirmación) agregan botones a esta pantalla. Para la planificación: esta historia primero; las otras dos, al mismo responsable o en un sprint posterior.
+- Usa la página de confirmación de [HU-2.7](HU-2.7.md), ya completa, para «Rechazar» (CA4; ajuste de la planificación del Sprint 9, porque HU-2.7 entró a main antes que esta historia).
+- [HU-3.2](HU-3.2.md) (revocar y sustituir) agrega botones a esta pantalla: va en un sprint posterior.
 - Comparte con HU-1.8 la plantilla de la lista de títulos (ver Riesgos).
 - El enlace desde el aviso de duplicado (P3) cambia el registro de títulos, que también cambia [HU-1.11](HU-1.11.md) (el programa sale del catálogo). Para la planificación: al mismo responsable o en sprints distintos.
 
@@ -74,9 +75,9 @@ Los dos primeros siguen en la guía como diseño objetivo y se anotan en su tabl
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-2.6.1 | Pantalla de detalle con sus datos, la descarga de la credencial y el historial; título inexistente (CA1 a CA3, CA7 y CA8). | — | — |
-| T-2.6.2 | «Aprobar» y «Rechazar» en el detalle, con la vuelta según el origen (CA4). | — | — |
-| T-2.6.3 | Enlaces al detalle desde P2, P4, P6 y P3, y «Ver» en lugar de «Credencial» en P2 (CA5 y CA6). Pruebas, evidencia (capturas del detalle pendiente y aprobado con cada rol) y la fila de P5 en la tabla de estado de la guía. | — | — |
+| T-2.6.1 | Pantalla de detalle con sus datos, la descarga de la credencial y el historial; título inexistente (CA1 a CA3, CA7 y CA8). | Carolina Rodriguez | — |
+| T-2.6.2 | «Aprobar» en el detalle, con la vuelta según el origen, y «Rechazar» hacia la página de confirmación de HU-2.7 (CA4). | Carolina Rodriguez | — |
+| T-2.6.3 | Enlaces al detalle desde P2, P4, P6 y P3, y «Ver» en lugar de «Credencial» en P2 (CA5 y CA6). Pruebas, evidencia (capturas del detalle pendiente y aprobado con cada rol) y la fila de P5 en la tabla de estado de la guía. | Carolina Rodriguez | — |
 
 ## Estado
 

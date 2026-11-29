@@ -1,6 +1,6 @@
 # HU-4.6 · Modo demostración y usuarios iniciales
 
-**Dueño: por asignar · Entorno · Seguridad · Prioridad Alta · 3 pts (antes 2) · Sprint por planificar**
+**Dueño: Marleni Barria · Entorno · Seguridad · Prioridad Alta · 3 pts (antes 2) · Sprint 9**
 
 ## Redacción
 
@@ -65,8 +65,8 @@
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-4.6.1 | Usuarios: los de prueba solo con el perfil `demo` (y su eliminación sin él) y los iniciales por variables de entorno, con sus advertencias. Pruebas con y sin el perfil (CA1, CA2, CA4 a CA6). | — | — |
-| T-4.6.2 | Franja y botones en la página de inicio de sesión (CA3); README (CA7) y «Acción requerida para el equipo» en el PR. Evidencia: capturas de la página con y sin el perfil, y del log sin las variables. | — | — |
+| T-4.6.1 | Usuarios: los de prueba solo con el perfil `demo` (y su eliminación sin él) y los iniciales por variables de entorno, con sus advertencias. Pruebas con y sin el perfil (CA1, CA2, CA4 a CA6). | Marleni Barria | — |
+| T-4.6.2 | Franja y botones en la página de inicio de sesión (CA3); README (CA7) y «Acción requerida para el equipo» en el PR. Evidencia: capturas de la página con y sin el perfil, y del log sin las variables. | Marleni Barria | — |
 
 ## Estado
 
