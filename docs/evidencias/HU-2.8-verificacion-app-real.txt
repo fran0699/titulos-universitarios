@@ -17,4 +17,4 @@ Flujo y resultado:
 
 Criterios comprobados en la aplicacion real: CA1, CA3, CA4, CA5 y CA6.
 No cubierto aqui: la credencial PDF descargada desde la aplicacion (CA2); su evidencia es HU-2.8-credencial-huella.png/pdf, generada con las pruebas.
-Pendiente de un entorno con PostgreSQL: repetir el paso 4 en pgAdmin, si el grupo lo exige. Las capturas de pantalla se vieron en el navegador de la aplicacion y no se guardaron como imagenes en el repositorio.
+Pendiente de un entorno con PostgreSQL: repetir el paso 4 en pgAdmin, si el grupo lo exige. Captura de la verificacion valida (paso 7, despues del reinicio): HU-2.8-verificacion-valida-real.png. Falta la captura del estado "No coincide" (paso 5) y la de la credencial descargada.
