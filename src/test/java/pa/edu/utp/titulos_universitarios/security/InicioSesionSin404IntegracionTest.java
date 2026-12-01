@@ -54,7 +54,7 @@ class InicioSesionSin404IntegracionTest {
         MockHttpSession navegador = new MockHttpSession();
         pedirSinSesion(navegador, ARCHIVO_DE_CHROME, ACEPTA_CUALQUIERA);
 
-        iniciarSesion(navegador, "registrador1")
+        iniciarSesion(navegador, "registrador_test", "PruebaRegistrador123")
                 .andExpect(redirectedUrl("/"));
 
         // "/" lleva a la lista de títulos (HomeController).
@@ -69,7 +69,7 @@ class InicioSesionSin404IntegracionTest {
         pedirSinSesion(navegador, "/titulos/pendientes", ACEPTA_PAGINA);
         pedirSinSesion(navegador, ARCHIVO_DE_CHROME, ACEPTA_CUALQUIERA);
 
-        iniciarSesion(navegador, "aprobador1")
+        iniciarSesion(navegador, "aprobador_test", "PruebaAprobador123")
                 .andExpect(header().string("Location", containsString("/titulos/pendientes")));
     }
 
@@ -79,7 +79,7 @@ class InicioSesionSin404IntegracionTest {
         MockHttpSession navegador = new MockHttpSession();
         pedirSinSesion(navegador, "/.well-known/security.txt", ACEPTA_PAGINA);
 
-        iniciarSesion(navegador, "registrador1")
+        iniciarSesion(navegador, "registrador_test", "PruebaRegistrador123")
                 .andExpect(redirectedUrl("/"));
     }
 
@@ -90,7 +90,7 @@ class InicioSesionSin404IntegracionTest {
         MockHttpSession navegador = new MockHttpSession();
         pedirSinSesion(navegador, "/titulos", acepta);
 
-        iniciarSesion(navegador, "registrador1")
+        iniciarSesion(navegador, "registrador_test", "PruebaRegistrador123")
                 .andExpect(redirectedUrl("/"));
     }
 
@@ -100,7 +100,7 @@ class InicioSesionSin404IntegracionTest {
         MockHttpSession navegador = new MockHttpSession();
         pedirSinSesion(navegador, "/titulos/pendientes", ACEPTA_PAGINA);
 
-        iniciarSesion(navegador, "aprobador1")
+        iniciarSesion(navegador, "aprobador_test", "PruebaAprobador123")
                 .andExpect(header().string("Location", containsString("/titulos/pendientes")));
     }
 
@@ -129,12 +129,15 @@ class InicioSesionSin404IntegracionTest {
     }
 
     /** La persona inicia sesión con el formulario, en el mismo navegador. */
-    private ResultActions iniciarSesion(MockHttpSession navegador, String usuario)
-            throws Exception {
+    private ResultActions iniciarSesion(
+            MockHttpSession navegador,
+            String usuario,
+            String password) throws Exception {
+
         return mockMvc.perform(post("/login")
                 .session(navegador)
                 .param("username", usuario)
-                .param("password", "clave1234")
+                .param("password", password)
                 .with(csrf()));
     }
 }
