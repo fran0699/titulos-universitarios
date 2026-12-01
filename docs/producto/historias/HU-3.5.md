@@ -38,9 +38,9 @@ Se abre `/api/verificar/{código}` con el código de una credencial y aparece el
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-3.5.1 | Ruta `/api/verificar/{código}`, respuesta JSON con las fechas en formato ISO, encabezados y regla pública en `SecurityConfig` (CA1 a CA5). | Aldo Bovell | — |
-| T-3.5.2 | Pruebas con MockMvc (CA1 a CA6), documentación en `docs/tecnico/` (CA7) y evidencia: captura del JSON y del 404 en el navegador. | Aldo Bovell | — |
+| T-3.5.1 | Ruta `/api/verificar/{código}`, respuesta JSON con las fechas en formato ISO, encabezados y regla pública en `SecurityConfig` (CA1 a CA5). | Aldo Bovell | #60 |
+| T-3.5.2 | Pruebas con MockMvc (CA1 a CA6), documentación en `docs/tecnico/` (CA7) y evidencia: captura del JSON y del 404 en el navegador. | Aldo Bovell | #60 |
 
 ## Estado
 
-Pendiente.
+Completo (S9). PR #60. Evidencias: [JSON válido](../../evidencias/HU-3.5-json-valido.png) y [404](../../evidencias/HU-3.5-json-404.png).
