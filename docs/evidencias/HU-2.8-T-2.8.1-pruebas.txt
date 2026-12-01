@@ -16,4 +16,4 @@ Criterios de aceptacion:
 
 No cubierto por esta tarea: CA2 y CA7 (T-2.8.2) y CA3, CA4 y CA7 (T-2.8.3).
 
-Pendiente de verificar a mano: arrancar la aplicacion contra PostgreSQL con un titulo aprobado antes del cambio y comprobar en pgAdmin que la columna huella_integridad se llena (ddl-auto=update agrega la columna). No se ejecuto en este entorno: las pruebas usan la base de pruebas.
+Verificado ademas en la aplicacion real (con H2 en archivo en lugar de PostgreSQL): la huella se guarda al aprobar y, tras borrarla y reiniciar, se vuelve a calcular sola con el mismo valor. Ver HU-2.8-verificacion-app-real.txt. Pendiente solo si el grupo exige repetirlo con PostgreSQL y pgAdmin.

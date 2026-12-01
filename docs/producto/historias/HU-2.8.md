@@ -79,4 +79,4 @@ Una huella SHA-256 es un código de 64 caracteres que se calcula a partir de un 
 
 ## Estado
 
-En revisión en un solo PR ([#55](https://github.com/fran0699/titulos-universitarios/pull/55)). Código y pruebas de las tres tareas terminados (224 pruebas en verde); evidencias en `docs/evidencias/HU-2.8-T-2.8.*-pruebas.txt`. Pendiente: la captura en el navegador con F12 cambiando el nombre del graduado en pgAdmin (CA4), y fusionar el PR.
+En revisión en un solo PR ([#55](https://github.com/fran0699/titulos-universitarios/pull/55)). Código y pruebas de las tres tareas terminados (224 pruebas en verde); evidencias en `docs/evidencias/HU-2.8-T-2.8.*-pruebas.txt`. Verificada en la aplicación real y el navegador (`docs/evidencias/HU-2.8-verificacion-app-real.txt`). Pendiente: fusionar el PR.

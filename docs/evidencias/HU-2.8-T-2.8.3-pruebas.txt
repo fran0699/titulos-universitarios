@@ -18,4 +18,4 @@ Evidencias:
 - HU-2.8-verificacion-valida.html: P8 de un titulo sin cambios, con la huella.
 - HU-2.8-verificacion-no-coincide.html: P8 del mismo titulo tras cambiar el nombre del graduado.
   Ambas se generan con las pruebas (CSS incluido) y se abren en el navegador.
-- Pendiente de verificar a mano: la captura en el navegador con F12 abierto, cambiando el nombre del graduado en pgAdmin, como pide la historia. No se hizo en este entorno.
+- HU-2.8-verificacion-app-real.txt: prueba manual en la aplicacion real y el navegador (F12: 409 en la pagina de "No coincide", sin errores de recursos ni de JavaScript). El cambio de datos se hizo directo en una base H2 y no en pgAdmin con PostgreSQL, que no estaba disponible.
