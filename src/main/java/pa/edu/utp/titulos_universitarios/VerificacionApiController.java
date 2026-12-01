@@ -4,7 +4,6 @@ import java.util.Optional;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -33,7 +32,7 @@ public class VerificacionApiController {
         this.verificacionService = verificacionService;
     }
 
-    @GetMapping(value = "/{codigo}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/{codigo}", produces = "application/json;charset=UTF-8")
     public ResponseEntity<Object> verificar(@PathVariable String codigo) {
         Optional<ResultadoVerificacion> resultado =
                 verificacionService.consultar(codigo);
