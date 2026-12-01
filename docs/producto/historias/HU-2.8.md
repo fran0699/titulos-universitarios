@@ -73,10 +73,10 @@ Una huella SHA-256 es un código de 64 caracteres que se calcula a partir de un 
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-2.8.1 | Cálculo de la huella con el texto de las reglas de negocio; se guarda al aprobar (columna `huella_integridad`); los aprobados sin huella la reciben al iniciar la aplicación. Pruebas de CA1, CA5 y CA6. | Maria Gonzalez | — |
-| T-2.8.2 | La credencial imprime la huella. Prueba que lee el PDF (CA2 y CA7). | Maria Gonzalez | — |
-| T-2.8.3 | La verificación muestra la huella y el estado «No coincide con la emisión». Pruebas de integración (CA3, CA4 y CA7); evidencia: la credencial y la verificación en los dos estados (para el segundo, cambiar el nombre del graduado en pgAdmin). | Maria Gonzalez | — |
+| T-2.8.1 | Cálculo de la huella con el texto de las reglas de negocio; se guarda al aprobar (columna `huella_integridad`); los aprobados sin huella la reciben al iniciar la aplicación. Pruebas de CA1, CA5 y CA6. | Maria Gonzalez | [#55](https://github.com/fran0699/titulos-universitarios/pull/55) |
+| T-2.8.2 | La credencial imprime la huella. Prueba que lee el PDF (CA2 y CA7). | Maria Gonzalez | En revisión (rama `claude/t-2.8.2-credencial-huella`) |
+| T-2.8.3 | La verificación muestra la huella y el estado «No coincide con la emisión». Pruebas de integración (CA3, CA4 y CA7); evidencia: la credencial y la verificación en los dos estados (para el segundo, cambiar el nombre del graduado en pgAdmin). | Maria Gonzalez | En revisión (rama `claude/t-2.8.3-verificacion-huella`) |
 
 ## Estado
 
-Pendiente.
+En revisión. Código y pruebas de las tres tareas terminados (224 pruebas en verde); evidencias en `docs/evidencias/HU-2.8-T-2.8.*-pruebas.txt`. Pendiente: la captura en el navegador con F12 cambiando el nombre del graduado en pgAdmin (CA4), y fusionar los PR en orden (T-2.8.1, T-2.8.2, T-2.8.3).
