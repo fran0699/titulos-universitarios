@@ -143,6 +143,18 @@ public class VerificacionService {
         LocalDate emision = titulo.getFechaRevision().toLocalDate();
         ZonedDateTime consulta = ZonedDateTime.now(reloj).withZoneSameInstant(PANAMA);
 
+        // T-2.8.3 (HU-2.8): se recalcula la huella con los datos actuales y se
+        // compara con la guardada al aprobar. Un titulo aprobado antes de HU-2.8
+        // que aun no la tenga (la recibe al iniciar la aplicacion) no se compara.
+        String actual = HuellaIntegridad.calcular(titulo);
+        String guardada = titulo.getHuellaIntegridad();
+        if (guardada != null && !guardada.equals(actual)) {
+            return ResultadoVerificacion.noCoincide(
+                    titulo.getIdentificador(),
+                    consulta.format(FECHA_HORA_ES),
+                    consulta.format(FECHA_HORA_EN));
+        }
+
         return new ResultadoVerificacion(
                 titulo.getNombreGraduado(),
                 graduado.getTipoDocumento().getEtiqueta(),
@@ -153,6 +165,8 @@ public class VerificacionService {
                 emision.format(FECHA_EN),
                 titulo.getIdentificador(),
                 consulta.format(FECHA_HORA_ES),
-                consulta.format(FECHA_HORA_EN));
+                consulta.format(FECHA_HORA_EN),
+                HuellaIntegridad.formatear(guardada != null ? guardada : actual),
+                true);
     }
 }
