@@ -49,14 +49,17 @@ public class VerificacionService {
     private final TituloRepository tituloRepository;
     private final Clock reloj;
     private final String institucion;
+    private final IndicadorEcologico indicadorEcologico;
 
     public VerificacionService(
             TituloRepository tituloRepository,
             Clock reloj,
-            @Value("${titulos.institucion.nombre}") String institucion) {
+            @Value("${titulos.institucion.nombre}") String institucion,
+            IndicadorEcologico indicadorEcologico) {
         this.tituloRepository = tituloRepository;
         this.reloj = reloj;
         this.institucion = institucion;
+        this.indicadorEcologico = indicadorEcologico;
     }
 
     public String getInstitucion() {
@@ -122,9 +125,13 @@ public class VerificacionService {
      */
     @Transactional(readOnly = true)
     public Optional<ResultadoVerificacion> consultar(String codigo) {
-        return buscarAprobado(codigo)
+        Optional<ResultadoVerificacion> resultado = buscarAprobado(codigo)
                 .filter(VerificacionService::tieneDatosParaVerificar)
                 .map(this::aResultado);
+        // T-4.12.1 (HU-4.12): cada consulta cuenta como valida o no encontrada.
+        // Aqui se cuentan la pagina publica y la API, que usan este mismo metodo.
+        indicadorEcologico.registrarVerificacion(resultado.isPresent());
+        return resultado;
     }
 
     /**

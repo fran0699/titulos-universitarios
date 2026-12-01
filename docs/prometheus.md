@@ -63,6 +63,49 @@ Máximo en milisegundos en las últimas 2 horas:
 
 Resultados del cierre del Sprint 6: [`docs/evidencias/sprint-6-rendimiento.txt`](evidencias/sprint-6-rendimiento.txt).
 
+## Indicador de papel evitado (HU-4.12)
+
+La aplicación cuenta las credenciales PDF generadas y las verificaciones, y suma las hojas de papel que evitan. Los factores son una estimación del equipo y se cambian en `application.properties`, sin tocar el código:
+
+| Propiedad | Valor | Qué representa |
+|---|---|---|
+| `titulos.ecologico.hojas-por-credencial` | 1 | La credencial impresa que reemplaza el PDF |
+| `titulos.ecologico.hojas-por-verificacion` | 2 | La carta de solicitud y la constancia en papel que evita una verificación válida |
+
+| Métrica | Qué cuenta |
+|---|---|
+| `titulos_credenciales_emitidas_total` | Credenciales PDF generadas con éxito; cada descarga cuenta |
+| `titulos_verificaciones_total{resultado="valida"}` | Verificaciones de un título aprobado (página pública y API) |
+| `titulos_verificaciones_total{resultado="no_encontrada"}` | Verificaciones de un código inexistente, inválido o de un título no aprobado |
+| `titulos_papel_evitado_hojas_total` | Hojas evitadas: credenciales × 1 + verificaciones válidas × 2 |
+
+Ninguna métrica lleva datos personales ni códigos de verificación.
+
+Hojas evitadas en los últimos 30 días:
+
+```promql
+increase(titulos_papel_evitado_hojas_total[30d])
+```
+
+Credenciales emitidas y verificaciones por resultado en los últimos 30 días:
+
+```promql
+increase(titulos_credenciales_emitidas_total[30d])
+```
+
+```promql
+sum by (resultado) (increase(titulos_verificaciones_total[30d]))
+```
+
+- Los contadores vuelven a 0 al reiniciar la aplicación. `increase()` suma lo que subieron sin confundirse con esos reinicios, pero solo ve lo que pasó mientras Prometheus estaba encendido y puede dar decimales, porque estima en los bordes del período.
+- Para mostrarlo en vivo: consulta `titulos_papel_evitado_hojas_total` (el valor desde que arrancó la aplicación), descarga una credencial y verifica un título, espera 15 segundos (el siguiente scrape) y vuelve a consultar: sube 3.
+
+Sin Prometheus (por ejemplo, en un equipo sin Docker Desktop), los valores se leen en la aplicación con el usuario técnico. `curl.exe` pide la contraseña de `PROMETHEUS_PASSWORD`:
+
+```powershell
+curl.exe -s -u prometheus http://localhost:8080/actuator/prometheus | Select-String "^titulos_"
+```
+
 ## Quién puede leer las métricas (HU-4.10)
 
 | Usuario | `/actuator/**` | Pantallas y demás rutas |
