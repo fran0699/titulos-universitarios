@@ -1,0 +1,19 @@
+HU-2.8 T-2.8.1 - Huella de integridad al aprobar: matriz de verificacion
+Fecha: 2026-12-01
+Rama: claude/changes (PR #55)
+
+Resultado automatizado:
+- Comando: .\mvnw.cmd test
+- 213 pruebas, 0 fallos, 0 errores.
+- HuellaIntegridadTest: 5 pruebas.
+- HuellaIntegridadInitializerTest: 2 pruebas.
+- TituloServiceTest: 19 pruebas (1 nueva).
+
+Criterios de aceptacion:
+- CA1 - Cumple. aprobarTituloPendiente_debeGuardarSuHuellaDeIntegridad comprueba que al aprobar se guarda la huella calculada con identificador, tipo y numero de documento, graduado, titulo y fecha de emision.
+- CA5 - Cumple. esDeterministaYTiene64HexMinusculas (dos calculos iguales, 64 hex en minusculas); cambiarUnaLetraEnCualquieraDeLosCincoDatosCambiaLaHuella (identificador, tipo y numero de documento, graduado, titulo y fecha); tildeEnUnoODosCodepointsDaLaMismaHuella (NFC).
+- CA6 - Cumple por pruebas. HuellaIntegridadInitializerTest: los aprobados sin huella la reciben al iniciar, los que ya la tienen no se tocan y, si faltan datos de emision, no se inventa una huella.
+
+No cubierto por esta tarea: CA2 y CA7 (T-2.8.2) y CA3, CA4 y CA7 (T-2.8.3).
+
+Pendiente de verificar a mano: arrancar la aplicacion contra PostgreSQL con un titulo aprobado antes del cambio y comprobar en pgAdmin que la columna huella_integridad se llena (ddl-auto=update agrega la columna). No se ejecuto en este entorno: las pruebas usan la base de pruebas.
