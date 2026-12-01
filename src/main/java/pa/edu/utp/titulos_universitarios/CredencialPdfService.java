@@ -92,6 +92,7 @@ public class CredencialPdfService {
                         SANS, 9, y - 7, 77, 96, 125);
 
                 dibujarIdentificador(contenido, titulo.getIdentificador());
+                dibujarHuella(contenido, huellaDe(titulo));
                 dibujarCodigoQr(documento, contenido, urlCompleta(titulo.getIdentificador()));
                 dibujarPie(contenido);
             }
@@ -253,6 +254,22 @@ public class CredencialPdfService {
             texto(contenido, linea, SANS, 7, x, y, 29, 40, 57);
             y -= 10;
         }
+    }
+
+    /** HU-2.8: la huella guardada al aprobar; si aún no se guardó, se calcula con los datos actuales. */
+    private String huellaDe(Titulo titulo) {
+        String huella = titulo.getHuellaIntegridad();
+        return huella != null ? huella : HuellaIntegridad.calcular(titulo);
+    }
+
+    /** HU-2.8 (CA2): etiqueta y huella en 8 grupos de 8 caracteres, en letra pequeña. */
+    private void dibujarHuella(PDPageContentStream contenido, String huella) throws IOException {
+        if (huella == null) {
+            return;
+        }
+        float x = 64;
+        texto(contenido, "Huella de integridad (SHA-256)", SANS_BOLD, 7, x, 160, 29, 40, 57);
+        texto(contenido, HuellaIntegridad.formatear(huella), SANS, 6.5f, x, 150, 29, 40, 57);
     }
 
     private String urlCompleta(String identificador) {

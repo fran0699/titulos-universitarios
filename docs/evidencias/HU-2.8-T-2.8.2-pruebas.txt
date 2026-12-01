@@ -1,0 +1,18 @@
+HU-2.8 T-2.8.2 - La credencial imprime la huella: matriz de verificacion
+Fecha: 2026-12-01
+Rama: claude/t-2.8.2-credencial-huella (apilada sobre claude/changes, PR #55)
+
+Resultado automatizado:
+- Comando: .\mvnw.cmd test
+- 215 pruebas, 0 fallos, 0 errores.
+- CredencialPdfServiceTest: 10 pruebas (2 nuevas).
+
+Criterios de aceptacion:
+- CA2 - Cumple. imprimeLaHuellaEnOchoGruposDeOchoConSuEtiqueta lee el PDF y comprueba la etiqueta "Huella de integridad (SHA-256)" y la huella en 8 grupos de 8 caracteres en minusculas, separados por un espacio.
+- CA7 - Cumple. Los elementos de D1 que ya existian se mantienen y sus pruebas siguen en verde. Se cambio una asercion: la que exigia que el PDF NO contuviera "SHA-256" (HU-2.5 la dejaba pendiente para esta historia). laHuellaNoSeSolapaConElQrNiConOtrosTextosYElQrSigueLegible comprueba que no hay textos solapados y que el QR se sigue decodificando.
+
+Nota de diseno: la credencial imprime la huella guardada al aprobar; si un titulo aprobado aun no la tiene, la calcula con sus datos actuales.
+
+Evidencias:
+- HU-2.8-credencial-huella.pdf: credencial de prueba (Ana Perez, cedula 8-123-456) con la huella.
+- HU-2.8-credencial-huella.png: vista renderizada; la huella queda debajo del identificador, sin tocar el QR ni el pie.
