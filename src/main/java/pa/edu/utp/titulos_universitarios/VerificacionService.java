@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Pattern;
@@ -153,6 +154,9 @@ public class VerificacionService {
                 emision.format(FECHA_EN),
                 titulo.getIdentificador(),
                 consulta.format(FECHA_HORA_ES),
-                consulta.format(FECHA_HORA_EN));
+                consulta.format(FECHA_HORA_EN),
+                emision.toString(),
+                consulta.truncatedTo(ChronoUnit.SECONDS)
+                        .format(DateTimeFormatter.ISO_OFFSET_DATE_TIME));
     }
 }
