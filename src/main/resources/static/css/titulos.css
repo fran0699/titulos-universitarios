@@ -668,4 +668,65 @@ a.button {
     .error-content h1 {
         font-size: 1.4rem;
     }
+
+}
+
+/* Botones de acciones alineados y del mismo tamaño */
+.acciones-tabla {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.acciones-tabla form {
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.acciones-tabla a.button,
+.acciones-tabla form button.button {
+    width: 90px !important;
+    min-width: 90px;
+    height: 38px !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+/* Centrar encabezado y contenido de la columna Acciones */
+table th:last-child,
+table td:last-child {
+    text-align: center !important;
+    vertical-align: middle;
+}
+
+/* Botones de revisión en el detalle */
+.acciones-detalle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.acciones-detalle form {
+    margin: 0;
+}
+
+.acciones-detalle .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+    box-sizing: border-box;
+    margin: 0;
 }

@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del título</title>
+    <link rel="stylesheet" th:href="@{/css/titulos.css}">
+</head>
+
+<body>
+
+<!-- Encabezado del sistema -->
+<div th:replace="~{fragments/encabezado :: encabezado}"></div>
+
+<main class="page-shell">
+
+    <!-- Encabezado de la página -->
+    <header class="page-header">
+        <p class="eyebrow">Gestión académica</p>
+        <h1>Detalle del título</h1>
+        <p class="subtitle">
+            Consulta la información completa y el historial del título registrado.
+        </p>
+
+        <p style="margin-top: 20px;">
+            <a th:href="@{/titulos}" class="button button-secondary">
+                Volver a títulos
+            </a>
+        </p>
+    </header>
+
+    <!-- Mensajes del sistema -->
+    <p th:if="${mensaje}"
+       class="notice notice-success"
+       th:text="${mensaje}">
+    </p>
+
+    <p th:if="${error}"
+       class="notice notice-error"
+       th:text="${error}">
+    </p>
+
+    <!-- Información del graduado -->
+    <section class="card">
+
+        <header class="section-header">
+            <h2>Información del graduado</h2>
+        </header>
+
+        <p>
+            <strong>Nombre:</strong>
+            <span th:text="${titulo.graduado.nombreCompleto}"></span>
+        </p>
+
+        <p>
+            <strong>Tipo de documento:</strong>
+            <span th:text="${titulo.graduado.tipoDocumento.etiqueta}"></span>
+        </p>
+
+        <p>
+            <strong>Número de documento:</strong>
+            <span th:text="${titulo.graduado.numeroDocumento}"></span>
+        </p>
+
+    </section>
+
+    <!-- Información del título -->
+    <section class="card">
+
+        <header class="section-header">
+            <h2>Información del título</h2>
+        </header>
+
+        <p>
+            <strong>Título:</strong>
+            <span th:text="${titulo.nombreTitulo}"></span>
+        </p>
+
+        <p>
+            <strong>Fecha de registro:</strong>
+            <span th:text="${#temporals.format(titulo.fechaRegistro, 'dd/MM/yyyy')}"></span>
+        </p>
+
+        <p>
+            <strong>Estado:</strong>
+
+            <span th:if="${titulo.estado.name() == 'PENDIENTE'}">
+                ⏳ Pendiente
+            </span>
+
+            <span th:if="${titulo.estado.name() == 'APROBADO'}">
+                ✅ Aprobado
+            </span>
+
+            <span th:if="${titulo.estado.name() == 'RECHAZADO'}">
+                ❌ Rechazado
+            </span>
+        </p>
+
+        <p>
+            <strong>Revisado por:</strong>
+            <span th:text="${titulo.revisadoPor != null ? titulo.revisadoPor : '—'}"></span>
+        </p>
+
+        <p>
+            <strong>Fecha de revisión:</strong>
+            <span th:if="${titulo.fechaRevision != null}"
+                  th:text="${#temporals.format(titulo.fechaRevision, 'dd/MM/yyyy HH:mm')}">
+            </span>
+            <span th:if="${titulo.fechaRevision == null}">—</span>
+        </p>
+
+        <p>
+            <strong>Identificador:</strong>
+            <span th:text="${titulo.identificador != null ? titulo.identificador : '—'}"></span>
+        </p>
+
+    </section>
+
+    <!-- Acciones disponibles para el aprobador -->
+    <section class="card"
+             th:if="${esAprobador and titulo.estado.name() == 'PENDIENTE'}">
+
+        <header class="section-header">
+            <h2>Acciones de revisión</h2>
+        </header>
+
+        <div class="acciones-detalle">
+
+            <!-- Aprobar título -->
+            <form th:action="@{/titulos/{id}/aprobar(id=${titulo.id})}"
+                  method="post">
+
+                <input type="hidden" name="origen" value="detalle">
+
+                <button type="submit" class="button button-primary">
+                    Aprobar título
+                </button>
+
+            </form>
+
+            <!-- Rechazar título -->
+            <a th:href="@{/titulos/{id}/rechazar(id=${titulo.id})}"
+               class="button button-danger">
+                Rechazar título
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Descarga de credencial: solamente para títulos aprobados -->
+    <section class="card"
+             th:if="${titulo.estado.name() == 'APROBADO'}">
+
+        <header class="section-header">
+            <h2>Credencial</h2>
+            <p class="subtitle">
+                Descarga la credencial correspondiente a este título.
+            </p>
+        </header>
+
+        <a th:href="@{/titulos/{id}/credencial(id=${titulo.id})}"
+           class="button button-primary">
+            Descargar PDF
+        </a>
+
+    </section>
+
+    <!-- Historial de auditoría -->
+    <section class="card">
+
+        <header class="section-header">
+            <h2>Historial del título</h2>
+            <p class="subtitle">
+                Registro cronológico de las acciones realizadas sobre este título.
+            </p>
+        </header>
+
+        <p th:if="${#lists.isEmpty(historial)}"
+           class="empty-state">
+            No hay eventos registrados para este título.
+        </p>
+
+        <div th:unless="${#lists.isEmpty(historial)}"
+             class="table-scroll">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Fecha y hora</th>
+                    <th>Acción</th>
+                    <th>Usuario</th>
+                    <th>Detalle</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="evento : ${historial}">
+                    <td th:text="${#temporals.format(evento.fechaHora, 'dd/MM/yyyy HH:mm:ss')}"></td>
+                    <td th:text="${evento.accion}"></td>
+                    <td th:text="${evento.usuario}"></td>
+                    <td th:text="${evento.detalle}"></td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
