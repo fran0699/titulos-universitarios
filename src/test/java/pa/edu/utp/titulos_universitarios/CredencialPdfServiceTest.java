@@ -25,6 +25,7 @@ import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.rendering.PDFRenderer;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.apache.pdfbox.text.TextPosition;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
 
 import pa.edu.utp.titulos_universitarios.entity.Graduado;
@@ -32,8 +33,9 @@ import pa.edu.utp.titulos_universitarios.entity.TipoDocumento;
 
 class CredencialPdfServiceTest {
 
-    private final CredencialPdfService servicio =
-            new CredencialPdfService("http://localhost:8080/verificar");
+    private final SimpleMeterRegistry registro = new SimpleMeterRegistry();
+    private final CredencialPdfService servicio = new CredencialPdfService(
+            "http://localhost:8080/verificar", new IndicadorEcologico(registro, 1, 2));
 
     @Test
     void generaPdfConDatosDelGraduadoYConservaTildes() throws Exception {
@@ -75,7 +77,9 @@ class CredencialPdfServiceTest {
     @Test
     void eliminaLaBarraFinalDeLaUrlBaseAntesDeAgregarElIdentificador() throws Exception {
         CredencialPdfService servicioConBarraFinal =
-                new CredencialPdfService("https://ejemplo.test/verificar/");
+                new CredencialPdfService(
+                        "https://ejemplo.test/verificar/",
+                        new IndicadorEcologico(new SimpleMeterRegistry(), 1, 2));
 
         assertEquals(
                 "https://ejemplo.test/verificar/ID-CREDENCIAL-123",
@@ -173,6 +177,27 @@ class CredencialPdfServiceTest {
     @Test
     void generaPdfValidoParaTituloAprobado() {
         assertDoesNotThrow(() -> servicio.generar(tituloAprobado()));
+    }
+
+    // T-4.12.2 (HU-4.12, CA1 y CA3): cada PDF generado suma 1 credencial y 1 hoja.
+    @Test
+    void cadaCredencialGeneradaSeCuentaConSuHoja() throws Exception {
+        servicio.generar(tituloAprobado());
+        servicio.generar(tituloAprobado());
+
+        assertEquals(2, registro.get(IndicadorEcologico.CREDENCIALES).counter().count());
+        assertEquals(2, registro.get(IndicadorEcologico.HOJAS).counter().count());
+    }
+
+    // T-4.12.2 (HU-4.12, CA3): una credencial que falla no suma.
+    @Test
+    void unaCredencialQueFallaNoSeCuenta() {
+        Titulo pendiente = tituloAprobado();
+        pendiente.setEstado(EstadoTitulo.PENDIENTE);
+
+        assertThrows(IllegalStateException.class, () -> servicio.generar(pendiente));
+        assertEquals(0, registro.get(IndicadorEcologico.CREDENCIALES).counter().count());
+        assertEquals(0, registro.get(IndicadorEcologico.HOJAS).counter().count());
     }
 
     private Titulo tituloAprobado() {

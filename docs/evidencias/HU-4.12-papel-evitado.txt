@@ -1,0 +1,17 @@
+﻿HU-4.12 - Indicador de papel evitado (rama feature/HU-4.12-papel-evitado, 2026-11-29)
+
+Antes de usar el sistema:
+titulos_credenciales_emitidas_total 0.0
+titulos_papel_evitado_hojas_total 0.0
+titulos_verificaciones_total{resultado="no_encontrada"} 0.0
+titulos_verificaciones_total{resultado="valida"} 0.0
+
+Acciones: 2 descargas de la misma credencial, 1 verificacion valida y 1 con un codigo inventado.
+
+Despues:
+titulos_credenciales_emitidas_total 2.0
+titulos_papel_evitado_hojas_total 4.0
+titulos_verificaciones_total{resultado="no_encontrada"} 1.0
+titulos_verificaciones_total{resultado="valida"} 1.0
+
+Esperado: credenciales 2, valida 1, no_encontrada 1, hojas 2x1 + 1x2 = 4.

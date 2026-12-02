@@ -45,9 +45,11 @@ public class CredencialPdfService {
     private static final PDFont SANS_BOLD = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
 
     private final String urlVerificacion;
+    private final IndicadorEcologico indicadorEcologico;
 
     public CredencialPdfService(
-            @Value("${titulos.verificacion.url:http://localhost:8080/verificar}") String urlVerificacion) {
+            @Value("${titulos.verificacion.url:http://localhost:8080/verificar}") String urlVerificacion,
+            IndicadorEcologico indicadorEcologico) {
         if (urlVerificacion == null || urlVerificacion.isBlank()) {
             throw new IllegalArgumentException("La URL de verificación es obligatoria.");
         }
@@ -55,6 +57,7 @@ public class CredencialPdfService {
         if (this.urlVerificacion.isEmpty()) {
             throw new IllegalArgumentException("La URL de verificación es obligatoria.");
         }
+        this.indicadorEcologico = indicadorEcologico;
     }
 
     public byte[] generar(Titulo titulo) throws IOException {
@@ -98,6 +101,8 @@ public class CredencialPdfService {
             }
 
             documento.save(salida);
+            // T-4.12.1 (HU-4.12): solo se cuenta la credencial que se genero con exito.
+            indicadorEcologico.registrarCredencialEmitida();
             return salida.toByteArray();
         }
     }
