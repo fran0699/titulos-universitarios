@@ -94,7 +94,8 @@ public class VerificacionApiController {
                     resultado.fechaEmisionIso(),
                     resultado.codigo(),
                     resultado.fechaConsultaIso(),
-                    resultado.huella());
+                    // Acuerdo HU-2.8/HU-3.5: los 64 caracteres, sin espacios.
+                    resultado.huella().replace(" ", ""));
         }
     }
 }

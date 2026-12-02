@@ -89,11 +89,13 @@ class VerificacionApiHuellaIntegracionTest {
     }
 
     @Test
-    void tituloSinCambios_da200ConLaHuellaEnOchoGruposDeOcho() throws Exception {
+    void tituloSinCambios_da200ConLaHuellaDe64CaracteresSinEspacios() throws Exception {
         mockMvc.perform(get("/api/verificar/{c}", CODIGO))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.valido").value(true))
-                .andExpect(jsonPath("$.huella").value(HuellaIntegridad.formatear(huella)));
+                .andExpect(jsonPath("$.huella").value(huella))
+                .andExpect(jsonPath("$.huella").value(
+                        org.hamcrest.Matchers.matchesPattern("[0-9a-f]{64}")));
     }
 
     @Test
