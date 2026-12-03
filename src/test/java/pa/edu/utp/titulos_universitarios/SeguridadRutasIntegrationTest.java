@@ -33,7 +33,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * HU-4.8: Pruebas de acceso por rol y cabeceras de seguridad.
  *
  * T-4.8.1: Matriz de acceso, CSRF y HTTP Basic.
-
+ * T-4.8.2: Cabeceras de seguridad.
  */
 @SpringBootTest(properties = {
         "titulos.monitoreo.password=MonitoreoTestHU48",
@@ -50,6 +50,17 @@ class SeguridadRutasIntegrationTest {
     private static final String MOTIVO =
             "Motivo valido para prueba de seguridad";
 
+    private static final String CSP =
+            "default-src 'self'; script-src 'self'; "
+                    + "style-src 'self' 'unsafe-inline'; "
+                    + "img-src 'self' data:; form-action 'self'; "
+                    + "frame-ancestors 'none'; base-uri 'self'";
+
+    private static final String REFERRER_POLICY =
+            "strict-origin-when-cross-origin";
+
+    private static final String PERMISSIONS_POLICY =
+            "geolocation=(), camera=(), microphone=(), payment=()";
 
     @Autowired
     private MockMvc mockMvc;
@@ -269,4 +280,41 @@ class SeguridadRutasIntegrationTest {
                 .andExpect(redirectedUrl("/login"));
     }
 
+    // T-4.8.2: CA4 - Cabeceras de seguridad.
+    // Se comprueban en una pantalla privada,
+    // una pagina publica y un endpoint de Actuator.
+
+    @ParameterizedTest(name = "Cabeceras de seguridad: {0}")
+    @ValueSource(strings = {
+            "/titulos",
+            "/verificar",
+            "/actuator/health"
+    })
+    void debeIncluirCabecerasDeSeguridad(
+            String ruta) throws Exception {
+
+        MockHttpServletRequestBuilder solicitud = get(ruta);
+
+        if ("/titulos".equals(ruta)) {
+            solicitud.with(
+                    user("registrador1").roles("REGISTRADOR"));
+
+        } else if (ruta.startsWith("/actuator/")) {
+            solicitud.with(
+                    httpBasic("prometheus", CLAVE_MONITOREO));
+        }
+
+        mockMvc.perform(solicitud)
+                .andExpect(status().isOk())
+                .andExpect(header().string(
+                        "Content-Security-Policy", CSP))
+                .andExpect(header().string(
+                        "Referrer-Policy", REFERRER_POLICY))
+                .andExpect(header().string(
+                        "Permissions-Policy", PERMISSIONS_POLICY))
+                .andExpect(header().string(
+                        "X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string(
+                        "X-Frame-Options", "DENY"));
+    }
 }

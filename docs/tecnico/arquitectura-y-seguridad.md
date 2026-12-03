@@ -72,7 +72,7 @@ graduados 1 ──── N titulo           usuarios           eventos_auditoria
 - La comprobación con curl y el navegador está en [`docs/evidencias/HU-4.10-matriz-acceso.txt`](../evidencias/HU-4.10-matriz-acceso.txt) y se repitió en el Sprint 6 en [`HU-4.11-matriz-acceso.txt`](../evidencias/HU-4.11-matriz-acceso.txt) (12 de 12).
 
 - La API pública responde 404 en formato JSON cuando el código no existe, sin exigir autenticación a ninguno de los cuatro perfiles (HU-4.8).
-- Las pruebas automatizadas de HU-4.8 están en `SeguridadRutasIntegrationTest.java`. Comprueban las rutas de esta tabla para los cuatro perfiles, la protección CSRF, y la restricción de HTTP Basic en las pantallas mediante MockMvc.
+- Las pruebas automatizadas de HU-4.8 están en `SeguridadRutasIntegrationTest.java`. Comprueban las rutas de esta tabla para los cuatro perfiles, la protección CSRF, la restricción de HTTP Basic en las pantallas y las cinco cabeceras de seguridad mediante MockMvc.
 
 ## Cómo funciona la seguridad
 
@@ -129,7 +129,7 @@ Las pruebas usan `src/test/resources/application-test.properties`: H2 en memoria
 | HSTS | Nikto lo marca ausente porque la aplicación corre con HTTP; la cabecera solo se envía con HTTPS | Verificar cuando haya HTTPS |
 | Páginas de error | Se ve la página genérica de Spring Boot (Whitelabel), sin detalles técnicos | HU-4.5 |
 | Estilos en línea | La CSP permite `style-src 'unsafe-inline'` porque la página de inicio de sesión de Spring los usa, y `pendientes.html` tiene 2 | HU-1.5 y HU-4.9 |
-| Pruebas de acceso por rol | Matriz automatizada de acceso por roles, CSRF y HTTP Basic implementada con MockMvc. Pendientes las pruebas de cabeceras y la validación en CircleCI | HU-4.8 |
+| Pruebas de acceso por rol | Matriz automatizada de acceso por roles, CSRF, HTTP Basic y cabeceras de seguridad implementada con MockMvc. Validación local completada; pendiente de validación en CircleCI | HU-4.8 |
 | Hash de integridad | La credencial y la verificación pública todavía no lo muestran | HU-2.8 |
 | Error de los filtros de auditoría | `AuditoriaController` decide bajo qué campo mostrar el error buscando en el texto del mensaje. Conviene que la excepción diga el campo, como `TituloValidationException` en el registro | Sin historia; recomendado |
 | Dependencia `spring-boot-h2console` | Está sin `scope` de pruebas. La consola no está activada, así que no expone nada, pero conviene moverla a `test` o quitarla | Sin historia; decidir en el equipo |
