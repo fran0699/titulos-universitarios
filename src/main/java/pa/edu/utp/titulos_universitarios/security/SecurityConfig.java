@@ -73,7 +73,10 @@ public class SecurityConfig {
                         // aprobar/rechazar) es exclusiva del rol APROBADOR.
                         .requestMatchers("/titulos/pendientes",
                                 "/titulos/*/aprobar",
-                                "/titulos/*/rechazar").hasRole("APROBADOR")
+                                "/titulos/*/rechazar",
+                                // T-3.2.2 (HU-3.2): revocar y sustituir tambien son del APROBADOR.
+                                "/titulos/*/revocar",
+                                "/titulos/*/sustituir").hasRole("APROBADOR")
                         // T-1.9.2 (HU-1.9): solo el REGISTRADOR abre y envia el formulario
                         // de registro. /titulos/nuevo cubre tanto el GET como el POST, asi
                         // un aprobador no puede registrar ni enviando el POST directamente.
