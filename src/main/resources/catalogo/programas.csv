@@ -1,0 +1,176 @@
+# Catalogo oficial de programas (HU-1.11).
+# Origen: Universidad Tecnologica de Panama, DIPLAN, Departamento de Estadisticas e Indicadores,
+# "Oferta academica por sede, segun facultad y carrera/programa: Anio 2025"
+# (https://utp.ac.pa/sites/default/files/documentos/2025/pdf/utp-oferta-academica-2025-final.pdf).
+# Un programa que deja de ofrecerse se marca activo=false; nunca se borra.
+nombre,facultad,activo
+Maestría Científica en Cambio Climático y Sostenibilidad Ambiental,Facultad de Ingeniería Civil,true
+Maestría Científica en Recursos Hídricos,Facultad de Ingeniería Civil,true
+Maestría en Recursos Hídricos,Facultad de Ingeniería Civil,true
+Maestría en Administración de Proyectos de Construcción,Facultad de Ingeniería Civil,true
+Maestría en Ciencias Básicas de la Ingeniería,Facultad de Ingeniería Civil,true
+Maestría en Gestión y Auditorías Ambientales,Facultad de Ingeniería Civil,true
+Maestría en Ingeniería de Transporte,Facultad de Ingeniería Civil,true
+Maestría en Desarrollo Urbano y Regional,Facultad de Ingeniería Civil,true
+Postgrado en Desarrollo Urbano y Regional,Facultad de Ingeniería Civil,true
+Maestría en Ciencias en Ingeniería Ambiental,Facultad de Ingeniería Civil,true
+Postgrado en Ciencias en Ingeniería Ambiental,Facultad de Ingeniería Civil,true
+Maestría en Ingeniería Ambiental,Facultad de Ingeniería Civil,true
+Postgrado en Ingeniería Ambiental,Facultad de Ingeniería Civil,true
+Maestría en Ingeniería Estructural,Facultad de Ingeniería Civil,true
+Postgrado en Ingeniería Estructural,Facultad de Ingeniería Civil,true
+Maestría en Ingeniería Geotécnica,Facultad de Ingeniería Civil,true
+Postgrado en Ingeniería Geotécnica,Facultad de Ingeniería Civil,true
+Maestría en Sistemas de Información Geográfica,Facultad de Ingeniería Civil,true
+Postgrado en Sistemas de Información Geográfica,Facultad de Ingeniería Civil,true
+Maestría en Planificación y Gestión Portuaria,Facultad de Ingeniería Civil,true
+Postgrado en Planificación y Gestión Portuaria,Facultad de Ingeniería Civil,true
+Postgrado en Administración de Proyectos de Construcción,Facultad de Ingeniería Civil,true
+Licenciatura en Ingeniería en Administración de Proyectos de Construcción,Facultad de Ingeniería Civil,true
+Licenciatura en Ingeniería Agrícola,Facultad de Ingeniería Civil,true
+Licenciatura en Ingeniería Ambiental,Facultad de Ingeniería Civil,true
+Licenciatura en Ingeniería Civil,Facultad de Ingeniería Civil,true
+Licenciatura en Ingeniería Geológica,Facultad de Ingeniería Civil,true
+Licenciatura en Ingeniería Geomática,Facultad de Ingeniería Civil,true
+Licenciatura en Ingeniería Marítima Portuaria,Facultad de Ingeniería Civil,true
+Licenciatura en Ciencias Básicas,Facultad de Ingeniería Civil,true
+Licenciatura en Dibujo Automatizado,Facultad de Ingeniería Civil,true
+Licenciatura en Edificaciones,Facultad de Ingeniería Civil,true
+Licenciatura en Modelado y Gestión Digital,Facultad de Ingeniería Civil,true
+Licenciatura en Operaciones Marítimas y Portuarias,Facultad de Ingeniería Civil,true
+Licenciatura en Saneamiento y Ambiente,Facultad de Ingeniería Civil,true
+Licenciatura en Topografía,Facultad de Ingeniería Civil,true
+Licenciatura en Tecnología de Riego y Drenaje,Facultad de Ingeniería Civil,true
+Técnico en Ingeniería con esp. en Carreteras,Facultad de Ingeniería Civil,true
+Técnico en Ingeniería con esp. en Riego y Drenaje,Facultad de Ingeniería Civil,true
+Maestría en Ingeniería Eléctrica,Facultad de Ingeniería Eléctrica,true
+Maestría Científica en Sostenibilidad Energética y Sistemas Ciberfísicos,Facultad de Ingeniería Eléctrica,true
+Postgrado en Ingeniería Eléctrica Industrial,Facultad de Ingeniería Eléctrica,true
+Postgrado en Ingeniería Electrónica Digital,Facultad de Ingeniería Eléctrica,true
+Postgrado en Telecomunicaciones,Facultad de Ingeniería Eléctrica,true
+Licenciatura en Ingeniería de Control y Automatización,Facultad de Ingeniería Eléctrica,true
+Licenciatura en Ingeniería Eléctrica,Facultad de Ingeniería Eléctrica,true
+Licenciatura en Ingeniería Eléctrica y Electrónica,Facultad de Ingeniería Eléctrica,true
+Licenciatura en Ingeniería Electromecánica,Facultad de Ingeniería Eléctrica,true
+Licenciatura en Ingeniería Electrónica,Facultad de Ingeniería Eléctrica,true
+Licenciatura en Ingeniería en Electrónica Industrial,Facultad de Ingeniería Eléctrica,true
+Licenciatura en Ingeniería Electrónica y Telecomunicaciones,Facultad de Ingeniería Eléctrica,true
+Licenciatura en Ingeniería en Telecomunicaciones,Facultad de Ingeniería Eléctrica,true
+Licenciatura en Electrónica Digital y Control Automático,Facultad de Ingeniería Eléctrica,true
+Licenciatura en Electrónica y Sistemas de Comunicación,Facultad de Ingeniería Eléctrica,true
+Licenciatura en Sistemas Eléctricos y Automatización,Facultad de Ingeniería Eléctrica,true
+Técnico en Ingeniería con esp. en Electrónica Biomédica,Facultad de Ingeniería Eléctrica,true
+Técnico en Ingeniería con esp. en Sistemas Eléctricos,Facultad de Ingeniería Eléctrica,true
+Técnico en Ingeniería con esp. en Telecomunicaciones,Facultad de Ingeniería Eléctrica,true
+Técnico en Ingeniería con esp. en Electromecánica Industrial,Facultad de Ingeniería Eléctrica,true
+Técnico en Ingeniería con esp. en Autotrónica,Facultad de Ingeniería Eléctrica,true
+Doctorado en Administración Industrial,Facultad de Ingeniería Industrial,true
+Maestría en Agronegocios,Facultad de Ingeniería Industrial,true
+Maestría en Ciencias con esp. en Administración Industrial,Facultad de Ingeniería Industrial,true
+Maestría en Ciencias en Ingeniería de la Cadena de Suministro,Facultad de Ingeniería Industrial,true
+Maestría en Dirección de Negocios con esp. en Administración de Sistemas de Información,Facultad de Ingeniería Industrial,true
+Maestría en Dirección de Negocios con esp. en Economía de las Empresas,Facultad de Ingeniería Industrial,true
+Maestría en Dirección de Negocios con esp. en Estrategia Gerencial,Facultad de Ingeniería Industrial,true
+Maestría en Dirección de Negocios con esp. en Gerencia de Recursos Humanos,Facultad de Ingeniería Industrial,true
+Maestría en Dirección de Negocios con esp. en Mercadeo Estratégico,Facultad de Ingeniería Industrial,true
+Maestría en Gerencia de Proyectos,Facultad de Ingeniería Industrial,true
+Maestría en Gestión de Proyectos con esp. en Administración,Facultad de Ingeniería Industrial,true
+Maestría en Gestión de Proyectos con esp. en Evaluación,Facultad de Ingeniería Industrial,true
+Maestría en Ingeniería Industrial con esp. en Administración,Facultad de Ingeniería Industrial,true
+Maestría en Ingeniería Industrial con esp. en Administración de Sistema de Información,Facultad de Ingeniería Industrial,true
+Maestría en Ingeniería Industrial con esp. en Economía de las Empresas,Facultad de Ingeniería Industrial,true
+Maestría en Ingeniería Industrial con esp. en Estrategia Gerencial,Facultad de Ingeniería Industrial,true
+Maestría en Ingeniería Industrial con esp. en Gerencia de Recursos Humanos,Facultad de Ingeniería Industrial,true
+Maestría en Ingeniería Industrial con esp. en Mercadeo Estratégico,Facultad de Ingeniería Industrial,true
+Maestría en Sistemas Logísticos y Operaciones con esp. en Centros de Distribución,Facultad de Ingeniería Industrial,true
+Maestría en Sistemas Logísticos y Operaciones con esp. en Planificación de la Demanda,Facultad de Ingeniería Industrial,true
+Postgrado en Alta Gerencia,Facultad de Ingeniería Industrial,true
+"Postgrado en Formulación, Evaluación y Gestión de Proyectos de Inversión",Facultad de Ingeniería Industrial,true
+Postgrado en Gerencia Agroindustrial,Facultad de Ingeniería Industrial,true
+Licenciatura en Ingeniería en Seguridad Industrial e Higiene Ocupacional,Facultad de Ingeniería Industrial,true
+Licenciatura en Ingeniería Industrial,Facultad de Ingeniería Industrial,true
+Licenciatura en Ingeniería Logística y Cadena de Suministro,Facultad de Ingeniería Industrial,true
+Licenciatura en Ingeniería Mecánica Industrial,Facultad de Ingeniería Industrial,true
+Licenciatura en Gestión Administrativa,Facultad de Ingeniería Industrial,true
+Licenciatura en Gestión de la Producción Industrial,Facultad de Ingeniería Industrial,true
+Licenciatura en Logística y Transporte Multimodal,Facultad de Ingeniería Industrial,true
+Licenciatura en Mercadeo y Negocios Internacionales,Facultad de Ingeniería Industrial,true
+Licenciatura en Recursos Humanos y Gestión de la Productividad,Facultad de Ingeniería Industrial,true
+Doctorado en Automática y Robótica,Facultad de Ingeniería Mecánica,true
+Doctorado en Ciencias Ambientales,Facultad de Ingeniería Mecánica,true
+Doctorado en Energía y Ambiente,Facultad de Ingeniería Mecánica,true
+Maestría en Ciencias con esp. en Automática y Robótica,Facultad de Ingeniería Mecánica,true
+Maestría en Ciencias de la Ingeniería Mecánica,Facultad de Ingeniería Mecánica,true
+Maestría en Ingeniería de Planta,Facultad de Ingeniería Mecánica,true
+Maestría en Mantenimiento de Planta,Facultad de Ingeniería Mecánica,true
+Maestría en Energías Renovables y Ambiente,Facultad de Ingeniería Mecánica,true
+Postgrado en Energías Renovables y Ambiente,Facultad de Ingeniería Mecánica,true
+Postgrado en Fuentes Renovables de Energía,Facultad de Ingeniería Mecánica,true
+Postgrado en Ingeniería de Planta,Facultad de Ingeniería Mecánica,true
+Postgrado en Mantenimiento de Planta,Facultad de Ingeniería Mecánica,true
+Especialista en Administración Energética y Protección Ambiental,Facultad de Ingeniería Mecánica,true
+Especialista en Mantenimiento Industrial,Facultad de Ingeniería Mecánica,true
+Especialista en Manufactura y Automatización,Facultad de Ingeniería Mecánica,true
+Licenciatura en Ingeniería Aeronáutica,Facultad de Ingeniería Mecánica,true
+Licenciatura en Ingeniería de Energía y Ambiente,Facultad de Ingeniería Mecánica,true
+Licenciatura en Ingeniería de Mantenimiento,Facultad de Ingeniería Mecánica,true
+Licenciatura en Ingeniería Mecánica,Facultad de Ingeniería Mecánica,true
+Licenciatura en Ingeniería Naval,Facultad de Ingeniería Mecánica,true
+Licenciatura en Mecánica Automotriz,Facultad de Ingeniería Mecánica,true
+Licenciatura en Mecánica Industrial,Facultad de Ingeniería Mecánica,true
+Licenciatura en Refrigeración y Aire Acondicionado,Facultad de Ingeniería Mecánica,true
+Licenciatura en Soldadura,Facultad de Ingeniería Mecánica,true
+Licenciatura en Administración de Aviación,Facultad de Ingeniería Mecánica,true
+Licenciatura en Administración de Aviación con opción de Vuelo,Facultad de Ingeniería Mecánica,true
+Técnico en Ingeniería de Mantenimiento de Aeronaves con esp. en Aviónica y Fuselaje,Facultad de Ingeniería Mecánica,true
+Técnico en Ingeniería de Mantenimiento de Aeronaves con esp. en Motores y Fuselaje,Facultad de Ingeniería Mecánica,true
+Maestría en Ciencias Computacionales,Facultad de Ingeniería de Sistemas Computacionales,true
+Maestría en Ciencias de Tecnología de la Información y Comunicación,Facultad de Ingeniería de Sistemas Computacionales,true
+Maestría en Ciencias en Computación Móvil,Facultad de Ingeniería de Sistemas Computacionales,true
+Maestría en Computación Móvil,Facultad de Ingeniería de Sistemas Computacionales,true
+Maestría en Dirección de las Tecnologías de Información,Facultad de Ingeniería de Sistemas Computacionales,true
+Maestría en Gestión de Servicios de Información Documental,Facultad de Ingeniería de Sistemas Computacionales,true
+Maestría en Seguridad Informática,Facultad de Ingeniería de Sistemas Computacionales,true
+Maestría en Auditoria de Sistemas y Evaluación de Control Informático,Facultad de Ingeniería de Sistemas Computacionales,true
+Postgrado en Auditoria de Sistemas y Evaluación de Control Informático,Facultad de Ingeniería de Sistemas Computacionales,true
+Maestría en Informática Educativa,Facultad de Ingeniería de Sistemas Computacionales,true
+Postgrado en Informática Educativa,Facultad de Ingeniería de Sistemas Computacionales,true
+Maestría en Ingeniería de Software,Facultad de Ingeniería de Sistemas Computacionales,true
+Postgrado en Ingeniería de Software,Facultad de Ingeniería de Sistemas Computacionales,true
+Maestría en Redes de Comunicación de Datos,Facultad de Ingeniería de Sistemas Computacionales,true
+Postgrado en Redes de Comunicación de Datos,Facultad de Ingeniería de Sistemas Computacionales,true
+Postgrado en Comercio Electrónico,Facultad de Ingeniería de Sistemas Computacionales,true
+Especialista en Tecnologías de la Información E- Business,Facultad de Ingeniería de Sistemas Computacionales,true
+Licenciatura en Ingeniería de Sistemas de Información Gerencial,Facultad de Ingeniería de Sistemas Computacionales,true
+Licenciatura en Ingeniería de Sistemas y Computación,Facultad de Ingeniería de Sistemas Computacionales,true
+Licenciatura en Ingeniería de Software,Facultad de Ingeniería de Sistemas Computacionales,true
+Licenciatura en Ciencias de la Computación,Facultad de Ingeniería de Sistemas Computacionales,true
+Licenciatura en Ciberseguridad,Facultad de Ingeniería de Sistemas Computacionales,true
+Licenciatura en Desarrollo y Gestión de Software,Facultad de Ingeniería de Sistemas Computacionales,true
+Licenciatura en Informática Aplicada a la Educación,Facultad de Ingeniería de Sistemas Computacionales,true
+Licenciatura en Redes Informáticas,Facultad de Ingeniería de Sistemas Computacionales,true
+Técnico en Informática para la Gestión Empresarial,Facultad de Ingeniería de Sistemas Computacionales,true
+Doctorado en Biociencias y Biotecnología,Facultad de Ciencias y Tecnología,true
+Doctorado Regional en Ciencias Físicas,Facultad de Ciencias y Tecnología,true
+Maestría en Ciencias en Promoción y Desarrollo Cultural,Facultad de Ciencias y Tecnología,true
+Maestría en Ciencias Físicas,Facultad de Ciencias y Tecnología,true
+Maestría en Ciencias y Tecnología de los Alimentos,Facultad de Ciencias y Tecnología,true
+Maestría en Docencia Superior con esp. en Tecnología y Didáctica Educativa,Facultad de Ciencias y Tecnología,true
+Maestría en Ingeniería Matemática,Facultad de Ciencias y Tecnología,true
+Maestría en Matemática,Facultad de Ciencias y Tecnología,true
+"Maestría en Mediación, Negociación y Arbitraje",Facultad de Ciencias y Tecnología,true
+Postgrado en Ciencias de los Materiales,Facultad de Ciencias y Tecnología,true
+Postgrado en Docencia Superior,Facultad de Ciencias y Tecnología,true
+Postgrado en Indagación como Estrategia en la Enseñanza de Ciencias,Facultad de Ciencias y Tecnología,true
+Postgrado en Mediación y Arbitraje,Facultad de Ciencias y Tecnología,true
+Postgrado en Mediación y Negociación,Facultad de Ciencias y Tecnología,true
+Postgrado en Promoción y Desarrollo Cultural,Facultad de Ciencias y Tecnología,true
+Profesorado de Educación Media y Premedia en Ciencias y Tecnol. con esp. en (Área de Estudios),Facultad de Ciencias y Tecnología,true
+Licenciatura en Ingeniería en Alimentos,Facultad de Ciencias y Tecnología,true
+Licenciatura en Ingeniería Forestal,Facultad de Ciencias y Tecnología,true
+Licenciatura en Ingeniería Química,Facultad de Ciencias y Tecnología,true
+Licenciatura en Comunicación Ejecutiva Bilingüe,Facultad de Ciencias y Tecnología,true
+Doctorado en Ingeniería de Proyectos,Varias facultades,true
+Maestría en Analítica de Datos,Varias facultades,true
+Maestría en Ciencias de Analítica de Datos,Varias facultades,true
+"Postgrado en Diseño, Gestión y Dirección de Proyectos",Varias facultades,true
