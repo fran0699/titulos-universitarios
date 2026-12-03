@@ -1,5 +1,6 @@
 package pa.edu.utp.titulos_universitarios;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -117,8 +118,9 @@ class CredencialDownloadIntegrationTest {
                 .andExpect(status().isNotFound());
     }
 
+    // HU-2.6 (CA6): la lista ya no descarga la credencial; cada fila tiene «Ver» hacia el detalle.
     @Test
-    void listaMuestraEnlaceSoloParaTituloAprobado() throws Exception {
+    void listaMuestraVerHaciaElDetalle() throws Exception {
         String html = mockMvc.perform(get("/titulos")
                         .with(user("aprobador1").roles("APROBADOR")))
                 .andExpect(status().isOk())
@@ -126,9 +128,40 @@ class CredencialDownloadIntegrationTest {
                 .getResponse()
                 .getContentAsString();
 
-        assertTrue(html.contains("/titulos/" + aprobadoId + "/credencial"));
-        assertTrue(html.contains("Descargar PDF"));
-        assertTrue(html.contains("No disponible"));
+        assertTrue(html.contains("/titulos/" + aprobadoId + "\""));
+        assertTrue(html.contains("/titulos/" + pendienteId + "\""));
+        assertFalse(html.contains("/titulos/" + aprobadoId + "/credencial"));
+    }
+
+    // HU-2.6 (CA2): «Descargar PDF» está en el detalle y solo para el título aprobado.
+    @Test
+    void detalleMuestraDescargarPdfSoloParaTituloAprobado() throws Exception {
+        String aprobado = mockMvc.perform(get("/titulos/{id}", aprobadoId)
+                        .with(user("registrador1").roles("REGISTRADOR")))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        assertTrue(aprobado.contains("/titulos/" + aprobadoId + "/credencial"));
+        assertTrue(aprobado.contains("Descargar PDF"));
+
+        String pendiente = mockMvc.perform(get("/titulos/{id}", pendienteId)
+                        .with(user("aprobador1").roles("APROBADOR")))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        assertFalse(pendiente.contains("/titulos/" + pendienteId + "/credencial"));
+        assertTrue(pendiente.contains("/titulos/" + pendienteId + "/aprobar"));
+    }
+
+    // HU-2.6 (CA7): un título que no existe vuelve a la lista de títulos.
+    @Test
+    void detalleDeTituloInexistenteVuelveALaLista() throws Exception {
+        mockMvc.perform(get("/titulos/{id}", 999999L)
+                        .with(user("registrador1").roles("REGISTRADOR")))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/titulos"));
     }
 
     private Titulo titulo(String nombre, Graduado graduado, EstadoTitulo estado, String identificador) {
