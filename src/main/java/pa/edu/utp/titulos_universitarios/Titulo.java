@@ -112,6 +112,23 @@
 
         public void setHuellaIntegridad(String huellaIntegridad) { this.huellaIntegridad = huellaIntegridad; }
 
+        // T-3.2.1 (HU-3.2): quien, cuando y por que se revoco o sustituyo el titulo.
+        @Column(name = "cambio_estado_por", length = 50)
+        private String cambioEstadoPor;
+
+        @Column(name = "fecha_cambio_estado")
+        private LocalDateTime fechaCambioEstado;
+
+        @Column(name = "motivo_cambio_estado", length = 500)
+        private String motivoCambioEstado;
+
+        public String getCambioEstadoPor() { return cambioEstadoPor; }
+        public void setCambioEstadoPor(String cambioEstadoPor) { this.cambioEstadoPor = cambioEstadoPor; }
+        public LocalDateTime getFechaCambioEstado() { return fechaCambioEstado; }
+        public void setFechaCambioEstado(LocalDateTime fechaCambioEstado) { this.fechaCambioEstado = fechaCambioEstado; }
+        public String getMotivoCambioEstado() { return motivoCambioEstado; }
+        public void setMotivoCambioEstado(String motivoCambioEstado) { this.motivoCambioEstado = motivoCambioEstado; }
+
         public Graduado getGraduado() { return graduado; }
 
         public void setGraduado(Graduado graduado) { this.graduado = graduado; }

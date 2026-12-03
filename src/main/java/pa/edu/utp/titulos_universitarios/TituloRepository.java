@@ -25,6 +25,17 @@
                 String nombreTitulo
         );
 
+        /**
+         * T-3.2.1 (HU-3.2, CA7): un titulo solo es duplicado si el otro esta en
+         * alguno de los estados dados (PENDIENTE o APROBADO). Los rechazados,
+         * revocados y sustituidos no cuentan.
+         */
+        List<Titulo> findByGraduado_IdAndNombreTituloIgnoreCaseAndEstadoIn(
+                Long graduadoId,
+                String nombreTitulo,
+                Collection<EstadoTitulo> estados
+        );
+
         Optional<Titulo> findByGraduado_IdAndNombreTituloIgnoreCase(
                 Long graduadoId,
                 String nombreTitulo

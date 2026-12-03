@@ -121,6 +121,31 @@ La app usa `spring.jpa.hibernate.ddl-auto=update`: Hibernate crea las tablas y c
 > **Regla del equipo:** todo PR que necesite un cambio manual en la base de datos agrega aquí una entrada con la fecha, la historia, el PR, el síntoma si no se aplica, cómo comprobarlo y el SQL. Las entradas nuevas van arriba.
 
 
+
+### 2026-12-03 · HU-3.2 (PR pendiente): estados REVOCADO y SUSTITUIDO, acciones REVOCAR y SUSTITUIR
+
+**Síntoma si no se aplica:** al revocar o sustituir un título, la app responde error 500 y el log muestra una violación de `titulo_estado_check` o de `eventos_auditoria_accion_check`.
+
+**Comprobar:**
+```sql
+   SELECT conname, pg_get_constraintdef(oid)
+   FROM pg_constraint
+   WHERE conname IN ('titulo_estado_check', 'eventos_auditoria_accion_check');
+```
+Correcto: `titulo_estado_check` incluye `'REVOCADO'` y `'SUSTITUIDO'`, y `eventos_auditoria_accion_check` incluye `'REVOCAR'` y `'SUSTITUIR'`. Si una restricción no existe en tu base, no hay nada que aplicar para ella.
+
+**Si no coincide, aplica:**
+```sql
+   ALTER TABLE titulo DROP CONSTRAINT IF EXISTS titulo_estado_check;
+   ALTER TABLE titulo ADD CONSTRAINT titulo_estado_check
+       CHECK (estado IN ('PENDIENTE', 'APROBADO', 'RECHAZADO', 'REVOCADO', 'SUSTITUIDO'));
+
+   ALTER TABLE eventos_auditoria DROP CONSTRAINT IF EXISTS eventos_auditoria_accion_check;
+   ALTER TABLE eventos_auditoria ADD CONSTRAINT eventos_auditoria_accion_check
+       CHECK (accion IN ('REGISTRAR', 'APROBAR', 'RECHAZAR', 'REVOCAR', 'SUSTITUIR'));
+```
+Las columnas nuevas de `titulo` (`cambio_estado_por`, `fecha_cambio_estado`, `motivo_cambio_estado`) las crea Hibernate solas.
+
 ### 2026-10-22 · HU-4.7 (PR #23): restricciones en `titulo` y `graduados`
 
 **Síntoma si no se aplica:** ninguno visible. La app funciona, pero la base de datos acepta valores nulos o más largos de lo permitido y CA4 no se cumple en tu equipo.
