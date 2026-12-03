@@ -125,13 +125,28 @@ class IndicadorEcologicoTest {
         indicador.registrarCredencialEmitida();
         indicador.registrarVerificacion(true);
         indicador.registrarVerificacion(false);
+        indicador.registrarVerificacionNoCoincide();
 
         for (Meter medidor : registro.getMeters()) {
             for (Tag etiqueta : medidor.getId().getTags()) {
                 assertEquals(IndicadorEcologico.RESULTADO, etiqueta.getKey());
-                assertTrue(Set.of("valida", "no_encontrada").contains(etiqueta.getValue()));
+                assertTrue(Set.of("valida", "no_encontrada", "no_coincide")
+                        .contains(etiqueta.getValue()));
             }
         }
+    }
+
+    // HU-2.8: una verificacion que no coincide con la emision se cuenta aparte y no suma hojas.
+    @Test
+    void verificacionQueNoCoincideSeCuentaSinSumarHojas() {
+        double hojasAntes = registro.get(IndicadorEcologico.HOJAS).counter().count();
+
+        indicador.registrarVerificacionNoCoincide();
+
+        assertEquals(1, verificaciones("no_coincide"));
+        assertEquals(0, verificaciones("valida"));
+        assertEquals(0, verificaciones("no_encontrada"));
+        assertEquals(hojasAntes, registro.get(IndicadorEcologico.HOJAS).counter().count());
     }
 
     private double credenciales() {

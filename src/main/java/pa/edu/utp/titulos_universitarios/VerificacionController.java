@@ -54,7 +54,10 @@ public class VerificacionController {
                 .toUriString();
     }
 
-    /** P8: resultado. 200 si el titulo es valido; 404 en cualquier otro caso. */
+    /**
+     * P8: resultado. 200 si el titulo es valido; 409 si sus datos ya no coinciden
+     * con la huella de la emision (HU-2.8); 404 en cualquier otro caso.
+     */
     @GetMapping("/verificar/{codigo}")
     public String resultado(
             @PathVariable String codigo,
@@ -67,6 +70,14 @@ public class VerificacionController {
         if (resultado.isEmpty()) {
             response.setStatus(HttpStatus.NOT_FOUND.value());
             model.addAttribute("valido", false);
+            return "verificacion/resultado";
+        }
+
+        if (!resultado.get().coincide()) {
+            response.setStatus(HttpStatus.CONFLICT.value());
+            model.addAttribute("valido", false);
+            model.addAttribute("noCoincide", true);
+            model.addAttribute("resultado", resultado.get());
             return "verificacion/resultado";
         }
 

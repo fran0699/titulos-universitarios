@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
  * datos personales ni codigos de verificacion: la unica etiqueta es "resultado".
  *
  * En /actuator/prometheus se publican como titulos_credenciales_emitidas_total,
- * titulos_verificaciones_total{resultado="valida"|"no_encontrada"} y
+ * titulos_verificaciones_total{resultado="valida"|"no_encontrada"|"no_coincide"} y
  * titulos_papel_evitado_hojas_total.
  */
 @Component
@@ -28,6 +28,7 @@ public class IndicadorEcologico {
     private final Counter credencialesEmitidas;
     private final Counter verificacionesValidas;
     private final Counter verificacionesNoEncontradas;
+    private final Counter verificacionesNoCoinciden;
     private final Counter hojasEvitadas;
     private final double hojasPorCredencial;
     private final double hojasPorVerificacion;
@@ -46,6 +47,7 @@ public class IndicadorEcologico {
                 .register(registro);
         this.verificacionesValidas = contadorDeVerificaciones(registro, "valida");
         this.verificacionesNoEncontradas = contadorDeVerificaciones(registro, "no_encontrada");
+        this.verificacionesNoCoinciden = contadorDeVerificaciones(registro, "no_coincide");
         this.hojasEvitadas = Counter.builder(HOJAS)
                 .description("Hojas de papel evitadas por credenciales emitidas y verificaciones validas (estimacion)")
                 .register(registro);
@@ -62,6 +64,11 @@ public class IndicadorEcologico {
     public void registrarCredencialEmitida() {
         credencialesEmitidas.increment();
         hojasEvitadas.increment(hojasPorCredencial);
+    }
+
+    /** HU-2.8: la huella no coincide con la emision; cuenta la consulta sin sumar hojas. */
+    public void registrarVerificacionNoCoincide() {
+        verificacionesNoCoinciden.increment();
     }
 
     /** CA2 y CA3: una consulta de verificacion; solo la valida suma hojas. */

@@ -105,6 +105,13 @@
             this.fechaRevision = fechaRevision;
         }
 
+        @Column(name = "huella_integridad", length = 64)
+        private String huellaIntegridad;
+
+        public String getHuellaIntegridad() { return huellaIntegridad; }
+
+        public void setHuellaIntegridad(String huellaIntegridad) { this.huellaIntegridad = huellaIntegridad; }
+
         public Graduado getGraduado() { return graduado; }
 
         public void setGraduado(Graduado graduado) { this.graduado = graduado; }

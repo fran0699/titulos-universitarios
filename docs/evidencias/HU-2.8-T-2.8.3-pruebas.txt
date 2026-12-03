@@ -1,0 +1,21 @@
+HU-2.8 T-2.8.3 - La verificacion muestra la huella y "No coincide con la emision": matriz de verificacion
+Fecha: 2026-12-01
+Rama: claude/t-2.8.3-verificacion-huella (apilada sobre claude/t-2.8.2-credencial-huella)
+
+Resultado automatizado:
+- Comando: .\mvnw.cmd test
+- 224 pruebas, 0 fallos, 0 errores.
+- VerificacionHuellaIntegracionTest: 9 pruebas nuevas. VerificacionPublicaIntegracionTest (18) y VerificacionServiceTest (12) siguen en verde sin cambios.
+
+Criterios de aceptacion:
+- CA3 - Cumple. ca3_tituloSinCambios_muestraLaHuellaEnOchoGruposDeOcho: la pagina muestra la huella en 8 grupos de 8 con la etiqueta "Huella de integridad · Integrity fingerprint". ca3_laHuellaDeLaVerificacionEsLaMismaQueImprimeLaCredencial usa el mismo formato que la credencial (HuellaIntegridad.formatear). En la evidencia visual, la huella de la verificacion y la de la credencial son identicas (4274fbb7 207a56ef db0b0915 a90a70cc b705ad0b 6845a205 646cfc53 64ede2c8).
+- CA4 - Cumple. Se cambia por separado cada uno de los datos (nombre del graduado, nombre del titulo, fecha de emision, numero y tipo de documento) y la verificacion responde "No coincide con la emision · Does not match the issued record" y no "Titulo valido". ca4_noMuestraLosDatosDelTituloNiLaHuella: solo muestra codigo y fecha de la consulta, sin nombre, titulo, documento ni huella, y pide comunicarse con la institucion. El identificador no se prueba como dato cambiado: es la clave de busqueda; si cambia, el codigo ya no se encuentra.
+- CA7 - Cumple. Las 18 pruebas de VerificacionPublicaIntegracionTest siguen en verde sin modificarlas (P8 conserva todos sus elementos). Un titulo aprobado sin huella guardada (antes de HU-2.8, hasta que la aplicacion inicia) sigue mostrandose como valido, no se compara.
+
+Decision a confirmar con el grupo: la pagina de "No coincide" responde HTTP 409, igual que el acuerdo con HU-3.5 para la API. "No encontrado" sigue en 404.
+
+Evidencias:
+- HU-2.8-verificacion-valida.html: P8 de un titulo sin cambios, con la huella.
+- HU-2.8-verificacion-no-coincide.html: P8 del mismo titulo tras cambiar el nombre del graduado.
+  Ambas se generan con las pruebas (CSS incluido) y se abren en el navegador.
+- HU-2.8-verificacion-app-real.txt: prueba manual en la aplicacion real y el navegador (F12: 409 en la pagina de "No coincide", sin errores de recursos ni de JavaScript). El cambio de datos se hizo directo en una base H2 y no en pgAdmin con PostgreSQL, que no estaba disponible.

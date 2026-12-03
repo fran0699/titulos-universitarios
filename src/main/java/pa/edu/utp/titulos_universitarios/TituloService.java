@@ -219,6 +219,8 @@ public class TituloService {
         registrarRevision(titulo, EstadoTitulo.APROBADO, usuario);
 
         titulo.setIdentificador(identificadorGenerator.generar());
+        // T-2.8.1 (HU-2.8): la huella se fija al aprobar.
+        titulo.setHuellaIntegridad(HuellaIntegridad.calcular(titulo));
 
         Titulo guardado = tituloRepository.save(titulo);
 

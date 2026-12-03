@@ -26,6 +26,9 @@ public class VerificacionApiController {
 
     private static final String NO_ENCONTRADO = "No encontrado \u00b7 Not found";
 
+    private static final String NO_COINCIDE =
+            "No coincide con la emisión · Does not match the issued record";
+
     private final VerificacionService verificacionService;
 
     public VerificacionApiController(VerificacionService verificacionService) {
@@ -42,6 +45,13 @@ public class VerificacionApiController {
             // mal escrito, inexistente, pendiente o rechazado.
             return responder(HttpStatus.NOT_FOUND,
                     new RespuestaError(false, NO_ENCONTRADO));
+        }
+
+        if (!resultado.get().coincide()) {
+            // HU-2.8 / HU-3.5: los datos cambiaron despues de emitir. Sin datos
+            // del titulo: solo valido:false y el mensaje.
+            return responder(HttpStatus.CONFLICT,
+                    new RespuestaError(false, NO_COINCIDE));
         }
 
         return responder(HttpStatus.OK, RespuestaTitulo.de(resultado.get()));
@@ -70,7 +80,8 @@ public class VerificacionApiController {
             String institucion,
             String fechaEmision,
             String codigo,
-            String fechaConsulta) {
+            String fechaConsulta,
+            String huella) {
 
         static RespuestaTitulo de(ResultadoVerificacion resultado) {
             return new RespuestaTitulo(
@@ -82,7 +93,9 @@ public class VerificacionApiController {
                     resultado.institucion(),
                     resultado.fechaEmisionIso(),
                     resultado.codigo(),
-                    resultado.fechaConsultaIso());
+                    resultado.fechaConsultaIso(),
+                    // Acuerdo HU-2.8/HU-3.5: los 64 caracteres, sin espacios.
+                    resultado.huella().replace(" ", ""));
         }
     }
 }

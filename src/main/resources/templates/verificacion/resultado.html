@@ -22,7 +22,7 @@
             <h1>Título válido<span class="verif-en">Valid degree</span></h1>
         </div>
 
-        <div class="verif-estado verif-estado-no" th:unless="${valido}" role="status">
+        <div class="verif-estado verif-estado-no" th:if="${!valido and noCoincide == null}" role="status">
             <svg class="verif-icono" width="40" height="40" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2" stroke-linecap="round"
                  stroke-linejoin="round" aria-hidden="true">
@@ -31,6 +31,35 @@
             </svg>
             <h1>No encontrado<span class="verif-en">Not found</span></h1>
         </div>
+
+        <div class="verif-estado verif-estado-no" th:if="${noCoincide}" role="status">
+            <svg class="verif-icono" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3 2 20h20L12 3z"></path>
+                <path d="M12 10v4M12 17.5v.01"></path>
+            </svg>
+            <h1>No coincide con la emisión<span class="verif-en">Does not match the issued record</span></h1>
+        </div>
+
+        <dl class="verif-datos" th:if="${noCoincide}">
+            <div class="verif-dato">
+                <dt>Código <span class="verif-en">Code</span></dt>
+                <dd class="verif-codigo" th:text="${resultado.codigo}">código</dd>
+            </div>
+            <div class="verif-dato">
+                <dt>Consultado <span class="verif-en">Checked on</span></dt>
+                <dd><span th:text="${resultado.fechaConsultaEs}">26 de octubre de 2026, 14:35</span>
+                    (hora de Panamá, UTC−5)<br>
+                    <span th:text="${resultado.fechaConsultaEn}">October 26, 2026, 14:35</span>
+                    (Panama time, UTC−5)</dd>
+            </div>
+        </dl>
+
+        <p class="verif-ayuda" th:if="${noCoincide}">
+            Los datos de este título cambiaron después de emitir la credencial. Comuníquese con la institución.
+            <span class="verif-en">The data of this degree changed after the credential was issued. Please contact the institution.</span>
+        </p>
 
         <dl class="verif-datos" th:if="${valido}">
             <div class="verif-dato">
@@ -60,6 +89,10 @@
                 <dd class="verif-codigo" th:text="${resultado.codigo}">código</dd>
             </div>
             <div class="verif-dato">
+                <dt>Huella de integridad <span class="verif-en">Integrity fingerprint</span></dt>
+                <dd class="verif-codigo" th:text="${resultado.huella}">huella</dd>
+            </div>
+            <div class="verif-dato">
                 <dt>Consultado <span class="verif-en">Checked on</span></dt>
                 <dd><span th:text="${resultado.fechaConsultaEs}">26 de octubre de 2026, 14:35</span>
                     (hora de Panamá, UTC−5)<br>
@@ -68,7 +101,7 @@
             </div>
         </dl>
 
-        <p class="verif-ayuda" th:unless="${valido}">
+        <p class="verif-ayuda" th:if="${!valido and noCoincide == null}">
             No se encontró un título válido con ese código.
             <span class="verif-en">No valid degree was found with that code.</span>
         </p>

@@ -146,6 +146,21 @@ class TituloServiceTest {
     }
 
     @Test
+    void aprobarTituloPendiente_debeGuardarSuHuellaDeIntegridad() {
+        Titulo titulo = tituloPendiente();
+        titulo.setGraduado(graduadoValido());
+
+        when(tituloRepository.findById(1L)).thenReturn(Optional.of(titulo));
+        when(identificadorGenerator.generar()).thenReturn("ID-123");
+        when(tituloRepository.save(titulo)).thenReturn(titulo);
+
+        Titulo resultado = tituloService.aprobar(1L, "aprobador1");
+
+        assertNotNull(resultado.getHuellaIntegridad());
+        assertEquals(HuellaIntegridad.calcular(resultado), resultado.getHuellaIntegridad());
+    }
+
+    @Test
     void rechazarTituloPendiente_debeQuedarRechazadoConRevisorYFecha() {
         Titulo titulo = tituloPendiente();
 

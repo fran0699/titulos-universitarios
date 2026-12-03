@@ -77,6 +77,7 @@ La aplicación cuenta las credenciales PDF generadas y las verificaciones, y sum
 | `titulos_credenciales_emitidas_total` | Credenciales PDF generadas con éxito; cada descarga cuenta |
 | `titulos_verificaciones_total{resultado="valida"}` | Verificaciones de un título aprobado (página pública y API) |
 | `titulos_verificaciones_total{resultado="no_encontrada"}` | Verificaciones de un código inexistente, inválido o de un título no aprobado |
+| `titulos_verificaciones_total{resultado="no_coincide"}` | Verificaciones de un título aprobado cuyos datos cambiaron después de emitir (huella no coincide); no suma hojas |
 | `titulos_papel_evitado_hojas_total` | Hojas evitadas: credenciales × 1 + verificaciones válidas × 2 |
 
 Ninguna métrica lleva datos personales ni códigos de verificación.
