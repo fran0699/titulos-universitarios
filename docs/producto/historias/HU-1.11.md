@@ -63,10 +63,10 @@
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-1.11.1 | Archivo del catálogo con todos los programas, según las reglas de arriba. Subirlo temprano en un PR propio, para que el revisor tenga tiempo de compararlo. | Aldo Bovell | — |
-| T-1.11.2 | Tabla `programas`, carga al iniciar y validación del programa al registrar (CA2, CA4 a CA6). Pruebas. | Aldo Bovell | — |
-| T-1.11.3 | Campo «Programa» con sugerencias en P3 (CA3). Pruebas con MockMvc, evidencia (captura de las sugerencias y del error) y la fila de P3 en la tabla de estado de la guía. | Aldo Bovell | — |
+| T-1.11.1 | Archivo del catálogo con todos los programas, según las reglas de arriba. Subirlo temprano en un PR propio, para que el revisor tenga tiempo de compararlo. | Aldo Bovell | #66 |
+| T-1.11.2 | Tabla `programas`, carga al iniciar y validación del programa al registrar (CA2, CA4 a CA6). Pruebas. | Aldo Bovell | #67 |
+| T-1.11.3 | Campo «Programa» con sugerencias en P3 (CA3). Pruebas con MockMvc, evidencia (captura de las sugerencias y del error) y la fila de P3 en la tabla de estado de la guía. | Aldo Bovell | #67 |
 
 ## Estado
 
-Pendiente.
+Completo (S10). PR #66 (catálogo) y PR #67 (validación y campo con sugerencias). Evidencias: [sugerencias](../../evidencias/HU-1.11-sugerencias.png) y [error](../../evidencias/HU-1.11-error.png).

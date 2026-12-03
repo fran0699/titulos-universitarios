@@ -21,7 +21,7 @@ Las historias que ya tienen criterios de aceptación detallados enlazan a su arc
 | [HU-1.8](historias/HU-1.8.md) | Funcional | Como personal autorizado (registrador o aprobador), quiero buscar los títulos por nombre o documento del graduado, o por el nombre del título, filtrarlos por estado y verlos por páginas, para encontrar un registro entre miles sin recorrer la lista completa. | Precisión | Media | 3 | Completo (S8) |
 | HU-1.9 | Funcional | Como institución, necesito que solo el rol REGISTRADOR registre títulos, en una página propia, para que nadie apruebe un título que él mismo registró. | Precisión / Seguridad | Alta | 3 | Completo (S4) |
 | HU-1.10 | Funcional | Como registrador, quiero identificar al graduado por su tipo y número de documento (cédula o pasaporte) para no confundir personas con el mismo nombre ni registrar dos veces el mismo título. | Precisión | Alta | 5 | Completo (S4) |
-| [HU-1.11](historias/HU-1.11.md) | Funcional | Como registrador, quiero elegir el programa de un catálogo oficial, con sugerencias mientras escribo, para que un mismo título no quede escrito de formas distintas. | Precisión | Alta | 5 | Pendiente |
+| [HU-1.11](historias/HU-1.11.md) | Funcional | Como registrador, quiero elegir el programa de un catálogo oficial, con sugerencias mientras escribo, para que un mismo título no quede escrito de formas distintas. | Precisión | Alta | 5 | Completo (S10) |
 
 ## EP-02 · Aprobación y emisión de la credencial — 25 pts (25 completados)
 

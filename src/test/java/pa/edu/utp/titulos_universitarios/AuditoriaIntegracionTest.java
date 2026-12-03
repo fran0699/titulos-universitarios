@@ -86,7 +86,8 @@ class AuditoriaIntegracionTest {
     void registrar_persisteUnEventoRegistrarConElUsuarioDeLaSesion() {
         Titulo titulo = new Titulo();
         titulo.setNombreGraduado("Ana Pérez");
-        titulo.setNombreTitulo("Licenciatura en Desarrollo de Software");
+        // HU-1.11: el registro exige un programa del catalogo oficial.
+        titulo.setNombreTitulo("Licenciatura en Desarrollo y Gestión de Software");
         Graduado graduado = new Graduado();
         graduado.setTipoDocumento(TipoDocumento.CEDULA);
         graduado.setNumeroDocumento("8-123-456");

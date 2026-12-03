@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -15,6 +16,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -23,6 +25,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import pa.edu.utp.titulos_universitarios.entity.AccionAuditoria;
 import pa.edu.utp.titulos_universitarios.entity.Graduado;
+import pa.edu.utp.titulos_universitarios.entity.Programa;
 import pa.edu.utp.titulos_universitarios.entity.TipoDocumento;
 import pa.edu.utp.titulos_universitarios.repository.GraduadoRepository;
 
@@ -44,8 +47,20 @@ class TituloServiceTest {
     @Mock
     private CredencialPdfService credencialPdfService;
 
+    @Mock
+    private ProgramaService programaService;
+
     @InjectMocks
     private TituloService tituloService;
+
+    // HU-1.11: en estas pruebas todo nombre de programa existe en el catalogo;
+    // la validacion del catalogo se prueba en TituloProgramaIntegracionTest.
+    @BeforeEach
+    void catalogoAceptaTodo() {
+        lenient().when(programaService.buscarActivoPorNombre(any()))
+                .thenAnswer(invocacion -> Optional.of(new Programa(
+                        invocacion.getArgument(0), "Facultad de prueba", true)));
+    }
 
     private Graduado graduadoValido() {
         return new Graduado(

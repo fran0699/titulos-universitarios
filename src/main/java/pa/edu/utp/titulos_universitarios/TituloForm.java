@@ -27,9 +27,10 @@ public class TituloForm {
     )
     private String nombreGraduado;
 
-    @NotBlank(message = "El nombre del título es obligatorio.")
+    // HU-1.11: el campo se llama «Programa» y solo acepta uno del catálogo.
+    @NotBlank(message = "Elija un programa del catálogo.")
     @Size(min = 5, max = 150,
-            message = "El nombre del título debe tener entre 5 y 150 caracteres.")
+            message = "Elija un programa del catálogo.")
     private String nombreTitulo;
 
     public TipoDocumento getTipoDocumento() {
