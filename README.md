@@ -83,7 +83,7 @@ Cada integrante debe:
 1. Tener PostgreSQL instalado localmente, con una base de datos llamada `titulos_db` (paso a paso y solución de problemas: [configuración de PostgreSQL](docs/tecnico/configuracion-postgresql.md)).
 2. En IntelliJ: **Edit Configurations** → tu configuración de ejecución → **Environment variables** → agregar las variables, separadas por `;`:
 ```
-   DB_PASSWORD=tu_contraseña_local;PROMETHEUS_PASSWORD=contraseña_de_12_o_mas_caracteres
+   DB_PASSWORD=tu_contraseña_local;PROMETHEUS_PASSWORD=contraseña_de_12_o_mas_caracteres;TITULOS_REGISTRADOR_USUARIO=registrador_oficial;TITULOS_REGISTRADOR_PASSWORD=contraseña_segura_de_12_caracteres;TITULOS_APROBADOR_USUARIO=aprobador_oficial;TITULOS_APROBADOR_PASSWORD=otra_contraseña_segura_de_12_caracteres
 ```
 3. El usuario por defecto es `postgres`. Si usas otro usuario, agrega también:
 ```
@@ -92,12 +92,19 @@ Cada integrante debe:
 
 ### Variables de entorno
 
+
 | Variable | Obligatoria | Para qué sirve |
 |---|---|---|
 | `DB_PASSWORD` | Sí | Contraseña de PostgreSQL. |
 | `DB_USERNAME` | No (por defecto `postgres`) | Usuario de PostgreSQL. |
 | `PROMETHEUS_PASSWORD` | Para el monitoreo | Contraseña del usuario técnico `prometheus` (rol `MONITOREO`), mínimo 12 caracteres. Sin ella la app arranca, pero no crea ese usuario y Prometheus no puede leer las métricas (HU-4.10). |
 | `TITULOS_VERIFICACION_URL` | No (por defecto `http://localhost:8080/verificar`) | URL base impresa en la credencial y usada por su QR; puede terminar en `/`. |
+| `SPRING_PROFILES_ACTIVE` | No (por defecto, perfil oficial) | Perfil activo de Spring. Usa `demo` exclusivamente para activar el modo demostración (HU-4.6). |
+| `TITULOS_REGISTRADOR_USUARIO` | Para crear el registrador oficial | Nombre de usuario inicial del personal con rol `REGISTRADOR`. No puede ser `registrador1` ni `aprobador1`. |
+| `TITULOS_REGISTRADOR_PASSWORD` | Para crear el registrador oficial | Contraseña inicial del registrador. Mínimo 12 caracteres. |
+| `TITULOS_APROBADOR_USUARIO` | Para crear el aprobador oficial | Nombre de usuario inicial del personal con rol `APROBADOR`. No puede ser `registrador1` ni `aprobador1`. |
+| `TITULOS_APROBADOR_PASSWORD` | Para crear el aprobador oficial | Contraseña inicial del aprobador. Mínimo 12 caracteres. |
+
 
 Las contraseñas nunca se escriben en el repositorio.
 
@@ -162,11 +169,67 @@ ALTER TABLE usuarios ADD CONSTRAINT usuarios_rol_check
 
 ## Correr la aplicación
 
-```
+### Modo oficial (predeterminado)
+
+Configura las variables de entorno de la base de datos y las credenciales iniciales del personal. No actives el perfil `demo`.
+
+```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-Abre http://localhost:8080 e inicia sesión con `registrador1` o `aprobador1` (contraseña `clave1234`). Son usuarios de prueba que se crean solo si la tabla `usuarios` está vacía; sirven únicamente para desarrollo.
+Los usuarios iniciales se crean únicamente si todavía no existen en la base de datos:
+
+- Registrador: configurado mediante `TITULOS_REGISTRADOR_USUARIO` y `TITULOS_REGISTRADOR_PASSWORD`.
+- Aprobador: configurado mediante `TITULOS_APROBADOR_USUARIO` y `TITULOS_APROBADOR_PASSWORD`.
+
+Las contraseñas deben tener al menos 12 caracteres. Si las variables no están configuradas correctamente, la aplicación arranca, pero no crea el usuario correspondiente y registra una advertencia en el log.
+
+### Modo demostración
+
+Para activar el modo demostración, ejecuta:
+
+```powershell
+$env:SPRING_PROFILES_ACTIVE="demo"
+.\mvnw.cmd spring-boot:run
+```
+
+Abre http://localhost:8080/login.
+
+Aparecerán la franja «Modo demostración» y los botones de acceso rápido:
+
+| Usuario | Contraseña | Rol |
+|---|---|---|
+| `registrador1` | `clave1234` | REGISTRADOR |
+| `aprobador1` | `clave1234` | APROBADOR |
+
+Los botones rellenan el formulario de inicio de sesión, pero el usuario debe pulsar «Ingresar».
+
+El modo demostración está destinado exclusivamente al desarrollo y las presentaciones. No debe utilizarse en la versión oficial.
+
+Para volver al modo oficial en PowerShell, cierra esa terminal o ejecuta:
+
+```powershell
+Remove-Item Env:SPRING_PROFILES_ACTIVE -ErrorAction SilentlyContinue
+```
+
+**Consideraciones:**
+
+- Los usuarios iniciales oficiales y los usuarios de demostración se crean únicamente si no existen.
+- Cambiar las variables de entorno no modifica las contraseñas de usuarios que ya existen.
+- Al arrancar sin el perfil `demo`, se eliminan los usuarios reservados `registrador1` y `aprobador1`.
+- Las contraseñas se almacenan cifradas mediante BCrypt.
+- El usuario técnico `prometheus` continúa gestionándose independientemente del perfil activo.
+
+### Inicio mediante archivos por lotes (.bat)
+
+También se incluyen dos archivos para facilitar el inicio de la aplicación en Windows:
+
+- `iniciar-oficial.bat`: inicia la aplicación con el perfil oficial predeterminado.
+- `iniciar-demo.bat`: inicia la aplicación con el perfil `demo`, habilitando los usuarios y accesos de demostración.
+
+Para utilizarlos, ejecuta el archivo correspondiente desde la carpeta raíz del proyecto. Ambos solicitan la contraseña de PostgreSQL mediante una entrada segura en la terminal.
+
+En el modo oficial, las variables de entorno de los usuarios iniciales deben estar configuradas previamente. Los archivos por lotes no almacenan contraseñas ni modifican las credenciales existentes.
 
 ## Correr las pruebas
 

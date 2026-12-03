@@ -44,7 +44,9 @@ class LoginPaginaIntegracionTest {
                 .andExpect(content().string(not(containsString("Cerraste sesión correctamente"))))
                 // Sin el perfil demo no hay franja ni botones de prueba.
                 .andExpect(content().string(not(containsString("Modo demostración"))))
-                .andExpect(content().string(not(containsString("usuario=registrador"))))
+                .andExpect(content().string(not(containsString("Entrar con un usuario de prueba"))))
+                .andExpect(content().string(not(containsString("demo=registrador"))))
+                .andExpect(content().string(not(containsString("demo=aprobador"))))
                 // Pública y sin encabezado ni menú interno.
                 .andExpect(content().string(not(containsString("app-header"))));
     }
@@ -104,8 +106,8 @@ class LoginPaginaIntegracionTest {
     @Test
     void alIniciarSesionElPersonalLlegaATitulos() throws Exception {
         mockMvc.perform(post("/login")
-                        .param("username", "registrador1")
-                        .param("password", "clave1234")
+                        .param("username", "registrador_test")
+                        .param("password", "PruebaRegistrador123")
                         .with(csrf()))
                 .andExpect(redirectedUrl("/"));
         mockMvc.perform(get("/")

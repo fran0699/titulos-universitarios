@@ -210,7 +210,7 @@ Generada con PDFBox y ZXing · HU-2.4, HU-2.5, HU-2.8
 
 | Pantalla | Estado | Diferencias con la guía |
 |---|---|---|
-| P1 · Iniciar sesión | Parcial | Página propia desde HU-1.5 (Sprint 8, PR #45), sin estilos en línea. La parte visual del modo demostración (franja y botones, solo con el perfil `demo`) ya está; los usuarios iniciales y la regla de que fuera de `demo` no existan usuarios de prueba siguen pendientes (HU-4.6). |
+| P1 · Iniciar sesión | Implementada | Página propia desde HU-1.5 (Sprint 8, PR #45), sin estilos en línea. HU-4.6 incorpora la franja y los botones de acceso rápido con el perfil `demo`, los usuarios de demostración y la gestión de usuarios iniciales oficiales mediante variables de entorno. Fuera del perfil `demo`, no aparecen los accesos de demostración y se eliminan los usuarios reservados. |
 | P2 · Títulos | Parcial | Con búsqueda por nombre, documento o título, filtro por estado y paginación de 20 (HU-1.8, Sprint 8, PR #47). Sin «Ver» (HU-2.6). Tiene las columnas Estado y Credencial: «Descargar PDF» va en la lista hasta que exista el detalle (decisión del 20/10/2026). El estado se muestra como texto (`PENDIENTE`), sin insignia ni icono (sin historia asignada). |
 | P3 · Registrar título | Implementada | El título es texto libre de 5–150 caracteres hasta el catálogo (HU-1.11). El duplicado se rechaza con el error bajo «Nombre del título», todavía sin el enlace al registro existente (HU-2.6). |
 | P4 · Bandeja de revisión | Parcial | Sin «Ver» (HU-2.6). «Rechazar» usa el estilo de peligro y abre la página de confirmación (HU-2.7, PR #42). |

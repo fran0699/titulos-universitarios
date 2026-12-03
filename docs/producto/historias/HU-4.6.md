@@ -66,8 +66,41 @@
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
 | T-4.6.1 | Usuarios: los de prueba solo con el perfil `demo` (y su eliminación sin él) y los iniciales por variables de entorno, con sus advertencias. Pruebas con y sin el perfil (CA1, CA2, CA4 a CA6). | Marleni Barria | — |
-| T-4.6.2 | Franja y botones en la página de inicio de sesión (CA3); README (CA7) y «Acción requerida para el equipo» en el PR. Evidencia: capturas de la página con y sin el perfil, y del log sin las variables. | Marleni Barria | — |
+| T-4.6.2 | Franja y botones en la página de inicio de sesión (CA3); README (CA7), scripts de inicio y documentación de evidencias. | Marleni Barria | — |
+
+## Pruebas realizadas
+
+| Prueba | Resultado |
+|---|---|
+| Suite completa de pruebas automatizadas (`mvnw clean test`) | 213 pruebas aprobadas, 0 fallos, 0 errores y 0 omitidas. |
+| Inicio con perfil `demo` | Correcto. |
+| Inicio sin perfil `demo` | Correcto. |
+| Acceso de demostración como REGISTRADOR | Correcto. |
+| Acceso de demostración como APROBADOR | Correcto. |
+| Acceso oficial como REGISTRADOR | Correcto. |
+| Acceso oficial como APROBADOR | Correcto. |
+| Variables de entorno ausentes | La aplicación inicia y registra advertencias. |
+| Contraseña menor de 12 caracteres | El usuario no se crea y la aplicación inicia. |
+| Nombre reservado para demostración | El usuario no se crea y se registra una advertencia. |
+| Usuarios oficiales existentes | No se duplican ni se sobrescriben sus contraseñas. |
+| Parámetro `?demo=` sin perfil de demostración | Se ignora y no rellena el formulario. |
+
+## Evidencias
+
+Ubicación: `docs/evidencias/HU-4.6/`
+
+| Archivo | Descripción |
+|---|---|
+| `HU-4.6-demo-login-registrador.png` | Inicio de sesión demo del registrador. |
+| `HU-4.6-demo-login-aprobador.png` | Inicio de sesión demo del aprobador. |
+| `HU-4.6-demo-panel-registrador.png` | Panel del registrador en modo demo. |
+| `HU-4.6-demo-panel-aprobador.png` | Panel del aprobador en modo demo. |
+| `HU-4.6-oficial-login.png` | Inicio de sesión en modo oficial. |
+| `HU-4.6-oficial-login-registrador.png` | Acceso oficial del registrador. |
+| `HU-4.6-oficial-login-aprobador.png` | Acceso oficial del aprobador. |
+| `HU-4.6-oficial-panel-registrador.png` | Panel oficial del registrador. |
+| `HU-4.6-oficial-panel-aprobador.png` | Panel oficial del aprobador. |
 
 ## Estado
 
-Pendiente.
+Completada.
