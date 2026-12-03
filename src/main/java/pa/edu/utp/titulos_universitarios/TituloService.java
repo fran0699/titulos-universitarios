@@ -14,6 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import pa.edu.utp.titulos_universitarios.entity.AccionAuditoria;
 import pa.edu.utp.titulos_universitarios.entity.Graduado;
+import pa.edu.utp.titulos_universitarios.entity.Programa;
 import pa.edu.utp.titulos_universitarios.entity.TipoDocumento;
 import pa.edu.utp.titulos_universitarios.repository.GraduadoRepository;
 
@@ -31,18 +32,21 @@ public class TituloService {
     private final IdentificadorGenerator identificadorGenerator;
     private final AuditoriaService auditoriaService;
     private final CredencialPdfService credencialPdfService;
+    private final ProgramaService programaService;
 
     public TituloService(
             TituloRepository tituloRepository,
             GraduadoRepository graduadoRepository,
             IdentificadorGenerator identificadorGenerator,
             AuditoriaService auditoriaService,
-            CredencialPdfService credencialPdfService) {
+            CredencialPdfService credencialPdfService,
+            ProgramaService programaService) {
         this.tituloRepository = tituloRepository;
         this.graduadoRepository = graduadoRepository;
         this.identificadorGenerator = identificadorGenerator;
         this.auditoriaService = auditoriaService;
         this.credencialPdfService = credencialPdfService;
+        this.programaService = programaService;
     }
 
     @Transactional
@@ -94,8 +98,18 @@ public class TituloService {
                     "El tipo o número de documento del graduado no es válido.");
         }
 
-        String nombreTituloNormalizado =
-                titulo.getNombreTitulo().trim().replaceAll("\\s+", " ");
+        // HU-1.11 (CA4): solo se acepta el nombre de un programa activo del
+        // catalogo oficial, y el titulo guarda el nombre tal como esta en el
+        // catalogo (asi la regla de duplicados y la credencial usan siempre el
+        // mismo texto).
+        Programa programa = programaService
+                .buscarActivoPorNombre(
+                        titulo.getNombreTitulo().trim().replaceAll("\\s+", " "))
+                .orElseThrow(() -> new TituloValidationException(
+                        "nombreTitulo",
+                        "Elija un programa del catálogo."));
+
+        String nombreTituloNormalizado = programa.getNombre();
 
         Graduado graduado = graduadoRepository
                 .findByTipoDocumentoAndNumeroDocumento(
