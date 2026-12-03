@@ -1,6 +1,6 @@
 # HU-4.8 · Pruebas de acceso por rol y cabeceras de seguridad
 
-**Dueño: por asignar · Técnica · Seguridad · Prioridad Media · 3 pts · Sprint por planificar**
+**Dueño: Carolina Rodriguez · Técnica · Seguridad · Prioridad Media · 3 pts · Sprint 10**
 
 ## Redacción
 
@@ -47,14 +47,16 @@ No aplica: la historia solo agrega pruebas.
 ## Dependencias
 
 - Ninguna historia pendiente.
-- Las rutas que agreguen [HU-2.6](HU-2.6.md), [HU-2.7](HU-2.7.md) y [HU-3.2](HU-3.2.md) se suman a la prueba según la regla de negocio.
+- Las rutas de [HU-2.6](HU-2.6.md) y [HU-2.7](HU-2.7.md) ya están en main y entran en la prueba.
+- **Acuerdo entre [HU-3.2](HU-3.2.md) y [HU-4.8](HU-4.8.md)** (planificación del Sprint 10): HU-3.2 agrega sus rutas a la tabla «Rutas y acceso» de [arquitectura y seguridad](../../tecnico/arquitectura-y-seguridad.md#rutas-y-acceso). Si HU-3.2 entra a main antes que HU-4.8, la dueña de HU-4.8 incluye esas rutas en su prueba al traer main; si entra después, la dueña de HU-3.2 agrega sus casos a la prueba de HU-4.8.
+- **Acuerdo entre [HU-4.8](HU-4.8.md) y [HU-4.9](HU-4.9.md)** (planificación del Sprint 10): la prueba de las cabeceras de HU-4.8 (CA4) compara la CSP con el valor que tenga main. Si HU-4.9 entra después, su dueña deja en esa prueba el valor nuevo; si entra antes, HU-4.8 prueba ese valor.
 
 ## Tareas
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-4.8.1 | Prueba parametrizada de la tabla de acceso, con CSRF y HTTP Basic (CA1 a CA3, CA5 y CA6). | — | — |
-| T-4.8.2 | Prueba de las cabeceras (CA4) y evidencia (salida de las pruebas en CircleCI). | — | — |
+| T-4.8.1 | Prueba parametrizada de la tabla de acceso, con CSRF y HTTP Basic (CA1 a CA3, CA5 y CA6). | Carolina Rodriguez | — |
+| T-4.8.2 | Prueba de las cabeceras (CA4) y evidencia (salida de las pruebas en CircleCI). | Carolina Rodriguez | — |
 
 ## Estado
 
