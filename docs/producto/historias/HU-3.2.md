@@ -1,6 +1,6 @@
 # HU-3.2 · Revocar o sustituir un título
 
-**Dueño: por asignar · Funcional · Verificabilidad internacional · Prioridad Media · 5 pts (antes 3) · Sprint por planificar**
+**Dueño: María González · Funcional · Verificabilidad internacional · Prioridad Media · 5 pts (antes 3) · Sprint 10**
 
 ## Redacción
 
@@ -71,4 +71,4 @@
 
 ## Estado
 
-Pendiente.
+En revisión (S10). PR #64. Evidencias (capturas del detalle y de la verificación en los dos estados) pendientes.

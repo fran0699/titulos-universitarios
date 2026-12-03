@@ -122,7 +122,7 @@ La app usa `spring.jpa.hibernate.ddl-auto=update`: Hibernate crea las tablas y c
 
 
 
-### 2026-12-03 · HU-3.2 (PR pendiente): estados REVOCADO y SUSTITUIDO, acciones REVOCAR y SUSTITUIR
+### 2026-12-03 · HU-3.2 (PR #64): estados REVOCADO y SUSTITUIDO, acciones REVOCAR y SUSTITUIR
 
 **Síntoma si no se aplica:** al revocar o sustituir un título, la app responde error 500 y el log muestra una violación de `titulo_estado_check` o de `eventos_auditoria_accion_check`.
 
