@@ -17,7 +17,7 @@ GET /api/verificar/{código}
 
 La API usa el mismo servicio que la página pública `/verificar/{código}` (`VerificacionService.consultar`), así que decide igual:
 
-- Solo los títulos en estado APROBADO se verifican.
+- Se verifican los títulos APROBADOS. Uno REVOCADO o SUSTITUIDO (HU-3.2) responde 410 con su estado.
 - Un código con formato inválido, inexistente o de un título que no está aprobado (pendiente o rechazado) da la misma respuesta (404), para no revelar qué códigos existen.
 - Si los datos del título ya no coinciden con su huella de integridad (HU-2.8), responde 409 sin los datos del título.
 - El documento del graduado siempre sale enmascarado. No se devuelven el documento completo, quién aprobó ni el id interno.
@@ -59,6 +59,30 @@ El cuerpo no repite el código recibido.
 
 El título existe y está aprobado, pero sus datos cambiaron después de emitirlo. Le permite al otro sistema distinguir «no existe» de «existe, pero sus datos cambiaron».
 
+## Respuesta 410 (revocado o sustituido)
+
+```json
+{
+  "valido": false,
+  "estado": "REVOCADO",
+  "mensaje": "Revocado · Revoked",
+  "graduado": "Nombre del graduado",
+  "tipoDocumento": "Cédula",
+  "documentoEnmascarado": "•-•••-••67",
+  "titulo": "Licenciatura en Ingeniería de Software",
+  "institucion": "Universidad Tecnológica de Panamá",
+  "fechaEmision": "2026-10-10",
+  "codigo": "aaaaaaaa-1111-4111-8111-111111111111",
+  "fechaCambio": "2026-12-03",
+  "fechaConsulta": "2026-12-03T11:27:12-05:00"
+}
+```
+
+- `estado`: `REVOCADO` o `SUSTITUIDO`. Con `SUSTITUIDO`, el `mensaje` es «Sustituido · Replaced — Pida al graduado la credencial vigente · Ask the graduate for the current credential».
+- `fechaCambio`: día de la revocación o sustitución, `AAAA-MM-DD`, en hora de Panamá.
+- No lleva la huella y nunca el motivo: el motivo es interno.
+- El estado se decide antes que la huella: un título revocado responde 410 aunque sus datos hayan cambiado.
+
 ## Códigos de estado
 
 | Código | Cuándo |
@@ -66,6 +90,7 @@ El título existe y está aprobado, pero sus datos cambiaron después de emitirl
 | 200 | El título existe y está APROBADO. |
 | 404 | Código con formato inválido, inexistente, o de un título que no está APROBADO. |
 | 409 | El título está APROBADO, pero sus datos no coinciden con su huella de integridad. |
+| 410 | El título está REVOCADO o SUSTITUIDO (HU-3.2). |
 | 405 | Se usó un método distinto de GET. |
 
 ## Encabezados
@@ -81,10 +106,6 @@ Todas las respuestas llevan:
 curl -i http://localhost:8080/api/verificar/aaaaaaaa-1111-4111-8111-111111111111
 ```
 
-## Cuando entre HU-3.2
-
-Con HU-3.2 (revocado y sustituido), la respuesta incluirá el estado del título. Esta página se actualiza cuando ese cambio llegue a `main`.
-
 ## Pruebas
 
-`VerificacionApiIntegracionTest` cubre los criterios CA1 a CA6 y `VerificacionApiHuellaIntegracionTest`, la huella y el 409.
+`VerificacionApiIntegracionTest` cubre los criterios CA1 a CA6 `VerificacionApiHuellaIntegracionTest`, la huella y el 409, y `VerificacionRevocadoIntegracionTest`, el 410 de revocados y sustituidos (HU-3.2).
