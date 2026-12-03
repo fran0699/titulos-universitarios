@@ -57,16 +57,24 @@ graduados 1 ──── N titulo           usuarios           eventos_auditoria
 | `/titulos/{id}/rechazar`, `/revocar` y `/sustituir` (confirmación) | GET | 403 | Sí | 403 | Inicio de sesión |
 | `/titulos/{id}/revocar` y `/sustituir` | POST | 403 | Sí | 403 | Inicio de sesión |
 | `/titulos/{id}/credencial` (PDF) | GET | Sí | Sí | 403 | Inicio de sesión |
+| `/titulos/{id}` (detalle) | GET | Sí | Sí | 403 | Inicio de sesión |
 | `/auditoria` (consulta de la auditoría) | GET | 403 | Sí | 403 | Inicio de sesión |
 | `/actuator/**` (métricas) | GET | 403 | 403 | Sí (HTTP Basic) | 401 |
 | `/verificar` y `/verificar/{código}` (verificación pública) | GET | Público | Público | Público | Público |
-| `/login`, `/error`, `/favicon.ico`, `/css/verificacion.css` | — | Público | Público | Público | Público |
+| `/api/verificar/{código}` (API pública) | GET | Público | Público | Público | Público |
+| `/login`, `/error`, `/favicon.ico`, `/css/verificacion.css` | GET | Público | Público | Público | Público |
+| `/css/titulos.css` | GET | Público | Público | Público | Público |
 
 - En las pantallas, «403» para MONITOREO es después de iniciar sesión con el formulario. Si alguien envía HTTP Basic a una pantalla, la aplicación lo ignora y lo manda al inicio de sesión.
 - La credencial de un título que no existe o no está APROBADO responde 404, para no revelar si el título existe.
 - La verificación pública de un título REVOCADO o SUSTITUIDO responde 410 (página y API) con los datos mínimos y la fecha del cambio; nunca muestra el motivo, que es interno (HU-3.2).
 - En la verificación pública, un código que no es un UUID, que no existe o de un título que no está APROBADO responde igual: 404 «No encontrado · Not found». El que no es UUID ni siquiera consulta la base de datos (HU-3.1).
 - La comprobación con curl y el navegador está en [`docs/evidencias/HU-4.10-matriz-acceso.txt`](../evidencias/HU-4.10-matriz-acceso.txt) y se repitió en el Sprint 6 en [`HU-4.11-matriz-acceso.txt`](../evidencias/HU-4.11-matriz-acceso.txt) (12 de 12).
+
+- La API pública responde 404 en formato JSON cuando el código no existe, sin exigir autenticación a ninguno de los cuatro perfiles (HU-4.8).
+- Las pruebas automatizadas de HU-4.8 están en `SeguridadRutasIntegrationTest.java`. Comprueban las rutas de esta tabla para los cuatro perfiles, la protección CSRF, la restricción de HTTP Basic en las pantallas y las cinco cabeceras de seguridad mediante MockMvc.
+
+- Evidencias de HU-4.8: [pruebas locales (435 pruebas exitosas)](../evidencias/HU-4.8-pruebas-locales.png) y [CircleCI (pipeline 217 exitoso)](../evidencias/HU-4.8-circleci.png).
 
 ## Cómo funciona la seguridad
 
@@ -123,7 +131,7 @@ Las pruebas usan `src/test/resources/application-test.properties`: H2 en memoria
 | HSTS | Nikto lo marca ausente porque la aplicación corre con HTTP; la cabecera solo se envía con HTTPS | Verificar cuando haya HTTPS |
 | Páginas de error | Se ve la página genérica de Spring Boot (Whitelabel), sin detalles técnicos | HU-4.5 |
 | Estilos en línea | La CSP permite `style-src 'unsafe-inline'` porque la página de inicio de sesión de Spring los usa, y `pendientes.html` tiene 2 | HU-1.5 y HU-4.9 |
-| Pruebas de acceso por rol | Hay pruebas con MockMvc para la credencial, la auditoría, la verificación pública y el inicio de sesión; faltan las de todas las rutas y las cabeceras | HU-4.8 |
+| Pruebas de acceso por rol | Matriz automatizada de acceso por roles, CSRF, HTTP Basic y cabeceras de seguridad implementada con MockMvc. Validación local y CircleCI completadas correctamente | HU-4.8 |
 | Hash de integridad | La credencial y la verificación pública todavía no lo muestran | HU-2.8 |
 | Error de los filtros de auditoría | `AuditoriaController` decide bajo qué campo mostrar el error buscando en el texto del mensaje. Conviene que la excepción diga el campo, como `TituloValidationException` en el registro | Sin historia; recomendado |
 | Dependencia `spring-boot-h2console` | Está sin `scope` de pruebas. La consola no está activada, así que no expone nada, pero conviene moverla a `test` o quitarla | Sin historia; decidir en el equipo |
