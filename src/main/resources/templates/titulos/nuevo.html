@@ -94,6 +94,11 @@
                 <small class="field-error"
                        th:if="${#fields.hasErrors('nombreTitulo')}"
                        th:errors="*{nombreTitulo}"></small>
+
+                <a th:if="${tituloDuplicadoId != null}"
+                   th:href="@{/titulos/{id}(id=${tituloDuplicadoId})}">
+                    Ver título existente
+                </a>
             </div>
 
             <div class="form-actions">

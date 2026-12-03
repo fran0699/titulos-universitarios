@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -113,13 +114,16 @@ public class TituloService {
                         "El documento ya está registrado con otro nombre.");
             }
 
-            if (tituloRepository
-                    .existsByGraduado_IdAndNombreTituloIgnoreCase(
+            Optional<Titulo> tituloExistente = tituloRepository
+                    .findByGraduado_IdAndNombreTituloIgnoreCase(
                             graduado.getId(),
-                            nombreTituloNormalizado)) {
+                            nombreTituloNormalizado);
+
+            if (tituloExistente.isPresent()) {
                 throw new TituloValidationException(
                         "nombreTitulo",
-                        "Este graduado ya tiene registrado ese título.");
+                        "Este graduado ya tiene registrado ese título.",
+                        tituloExistente.get().getId());
             }
         }
 
@@ -155,6 +159,12 @@ public class TituloService {
 
     public List<Titulo> listar() {
         return tituloRepository.findAll();
+    }
+
+    // HU-2.6: consulta los datos de un título para mostrar su detalle.
+    @Transactional(readOnly = true)
+    public Optional<Titulo> obtenerDetalle(Long id) {
+        return tituloRepository.buscarDetallePorId(id);
     }
 
     @Transactional(readOnly = true)

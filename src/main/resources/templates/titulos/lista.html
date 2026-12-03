@@ -91,7 +91,7 @@
                     <th scope="col">Título</th>
                     <th scope="col">Fecha de registro</th>
                     <th scope="col">Estado</th>
-                    <th scope="col">Credencial</th>
+                    <th scope="col">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -104,12 +104,10 @@
                     <td th:text="${titulo.estado}"></td>
                     <td>
                         <a class="button button-primary"
-                           th:if="${titulo.estado != null and titulo.estado.name() == 'APROBADO'}"
-                           th:href="@{/titulos/{id}/credencial(id=${titulo.id})}"
-                           th:aria-label="|Descargar credencial PDF de ${titulo.nombreGraduado}|">
-                            Descargar PDF
+                           th:href="@{/titulos/{id}(id=${titulo.id})}"
+                           th:aria-label="|Ver detalle del título de ${titulo.nombreGraduado}|">
+                            Ver
                         </a>
-                        <span th:unless="${titulo.estado != null and titulo.estado.name() == 'APROBADO'}">No disponible</span>
                     </td>
                 </tr>
                 </tbody>

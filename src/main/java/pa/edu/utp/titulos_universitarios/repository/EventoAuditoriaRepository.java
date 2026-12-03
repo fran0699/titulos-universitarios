@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 
 import pa.edu.utp.titulos_universitarios.entity.AccionAuditoria;
 import pa.edu.utp.titulos_universitarios.entity.EventoAuditoria;
+import java.util.List;
 
 /**
  * Registro de auditoría: solo se agregan eventos (HU-3.3) y se consultan
@@ -52,4 +53,7 @@ public interface EventoAuditoriaRepository
             @Param("acciones") Collection<AccionAuditoria> acciones,
             @Param("usuario") String usuario,
             Pageable pageable);
+
+    // HU-2.6: historial del título, del evento más antiguo al más reciente.
+    List<EventoAuditoria> findByTituloIdOrderByFechaHoraAscIdAsc(Long tituloId);
 }

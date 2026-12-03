@@ -152,8 +152,17 @@
 
                     <td th:text="${evento.accion.etiqueta}">Registro</td>
 
-                    <td th:text="${evento.tituloAfectado}">
-                        Título universitario
+                    <td>
+                        <a th:if="${evento.tituloId != null}"
+                           th:href="@{/titulos/{id}(id=${evento.tituloId})}"
+                           th:text="${evento.tituloAfectado}">
+                            Título universitario
+                        </a>
+
+                        <span th:unless="${evento.tituloId != null}"
+                              th:text="${evento.tituloAfectado}">
+        Título universitario
+    </span>
                     </td>
 
                     <td th:text="${evento.detalle}">

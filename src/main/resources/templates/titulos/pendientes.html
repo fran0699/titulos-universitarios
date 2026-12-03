@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -7,20 +8,38 @@
     <link rel="stylesheet" th:href="@{/css/titulos.css}">
 </head>
 <body>
+
 <header th:replace="~{fragments/encabezado :: encabezado}"></header>
+
 <main class="page-shell">
     <section class="card">
+
         <header class="page-header">
             <p class="eyebrow">Gestión académica</p>
             <h1>Títulos pendientes de revisión</h1>
-            <p class="subtitle">Aprueba o rechaza los títulos registrados que están a la espera de revisión.</p>
+            <p class="subtitle">
+                Aprueba o rechaza los títulos registrados que están a la espera de revisión.
+            </p>
         </header>
 
-        <p class="notice notice-success" th:if="${mensaje}" th:text="${mensaje}" role="status"></p>
-        <p class="notice notice-error" th:if="${error}" th:text="${error}" role="alert"></p>
+        <p class="notice notice-success"
+           th:if="${mensaje}"
+           th:text="${mensaje}"
+           role="status"></p>
 
-        <p class="empty-state" th:if="${#lists.isEmpty(pendientes)}">No hay títulos pendientes de revisión.</p>
-        <div class="table-scroll" th:unless="${#lists.isEmpty(pendientes)}">
+        <p class="notice notice-error"
+           th:if="${error}"
+           th:text="${error}"
+           role="alert"></p>
+
+        <p class="empty-state"
+           th:if="${#lists.isEmpty(pendientes)}">
+            No hay títulos pendientes de revisión.
+        </p>
+
+        <div class="table-scroll"
+             th:unless="${#lists.isEmpty(pendientes)}">
+
             <table>
                 <thead>
                 <tr>
@@ -32,29 +51,57 @@
                     <th scope="col">Acciones</th>
                 </tr>
                 </thead>
+
                 <tbody>
                 <tr th:each="titulo : ${pendientes}">
-                    <td th:text="${titulo.nombreGraduado}"></td>
-                    <td th:text="${titulo.graduado != null ? titulo.graduado.tipoDocumento.etiqueta : '—'}"></td>
-                    <td th:text="${titulo.graduado != null ? titulo.graduado.numeroDocumento : '—'}"></td>
-                    <td th:text="${titulo.nombreTitulo}"></td>
-                    <td th:text="${titulo.fechaRegistro}"></td>
-                    <td>
-                        <form th:action="@{/titulos/{id}/aprobar(id=${titulo.id})}" method="post"
-                              style="display:inline;">
-                            <button class="button button-primary" type="submit">Aprobar</button>
-                        </form>
 
-                        <a class="button button-danger"
-                        th:href="@{/titulos/{id}/rechazar(id=${titulo.id})}">
-                            Rechazar
-                        </a>
+                    <td th:text="${titulo.nombreGraduado}"></td>
+
+                    <td th:text="${titulo.graduado != null ? titulo.graduado.tipoDocumento.etiqueta : '—'}"></td>
+
+                    <td th:text="${titulo.graduado != null ? titulo.graduado.numeroDocumento : '—'}"></td>
+
+                    <td th:text="${titulo.nombreTitulo}"></td>
+
+                    <td th:text="${titulo.fechaRegistro}"></td>
+
+                    <!-- Acciones del título -->
+                    <td>
+                        <div class="acciones-tabla"
+                             style="display:flex !important; flex-direction:row !important; align-items:center; justify-content:center; gap:8px; white-space:nowrap;">
+
+                            <!-- Consultar detalle -->
+                            <a class="button"
+                               th:href="@{/titulos/{id}(id=${titulo.id})}">
+                                Ver
+                            </a>
+
+                            <!-- Aprobar título -->
+                            <form th:action="@{/titulos/{id}/aprobar(id=${titulo.id})}"
+                                  method="post"
+                                  style="margin:0; display:inline-flex;">
+                                <button class="button button-primary"
+                                        type="submit">
+                                    Aprobar
+                                </button>
+                            </form>
+
+                            <!-- Rechazar título -->
+                            <a class="button button-danger"
+                               th:href="@{/titulos/{id}/rechazar(id=${titulo.id})}">
+                                Rechazar
+                            </a>
+
+                        </div>
                     </td>
+
                 </tr>
                 </tbody>
             </table>
+
         </div>
     </section>
 </main>
+
 </body>
 </html>

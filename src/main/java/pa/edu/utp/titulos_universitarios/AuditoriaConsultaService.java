@@ -106,9 +106,15 @@ public class AuditoriaConsultaService {
                     evento.getUsuario(),
                     evento.getAccion(),
                     tituloAfectado,
+                    evento.getTituloId(),
                     evento.getDetalle()
             );
         });
+    }
+
+    // HU-2.6: consulta el historial de un título específico.
+    public List<EventoAuditoria> historialPorTitulo(Long tituloId) {
+        return auditoriaRepository.findByTituloIdOrderByFechaHoraAscIdAsc(tituloId);
     }
 
     private void validarFechas(LocalDate desde, LocalDate hasta) {
