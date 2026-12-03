@@ -71,4 +71,4 @@
 
 ## Estado
 
-En revisión (S10). PR #64. Evidencias (capturas del detalle y de la verificación en los dos estados) pendientes.
+En revisión (S10). PR #64. Evidencias: [detalle aprobado con los botones](../../evidencias/HU-3.2-detalle-aprobado-con-botones.png), [confirmación con motivo](../../evidencias/HU-3.2-confirmar-revocacion.png), [error de motivo](../../evidencias/HU-3.2-confirmar-error-motivo.png), [detalle revocado](../../evidencias/HU-3.2-detalle-revocado.png), [detalle sustituido](../../evidencias/HU-3.2-detalle-sustituido.png), [verificación de un revocado](../../evidencias/HU-3.2-verificacion-revocado.png) y [verificación de un sustituido](../../evidencias/HU-3.2-verificacion-sustituido.png).
