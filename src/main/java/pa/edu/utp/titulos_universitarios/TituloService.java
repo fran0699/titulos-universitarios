@@ -184,6 +184,12 @@ public class TituloService {
         return tituloRepository.findAll();
     }
 
+    // HU-1.11 (CA3): los programas activos que el formulario de registro sugiere.
+    @Transactional(readOnly = true)
+    public List<Programa> listarProgramasActivos() {
+        return programaService.listarActivos();
+    }
+
     // HU-2.6: consulta los datos de un título para mostrar su detalle.
     @Transactional(readOnly = true)
     public Optional<Titulo> obtenerDetalle(Long id) {

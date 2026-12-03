@@ -188,7 +188,7 @@
                     model.addAttribute("tituloForm", new TituloForm());
                 }
 
-                model.addAttribute("tiposDocumento", TipoDocumento.values());
+                cargarOpcionesFormulario(model);
                 return "titulos/nuevo";
             }
 
@@ -201,7 +201,7 @@
                     Model model) {
 
                 if (bindingResult.hasErrors()) {
-                    model.addAttribute("tiposDocumento", TipoDocumento.values());
+                    cargarOpcionesFormulario(model);
                     return "titulos/nuevo";
                 }
 
@@ -224,7 +224,7 @@
 
                 } catch (TituloValidationException exception) {
                     // HU-4.7: el servicio indica el campo; no se busca en el texto del mensaje.
-                    model.addAttribute("tiposDocumento", TipoDocumento.values());
+                    cargarOpcionesFormulario(model);
 
                     if (exception.getTituloId() != null) {
                         model.addAttribute("tituloDuplicadoId", exception.getTituloId());
@@ -242,7 +242,7 @@
                     return "titulos/nuevo";
 
                 } catch (IllegalArgumentException exception) {
-                    model.addAttribute("tiposDocumento", TipoDocumento.values());
+                    cargarOpcionesFormulario(model);
                     model.addAttribute(
                             "error",
                             exception.getMessage() != null
@@ -250,6 +250,14 @@
                                     : "No se pudo registrar el título.");
                     return "titulos/nuevo";
                 }
+            }
+
+            // HU-1.11 (CA3): el formulario necesita los tipos de documento y los programas
+            // activos del catálogo para sugerirlos; se carga igual al mostrarlo y al
+            // volver a mostrarlo con errores.
+            private void cargarOpcionesFormulario(Model model) {
+                model.addAttribute("tiposDocumento", TipoDocumento.values());
+                model.addAttribute("programas", tituloService.listarProgramasActivos());
             }
 
             // T-2.1.3 (HU-2.1): vista de títulos pendientes con acciones aprobar/rechazar.
