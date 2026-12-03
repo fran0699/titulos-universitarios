@@ -136,14 +136,17 @@ public class SecurityConfig {
      */
     private void aplicarCabecerasDeSeguridad(HttpSecurity http) throws Exception {
         http.headers(headers -> headers
-                // Content-Security-Policy: solo recursos propios. Se permiten estilos
-                // inline porque la vista y la pagina de login usan style="..." inline;
-                // los scripts quedan restringidos a 'self' (la app no usa JS inline).
+                // Content-Security-Policy: solo recursos propios. Desde T-4.9.1 (HU-4.9)
+                // tampoco se permiten estilos en linea: las plantillas usan clases de
+                // titulos.css y verificacion.css. object-src 'none' bloquea complementos
+                // (Flash, applets) y form-action 'self' limita a donde se envian los
+                // formularios. Las dos cadenas usan este mismo metodo (CA3).
                 .contentSecurityPolicy(csp -> csp.policyDirectives(
                         "default-src 'self'; "
                                 + "script-src 'self'; "
-                                + "style-src 'self' 'unsafe-inline'; "
+                                + "style-src 'self'; "
                                 + "img-src 'self' data:; "
+                                + "object-src 'none'; "
                                 + "form-action 'self'; "
                                 + "frame-ancestors 'none'; "
                                 + "base-uri 'self'"))

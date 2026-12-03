@@ -67,8 +67,7 @@
 
                     <!-- Acciones del título -->
                     <td>
-                        <div class="acciones-tabla"
-                             style="display:flex !important; flex-direction:row !important; align-items:center; justify-content:center; gap:8px; white-space:nowrap;">
+                        <div class="acciones-tabla acciones-tabla-fila">
 
                             <!-- Consultar detalle -->
                             <a class="button"
@@ -79,7 +78,7 @@
                             <!-- Aprobar título -->
                             <form th:action="@{/titulos/{id}/aprobar(id=${titulo.id})}"
                                   method="post"
-                                  style="margin:0; display:inline-flex;">
+                                  class="form-en-linea">
                                 <button class="button button-primary"
                                         type="submit">
                                     Aprobar
