@@ -26,7 +26,41 @@ public record ResultadoVerificacion(
         String fechaEmisionIso,
         String fechaConsultaIso,
         String huella,
-        boolean coincide) {
+        boolean coincide,
+        String estado,
+        String fechaCambioEs,
+        String fechaCambioEn,
+        String fechaCambioIso) {
+
+    public static final String VALIDO = "VALIDO";
+    public static final String REVOCADO = "REVOCADO";
+    public static final String SUSTITUIDO = "SUSTITUIDO";
+
+    /** T-3.2.3 (HU-3.2): el titulo fue revocado o sustituido (no es valido). */
+    public boolean cambioDeEstado() {
+        return REVOCADO.equals(estado) || SUSTITUIDO.equals(estado);
+    }
+
+    /**
+     * T-3.2.3 (HU-3.2, CA5): titulo REVOCADO o SUSTITUIDO. Lleva los datos minimos
+     * de un titulo valido y la fecha del cambio; nunca el motivo ni la huella.
+     */
+    public static ResultadoVerificacion conEstado(
+            String estado,
+            String graduado, String tipoDocumento, String documentoEnmascarado,
+            String titulo, String institucion,
+            String fechaEmisionEs, String fechaEmisionEn, String codigo,
+            String fechaConsultaEs, String fechaConsultaEn,
+            String fechaEmisionIso, String fechaConsultaIso,
+            String fechaCambioEs, String fechaCambioEn, String fechaCambioIso) {
+        return new ResultadoVerificacion(
+                graduado, tipoDocumento, documentoEnmascarado, titulo, institucion,
+                fechaEmisionEs, fechaEmisionEn, codigo,
+                fechaConsultaEs, fechaConsultaEn,
+                fechaEmisionIso, fechaConsultaIso,
+                null, false,
+                estado, fechaCambioEs, fechaCambioEn, fechaCambioIso);
+    }
 
     /**
      * T-2.8.3 (HU-2.8, CA4): la huella recalculada no coincide con la guardada.
@@ -37,6 +71,7 @@ public record ResultadoVerificacion(
         return new ResultadoVerificacion(
                 null, null, null, null, null, null, null,
                 codigo, fechaConsultaEs, fechaConsultaEn,
-                null, null, null, false);
+                null, null, null, false,
+                VALIDO, null, null, null);
     }
 }
