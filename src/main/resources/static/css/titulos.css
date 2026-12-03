@@ -730,3 +730,22 @@ table td:last-child {
     box-sizing: border-box;
     margin: 0;
 }
+
+/* HU-4.9: clases que reemplazan los estilos en linea (la CSP ya no los permite) */
+.acciones-tabla.acciones-tabla-fila {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.acciones-tabla .form-en-linea {
+    margin: 0;
+    display: inline-flex;
+}
+
+.page-header .accion-volver {
+    margin-top: 20px;
+}

@@ -52,8 +52,8 @@ class SeguridadRutasIntegrationTest {
 
     private static final String CSP =
             "default-src 'self'; script-src 'self'; "
-                    + "style-src 'self' 'unsafe-inline'; "
-                    + "img-src 'self' data:; form-action 'self'; "
+                    + "style-src 'self'; "
+                    + "img-src 'self' data:; object-src 'none'; form-action 'self'; "
                     + "frame-ancestors 'none'; base-uri 'self'";
 
     private static final String REFERRER_POLICY =
