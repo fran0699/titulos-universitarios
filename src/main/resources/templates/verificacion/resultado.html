@@ -22,7 +22,76 @@
             <h1>Título válido<span class="verif-en">Valid degree</span></h1>
         </div>
 
-        <div class="verif-estado verif-estado-no" th:if="${!valido and noCoincide == null}" role="status">
+        <div class="verif-estado verif-estado-no" th:if="${revocado}" role="status">
+            <svg class="verif-icono" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m5 5 14 14"></path>
+            </svg>
+            <h1>Revocado<span class="verif-en">Revoked</span></h1>
+        </div>
+
+        <div class="verif-estado verif-estado-no" th:if="${sustituido}" role="status">
+            <svg class="verif-icono" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 2l4 4-4 4"></path>
+                <path d="M3 11V9a3 3 0 0 1 3-3h15"></path>
+                <path d="M7 22l-4-4 4-4"></path>
+                <path d="M21 13v2a3 3 0 0 1-3 3H3"></path>
+            </svg>
+            <h1>Sustituido<span class="verif-en">Replaced</span></h1>
+        </div>
+
+        <dl class="verif-datos" th:if="${revocado == true or sustituido == true}">
+            <div class="verif-dato">
+                <dt>Graduado <span class="verif-en">Graduate</span></dt>
+                <dd th:text="${resultado.graduado}">Nombre</dd>
+            </div>
+            <div class="verif-dato">
+                <dt>Documento <span class="verif-en">Document</span></dt>
+                <dd><span th:text="${resultado.tipoDocumento}">Cédula</span>
+                    <span th:text="${resultado.documentoEnmascarado}">•-•••-••67</span></dd>
+            </div>
+            <div class="verif-dato">
+                <dt>Título <span class="verif-en">Degree</span></dt>
+                <dd th:text="${resultado.titulo}">Título</dd>
+            </div>
+            <div class="verif-dato">
+                <dt>Institución <span class="verif-en">Institution</span></dt>
+                <dd th:text="${resultado.institucion}">Institución</dd>
+            </div>
+            <div class="verif-dato">
+                <dt>Fecha de emisión <span class="verif-en">Issue date</span></dt>
+                <dd><span th:text="${resultado.fechaEmisionEs}">10 de octubre de 2026</span>
+                    · <span th:text="${resultado.fechaEmisionEn}">October 10, 2026</span></dd>
+            </div>
+            <div class="verif-dato">
+                <dt>Código <span class="verif-en">Code</span></dt>
+                <dd class="verif-codigo" th:text="${resultado.codigo}">código</dd>
+            </div>
+            <div class="verif-dato">
+                <dt th:if="${revocado}">Fecha de revocación <span class="verif-en">Revocation date</span></dt>
+                <dt th:if="${sustituido}">Fecha de sustitución <span class="verif-en">Replacement date</span></dt>
+                <dd><span th:text="${resultado.fechaCambioEs}">3 de diciembre de 2026</span>
+                    · <span th:text="${resultado.fechaCambioEn}">December 3, 2026</span></dd>
+            </div>
+            <div class="verif-dato">
+                <dt>Consultado <span class="verif-en">Checked on</span></dt>
+                <dd><span th:text="${resultado.fechaConsultaEs}">26 de octubre de 2026, 14:35</span>
+                    (hora de Panamá, UTC−5)<br>
+                    <span th:text="${resultado.fechaConsultaEn}">October 26, 2026, 14:35</span>
+                    (Panama time, UTC−5)</dd>
+            </div>
+        </dl>
+
+        <p class="verif-ayuda" th:if="${sustituido}">
+            Pida al graduado la credencial vigente.
+            <span class="verif-en">Ask the graduate for the current credential.</span>
+        </p>
+
+        <div class="verif-estado verif-estado-no" th:if="${!valido and noCoincide == null and revocado == null and sustituido == null}" role="status">
             <svg class="verif-icono" width="40" height="40" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2" stroke-linecap="round"
                  stroke-linejoin="round" aria-hidden="true">
@@ -101,7 +170,7 @@
             </div>
         </dl>
 
-        <p class="verif-ayuda" th:if="${!valido and noCoincide == null}">
+        <p class="verif-ayuda" th:if="${!valido and noCoincide == null and revocado == null and sustituido == null}">
             No se encontró un título válido con ese código.
             <span class="verif-en">No valid degree was found with that code.</span>
         </p>

@@ -73,6 +73,16 @@ public class VerificacionController {
             return "verificacion/resultado";
         }
 
+        if (resultado.get().cambioDeEstado()) {
+            // HU-3.2: el titulo existio pero ya no vale (revocado) o fue reemplazado.
+            response.setStatus(HttpStatus.GONE.value());
+            model.addAttribute("valido", false);
+            model.addAttribute("revocado", ResultadoVerificacion.REVOCADO.equals(resultado.get().estado()));
+            model.addAttribute("sustituido", ResultadoVerificacion.SUSTITUIDO.equals(resultado.get().estado()));
+            model.addAttribute("resultado", resultado.get());
+            return "verificacion/resultado";
+        }
+
         if (!resultado.get().coincide()) {
             response.setStatus(HttpStatus.CONFLICT.value());
             model.addAttribute("valido", false);

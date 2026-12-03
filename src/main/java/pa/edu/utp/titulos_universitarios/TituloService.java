@@ -20,6 +20,12 @@ import pa.edu.utp.titulos_universitarios.repository.GraduadoRepository;
 @Service
 public class TituloService {
 
+    private static final List<EstadoTitulo> ESTADOS_QUE_BLOQUEAN_DUPLICADO =
+            List.of(EstadoTitulo.PENDIENTE, EstadoTitulo.APROBADO);
+
+    public static final int MOTIVO_MIN = 10;
+    public static final int MOTIVO_MAX = 500;
+
     private final TituloRepository tituloRepository;
     private final GraduadoRepository graduadoRepository;
     private final IdentificadorGenerator identificadorGenerator;
@@ -114,16 +120,19 @@ public class TituloService {
                         "El documento ya está registrado con otro nombre.");
             }
 
-            Optional<Titulo> tituloExistente = tituloRepository
-                    .findByGraduado_IdAndNombreTituloIgnoreCase(
+            // HU-3.2 (CA7): solo cuenta como duplicado un titulo PENDIENTE o
+            // APROBADO; rechazados, revocados y sustituidos se pueden volver a registrar.
+            List<Titulo> titulosExistentes = tituloRepository
+                    .findByGraduado_IdAndNombreTituloIgnoreCaseAndEstadoIn(
                             graduado.getId(),
-                            nombreTituloNormalizado);
+                            nombreTituloNormalizado,
+                            ESTADOS_QUE_BLOQUEAN_DUPLICADO);
 
-            if (tituloExistente.isPresent()) {
+            if (!titulosExistentes.isEmpty()) {
                 throw new TituloValidationException(
                         "nombreTitulo",
                         "Este graduado ya tiene registrado ese título.",
-                        tituloExistente.get().getId());
+                        titulosExistentes.get(0).getId());
             }
         }
 
@@ -250,6 +259,85 @@ public class TituloService {
                 "Rechazó el título \"" + guardado.getNombreTitulo() + "\"");
 
         return guardado;
+    }
+
+    /** T-3.2.1 (HU-3.2): el titulo APROBADO pasa a REVOCADO. */
+    @Transactional
+    public Titulo revocar(Long id, String motivo, String usuario) {
+        return cambiarEstado(id, motivo, usuario,
+                EstadoTitulo.REVOCADO, AccionAuditoria.REVOCAR, "Revocó");
+    }
+
+    /** T-3.2.1 (HU-3.2): el titulo APROBADO pasa a SUSTITUIDO. */
+    @Transactional
+    public Titulo sustituir(Long id, String motivo, String usuario) {
+        return cambiarEstado(id, motivo, usuario,
+                EstadoTitulo.SUSTITUIDO, AccionAuditoria.SUSTITUIR, "Sustituyó");
+    }
+
+    /** Consulta para la pagina de confirmacion: solo titulos APROBADOS. */
+    @Transactional(readOnly = true)
+    public Titulo obtenerAprobadoParaConfirmacion(Long id) {
+        Titulo titulo = tituloRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "No existe el título con id " + id + "."));
+        exigirAprobado(titulo);
+        return titulo;
+    }
+
+    /** Valida el motivo (HU-4.7): sin espacios en los extremos, 10 a 500 caracteres. */
+    public static String normalizarMotivo(String motivo) {
+        String limpio = motivo == null ? "" : motivo.strip();
+        if (limpio.length() < MOTIVO_MIN || limpio.length() > MOTIVO_MAX) {
+            throw new IllegalArgumentException(
+                    "El motivo debe tener entre " + MOTIVO_MIN + " y "
+                            + MOTIVO_MAX + " caracteres.");
+        }
+        return limpio;
+    }
+
+    private Titulo cambiarEstado(
+            Long id,
+            String motivo,
+            String usuario,
+            EstadoTitulo nuevoEstado,
+            AccionAuditoria accion,
+            String verbo) {
+
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException(
+                    "El usuario que realiza el cambio es obligatorio.");
+        }
+        String motivoLimpio = normalizarMotivo(motivo);
+
+        Titulo titulo = tituloRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "No existe el título con id " + id + "."));
+        exigirAprobado(titulo);
+
+        // El usuario, la fecha y el estado los asigna el servidor, nunca el formulario.
+        titulo.setEstado(nuevoEstado);
+        titulo.setCambioEstadoPor(usuario);
+        titulo.setFechaCambioEstado(LocalDateTime.now());
+        titulo.setMotivoCambioEstado(motivoLimpio);
+
+        Titulo guardado = tituloRepository.save(titulo);
+
+        String detalle = verbo + " el título \"" + guardado.getNombreTitulo()
+                + "\". Motivo: " + motivoLimpio;
+        if (detalle.length() > 500) {
+            detalle = detalle.substring(0, 500);
+        }
+        auditoriaService.registrarEvento(accion, usuario, guardado.getId(), detalle);
+
+        return guardado;
+    }
+
+    private static void exigirAprobado(Titulo titulo) {
+        if (titulo.getEstado() != EstadoTitulo.APROBADO) {
+            throw new IllegalStateException(
+                    "Solo se puede revocar o sustituir un título en estado APROBADO.");
+        }
     }
 
     private Titulo obtenerPendienteParaRevision(Long id, String usuario) {

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="|¿${verbo} el título «${titulo.nombreTitulo}» de ${titulo.nombreGraduado}?|">
+    Confirmar cambio de estado
+    </title>
+    <link rel="stylesheet" th:href="@{/css/titulos.css}">
+</head>
+<body>
+<header th:replace="~{fragments/encabezado :: encabezado}"></header>
+
+<main class="page-shell">
+    <section class="card">
+        <header class="page-header">
+            <p class="eyebrow">Gestión académica</p>
+            <h1 th:text="|¿${verbo} el título «${titulo.nombreTitulo}» de ${titulo.nombreGraduado}?|"></h1>
+            <p class="subtitle" th:if="${accion == 'revocar'}">
+                Estás a punto de revocar este título: dejará de valer.
+            </p>
+            <p class="subtitle" th:if="${accion == 'sustituir'}">
+                Estás a punto de marcar este título como sustituido. El título corregido
+                se registra y se aprueba como uno nuevo, por el flujo normal.
+            </p>
+        </header>
+
+        <div class="rejection-details">
+            <p>
+                <strong>Graduado:</strong>
+                <span th:text="${titulo.nombreGraduado}"></span>
+            </p>
+
+            <p>
+                <strong>Título universitario:</strong>
+                <span th:text="${titulo.nombreTitulo}"></span>
+            </p>
+
+            <p>
+                <strong>Identificador:</strong>
+                <span th:text="${titulo.identificador != null ? titulo.identificador : '—'}"></span>
+            </p>
+        </div>
+
+        <div class="rejection-warning" role="alert">
+            <strong>¡Atención!</strong>
+            Esta acción no se puede deshacer. Al confirmar, el título cambiará de estado,
+            quedará registrado en la auditoría y la verificación pública mostrará el nuevo
+            estado. El motivo es interno: no se muestra en la verificación pública.
+        </div>
+
+        <form class="form-grid"
+              th:action="${accion == 'revocar'} ? @{/titulos/{id}/revocar(id=${titulo.id})} : @{/titulos/{id}/sustituir(id=${titulo.id})}"
+              method="post"
+              novalidate>
+
+            <div class="form-field">
+                <label for="motivo">Motivo *</label>
+                <textarea id="motivo"
+                          name="motivo"
+                          rows="4"
+                          th:attr="minlength=${motivoMin},maxlength=${motivoMax}"
+                          aria-describedby="ayudaMotivo"
+                          required
+                          autofocus
+                          th:text="${motivo}"></textarea>
+                <small id="ayudaMotivo" class="field-help"
+                       th:text="|Entre ${motivoMin} y ${motivoMax} caracteres. Se guarda en el detalle y en la auditoría.|"></small>
+                <small class="field-error"
+                       th:if="${errorMotivo}"
+                       th:text="${errorMotivo}"
+                       role="alert"></small>
+            </div>
+
+            <div class="form-actions">
+                <a th:href="@{/titulos/{id}(id=${titulo.id})}"
+                   class="button button-secondary">
+                    Cancelar
+                </a>
+
+                <button class="button button-danger" type="submit"
+                        th:text="|${verbo} título|">
+                    Confirmar
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

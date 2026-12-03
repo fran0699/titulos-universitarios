@@ -41,7 +41,7 @@ graduados 1 ──── N titulo           usuarios           eventos_auditoria
 | `usuarios` | `username` (único), `password` (BCrypt), `rol` | Roles: REGISTRADOR, APROBADOR, MONITOREO |
 | `eventos_auditoria` | `fecha_hora`, `accion` (REGISTRAR, APROBAR o RECHAZAR), `usuario` (50), `titulo_id`, `detalle` (500) | Ninguna columna se puede actualizar. El repositorio hereda de `Repository` y solo tiene `save` y una consulta de lectura con filtros (`@Query`, HU-3.4); no hereda de `JpaRepository` ni de `JpaSpecificationExecutor`, que traen métodos para borrar y editar |
 
-**Estados de un título:** `PENDIENTE` → `APROBADO` o `RECHAZADO`. Solo un título PENDIENTE se puede revisar, y solo uno APROBADO tiene credencial.
+**Estados de un título:** `PENDIENTE` → `APROBADO` o `RECHAZADO`; un `APROBADO` puede pasar a `REVOCADO` o `SUSTITUIDO` (HU-3.2, sin vuelta atrás). Solo un título PENDIENTE se puede revisar, solo uno APROBADO se puede revocar o sustituir, y solo uno APROBADO tiene credencial.
 
 **Ojo con `ddl-auto=update`:** Hibernate crea tablas y columnas nuevas, pero no cambia las existentes. Además, cada enum guardado como texto (`@Enumerated(STRING)`) crea una restricción CHECK con sus valores. Si se agrega un valor a un enum (un rol, una acción), las bases locales ya creadas lo rechazan. Por eso todo cambio así necesita su entrada en «Cambios manuales en la base de datos local» del [README](../../README.md).
 
@@ -54,6 +54,8 @@ graduados 1 ──── N titulo           usuarios           eventos_auditoria
 | `/titulos/nuevo` (registrar) | GET y POST | Sí | 403 | 403 | Inicio de sesión |
 | `/titulos/pendientes` (bandeja) | GET | 403 | Sí | 403 | Inicio de sesión |
 | `/titulos/{id}/aprobar` y `/rechazar` | POST | 403 | Sí | 403 | Inicio de sesión |
+| `/titulos/{id}/rechazar`, `/revocar` y `/sustituir` (confirmación) | GET | 403 | Sí | 403 | Inicio de sesión |
+| `/titulos/{id}/revocar` y `/sustituir` | POST | 403 | Sí | 403 | Inicio de sesión |
 | `/titulos/{id}/credencial` (PDF) | GET | Sí | Sí | 403 | Inicio de sesión |
 | `/auditoria` (consulta de la auditoría) | GET | 403 | Sí | 403 | Inicio de sesión |
 | `/actuator/**` (métricas) | GET | 403 | 403 | Sí (HTTP Basic) | 401 |
@@ -62,6 +64,7 @@ graduados 1 ──── N titulo           usuarios           eventos_auditoria
 
 - En las pantallas, «403» para MONITOREO es después de iniciar sesión con el formulario. Si alguien envía HTTP Basic a una pantalla, la aplicación lo ignora y lo manda al inicio de sesión.
 - La credencial de un título que no existe o no está APROBADO responde 404, para no revelar si el título existe.
+- La verificación pública de un título REVOCADO o SUSTITUIDO responde 410 (página y API) con los datos mínimos y la fecha del cambio; nunca muestra el motivo, que es interno (HU-3.2).
 - En la verificación pública, un código que no es un UUID, que no existe o de un título que no está APROBADO responde igual: 404 «No encontrado · Not found». El que no es UUID ni siquiera consulta la base de datos (HU-3.1).
 - La comprobación con curl y el navegador está en [`docs/evidencias/HU-4.10-matriz-acceso.txt`](../evidencias/HU-4.10-matriz-acceso.txt) y se repitió en el Sprint 6 en [`HU-4.11-matriz-acceso.txt`](../evidencias/HU-4.11-matriz-acceso.txt) (12 de 12).
 

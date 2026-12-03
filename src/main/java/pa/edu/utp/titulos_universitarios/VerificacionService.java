@@ -2,6 +2,7 @@ package pa.edu.utp.titulos_universitarios;
 
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -111,12 +112,27 @@ public class VerificacionService {
      *         o el titulo no esta APROBADO.
      */
     public Optional<Titulo> buscarAprobado(String codigo) {
+        return buscarPorCodigo(codigo)
+                .filter(titulo -> titulo.getEstado() == EstadoTitulo.APROBADO);
+    }
+
+    /**
+     * T-3.2.3 (HU-3.2): titulo APROBADO, REVOCADO o SUSTITUIDO. Los demas estados
+     * (pendiente, rechazado) siguen dando el mismo resultado que un codigo inexistente.
+     */
+    private Optional<Titulo> buscarVisible(String codigo) {
+        return buscarPorCodigo(codigo)
+                .filter(titulo -> titulo.getEstado() == EstadoTitulo.APROBADO
+                        || titulo.getEstado() == EstadoTitulo.REVOCADO
+                        || titulo.getEstado() == EstadoTitulo.SUSTITUIDO);
+    }
+
+    private Optional<Titulo> buscarPorCodigo(String codigo) {
         String normalizado = normalizar(codigo);
         if (!esFormatoValido(normalizado)) {
             return Optional.empty();
         }
-        return tituloRepository.findByIdentificador(normalizado)
-                .filter(titulo -> titulo.getEstado() == EstadoTitulo.APROBADO);
+        return tituloRepository.findByIdentificador(normalizado);
     }
 
     /**
@@ -125,13 +141,17 @@ public class VerificacionService {
      */
     @Transactional(readOnly = true)
     public Optional<ResultadoVerificacion> consultar(String codigo) {
-        Optional<ResultadoVerificacion> resultado = buscarAprobado(codigo)
+        Optional<ResultadoVerificacion> resultado = buscarVisible(codigo)
                 .filter(VerificacionService::tieneDatosParaVerificar)
                 .map(this::aResultado);
         // T-4.12.1 (HU-4.12): cada consulta cuenta como valida, no encontrada o
         // (HU-2.8) no coincide, esta ultima sin sumar hojas.
         // Aqui se cuentan la pagina publica y la API, que usan este mismo metodo.
-        if (resultado.isPresent() && !resultado.get().coincide()) {
+        if (resultado.isPresent() && resultado.get().cambioDeEstado()) {
+            // HU-3.2: un revocado o sustituido no es una verificacion valida ni
+            // suma hojas; se cuenta como no encontrada.
+            indicadorEcologico.registrarVerificacion(false);
+        } else if (resultado.isPresent() && !resultado.get().coincide()) {
             indicadorEcologico.registrarVerificacionNoCoincide();
         } else {
             indicadorEcologico.registrarVerificacion(resultado.isPresent());
@@ -155,6 +175,36 @@ public class VerificacionService {
         // La fecha de emision es la de aprobacion, igual que en la credencial.
         LocalDate emision = titulo.getFechaRevision().toLocalDate();
         ZonedDateTime consulta = ZonedDateTime.now(reloj).withZoneSameInstant(PANAMA);
+
+        // T-3.2.3 (HU-3.2, CA5): el estado REVOCADO o SUSTITUIDO se muestra antes que
+        // cualquier otra comprobacion, incluida la huella (HU-2.8). Nunca el motivo.
+        if (titulo.getEstado() != EstadoTitulo.APROBADO) {
+            LocalDateTime cambio = titulo.getFechaCambioEstado() != null
+                    ? titulo.getFechaCambioEstado()
+                    : titulo.getFechaRevision();
+            ZonedDateTime cambioPanama = cambio.atZone(ZoneId.systemDefault())
+                    .withZoneSameInstant(PANAMA);
+            return ResultadoVerificacion.conEstado(
+                    titulo.getEstado() == EstadoTitulo.REVOCADO
+                            ? ResultadoVerificacion.REVOCADO
+                            : ResultadoVerificacion.SUSTITUIDO,
+                    titulo.getNombreGraduado(),
+                    graduado.getTipoDocumento().getEtiqueta(),
+                    enmascarar(graduado.getNumeroDocumento()),
+                    titulo.getNombreTitulo(),
+                    institucion,
+                    emision.format(FECHA_ES),
+                    emision.format(FECHA_EN),
+                    titulo.getIdentificador(),
+                    consulta.format(FECHA_HORA_ES),
+                    consulta.format(FECHA_HORA_EN),
+                    emision.toString(),
+                    consulta.truncatedTo(ChronoUnit.SECONDS)
+                            .format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                    cambioPanama.format(FECHA_ES),
+                    cambioPanama.format(FECHA_EN),
+                    cambioPanama.toLocalDate().toString());
+        }
 
         // T-2.8.3 (HU-2.8): se recalcula la huella con los datos actuales y se
         // compara con la guardada al aprobar. Un titulo aprobado antes de HU-2.8
@@ -183,6 +233,8 @@ public class VerificacionService {
                 consulta.truncatedTo(ChronoUnit.SECONDS)
                         .format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
                 HuellaIntegridad.formatear(guardada != null ? guardada : actual),
-                true);
+                true,
+                ResultadoVerificacion.VALIDO,
+                null, null, null);
     }
 }

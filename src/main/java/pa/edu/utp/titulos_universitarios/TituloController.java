@@ -307,6 +307,94 @@
             }
 
 
+            // T-3.2.2 (HU-3.2): revocar y sustituir comparten la pagina de confirmacion
+            // (con motivo obligatorio); solo cambia la accion.
+            @GetMapping("/{id}/revocar")
+            public String confirmarRevocacion(
+                    @PathVariable String id, Model model, RedirectAttributes redirectAttributes) {
+                return mostrarConfirmacionCambio(id, "revocar", model, redirectAttributes);
+            }
+
+            @GetMapping("/{id}/sustituir")
+            public String confirmarSustitucion(
+                    @PathVariable String id, Model model, RedirectAttributes redirectAttributes) {
+                return mostrarConfirmacionCambio(id, "sustituir", model, redirectAttributes);
+            }
+
+            @PostMapping("/{id}/revocar")
+            public String revocar(
+                    @PathVariable Long id,
+                    @RequestParam(required = false) String motivo,
+                    Principal principal,
+                    Model model,
+                    RedirectAttributes redirectAttributes) {
+                return aplicarCambio(id, "revocar", motivo, principal, model, redirectAttributes);
+            }
+
+            @PostMapping("/{id}/sustituir")
+            public String sustituir(
+                    @PathVariable Long id,
+                    @RequestParam(required = false) String motivo,
+                    Principal principal,
+                    Model model,
+                    RedirectAttributes redirectAttributes) {
+                return aplicarCambio(id, "sustituir", motivo, principal, model, redirectAttributes);
+            }
+
+            private String mostrarConfirmacionCambio(
+                    String id, String accion, Model model, RedirectAttributes redirectAttributes) {
+                try {
+                    Titulo titulo = tituloService.obtenerAprobadoParaConfirmacion(Long.parseLong(id));
+                    prepararConfirmacionCambio(model, titulo, accion);
+                    return "titulos/confirmar-cambio-estado";
+                } catch (IllegalArgumentException | IllegalStateException exception) {
+                    redirectAttributes.addFlashAttribute(
+                            "error",
+                            exception.getMessage() != null
+                                    ? exception.getMessage()
+                                    : "No se pudo encontrar el título solicitado.");
+                    return "redirect:/titulos";
+                }
+            }
+
+            private String aplicarCambio(
+                    Long id, String accion, String motivo, Principal principal,
+                    Model model, RedirectAttributes redirectAttributes) {
+                try {
+                    // El motivo se valida antes de tocar nada; si falla, se vuelve a
+                    // mostrar la confirmacion con el error junto al campo.
+                    String motivoLimpio;
+                    try {
+                        motivoLimpio = TituloService.normalizarMotivo(motivo);
+                    } catch (IllegalArgumentException exception) {
+                        Titulo titulo = tituloService.obtenerAprobadoParaConfirmacion(id);
+                        prepararConfirmacionCambio(model, titulo, accion);
+                        model.addAttribute("motivo", motivo);
+                        model.addAttribute("errorMotivo", exception.getMessage());
+                        return "titulos/confirmar-cambio-estado";
+                    }
+
+                    if ("revocar".equals(accion)) {
+                        tituloService.revocar(id, motivoLimpio, principal.getName());
+                        redirectAttributes.addFlashAttribute("mensaje", "Título revocado correctamente.");
+                    } else {
+                        tituloService.sustituir(id, motivoLimpio, principal.getName());
+                        redirectAttributes.addFlashAttribute("mensaje", "Título marcado como sustituido.");
+                    }
+                } catch (IllegalArgumentException | IllegalStateException exception) {
+                    redirectAttributes.addFlashAttribute("error", exception.getMessage());
+                }
+                return "redirect:/titulos/" + id;
+            }
+
+            private void prepararConfirmacionCambio(Model model, Titulo titulo, String accion) {
+                model.addAttribute("titulo", titulo);
+                model.addAttribute("accion", accion);
+                model.addAttribute("verbo", "revocar".equals(accion) ? "Revocar" : "Sustituir");
+                model.addAttribute("motivoMin", TituloService.MOTIVO_MIN);
+                model.addAttribute("motivoMax", TituloService.MOTIVO_MAX);
+            }
+
             @PostMapping("/{id}/rechazar")
             public String rechazar(
                     @PathVariable Long id,

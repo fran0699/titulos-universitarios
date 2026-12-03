@@ -26,6 +26,13 @@ public class VerificacionApiController {
 
     private static final String NO_ENCONTRADO = "No encontrado \u00b7 Not found";
 
+    private static final String REVOCADO = "Revocado \u00b7 Revoked";
+
+    private static final String SUSTITUIDO = "Sustituido \u00b7 Replaced";
+
+    private static final String PIDA_CREDENCIAL =
+            "Pida al graduado la credencial vigente \u00b7 Ask the graduate for the current credential";
+
     private static final String NO_COINCIDE =
             "No coincide con la emisión · Does not match the issued record";
 
@@ -47,6 +54,11 @@ public class VerificacionApiController {
                     new RespuestaError(false, NO_ENCONTRADO));
         }
 
+        if (resultado.get().cambioDeEstado()) {
+            // HU-3.2: sin motivo ni huella; solo el estado, los datos minimos y la fecha del cambio.
+            return responder(HttpStatus.GONE, RespuestaCambioEstado.de(resultado.get()));
+        }
+
         if (!resultado.get().coincide()) {
             // HU-2.8 / HU-3.5: los datos cambiaron despues de emitir. Sin datos
             // del titulo: solo valido:false y el mensaje.
@@ -64,6 +76,39 @@ public class VerificacionApiController {
                 .header(HttpHeaders.CACHE_CONTROL, "no-store")
                 .header("X-Robots-Tag", "noindex")
                 .body(cuerpo);
+    }
+
+    /** T-3.2.3 (HU-3.2): titulo revocado o sustituido (410). Nunca lleva el motivo. */
+    public record RespuestaCambioEstado(
+            boolean valido,
+            String estado,
+            String mensaje,
+            String graduado,
+            String tipoDocumento,
+            String documentoEnmascarado,
+            String titulo,
+            String institucion,
+            String fechaEmision,
+            String codigo,
+            String fechaCambio,
+            String fechaConsulta) {
+
+        static RespuestaCambioEstado de(ResultadoVerificacion resultado) {
+            boolean revocado = ResultadoVerificacion.REVOCADO.equals(resultado.estado());
+            return new RespuestaCambioEstado(
+                    false,
+                    resultado.estado(),
+                    revocado ? REVOCADO : SUSTITUIDO + " \u2014 " + PIDA_CREDENCIAL,
+                    resultado.graduado(),
+                    resultado.tipoDocumento(),
+                    resultado.documentoEnmascarado(),
+                    resultado.titulo(),
+                    resultado.institucion(),
+                    resultado.fechaEmisionIso(),
+                    resultado.codigo(),
+                    resultado.fechaCambioIso(),
+                    resultado.fechaConsultaIso());
+        }
     }
 
     /** Respuesta cuando el titulo no existe o no esta aprobado (404). */

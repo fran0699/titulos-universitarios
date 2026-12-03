@@ -98,7 +98,33 @@
             <span th:if="${titulo.estado.name() == 'RECHAZADO'}">
                 ❌ Rechazado
             </span>
+
+            <span th:if="${titulo.estado.name() == 'REVOCADO'}">
+                🚫 Revocado
+            </span>
+
+            <span th:if="${titulo.estado.name() == 'SUSTITUIDO'}">
+                🔁 Sustituido
+            </span>
         </p>
+
+        <!-- T-3.2.2 (HU-3.2): quien, cuando y por que cambio el estado -->
+        <div th:if="${titulo.estado.name() == 'REVOCADO' or titulo.estado.name() == 'SUSTITUIDO'}">
+            <p>
+                <strong th:text="${titulo.estado.name() == 'REVOCADO' ? 'Revocado por:' : 'Sustituido por:'}">Revocado por:</strong>
+                <span th:text="${titulo.cambioEstadoPor != null ? titulo.cambioEstadoPor : '—'}"></span>
+            </p>
+            <p>
+                <strong>Fecha del cambio:</strong>
+                <span th:if="${titulo.fechaCambioEstado != null}"
+                      th:text="${#temporals.format(titulo.fechaCambioEstado, 'dd/MM/yyyy HH:mm')}"></span>
+                <span th:if="${titulo.fechaCambioEstado == null}">—</span>
+            </p>
+            <p>
+                <strong>Motivo:</strong>
+                <span th:text="${titulo.motivoCambioEstado != null ? titulo.motivoCambioEstado : '—'}"></span>
+            </p>
+        </div>
 
         <p>
             <strong>Revisado por:</strong>
@@ -148,6 +174,31 @@
                 Rechazar título
             </a>
 
+        </div>
+
+    </section>
+
+    <!-- T-3.2.2 (HU-3.2): revocar o sustituir un título aprobado (solo APROBADOR) -->
+    <section class="card"
+             th:if="${esAprobador and titulo.estado.name() == 'APROBADO'}">
+
+        <header class="section-header">
+            <h2>Cambiar el estado del título</h2>
+            <p class="subtitle">
+                Estas acciones no se pueden deshacer y piden un motivo.
+            </p>
+        </header>
+
+        <div class="acciones-detalle">
+            <a th:href="@{/titulos/{id}/revocar(id=${titulo.id})}"
+               class="button button-danger">
+                Revocar
+            </a>
+
+            <a th:href="@{/titulos/{id}/sustituir(id=${titulo.id})}"
+               class="button button-danger">
+                Sustituir
+            </a>
         </div>
 
     </section>

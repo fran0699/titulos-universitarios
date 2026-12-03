@@ -8,13 +8,18 @@ package pa.edu.utp.titulos_universitarios.entity;
 public enum AccionAuditoria {
     REGISTRAR,
     APROBAR,
-    RECHAZAR;
+    RECHAZAR,
+    // T-3.2.1 (HU-3.2)
+    REVOCAR,
+    SUSTITUIR;
 
     public String getEtiqueta() {
         return switch (this) {
             case REGISTRAR -> "Registro";
             case APROBAR -> "Aprobación";
             case RECHAZAR -> "Rechazo";
+            case REVOCAR -> "Revocación";
+            case SUSTITUIR -> "Sustitución";
         };
     }
 }

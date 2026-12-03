@@ -247,10 +247,11 @@ class TituloServiceTest {
                 .thenReturn(Optional.of(graduadoExistente));
 
         when(tituloRepository
-                .findByGraduado_IdAndNombreTituloIgnoreCase(
+                .findByGraduado_IdAndNombreTituloIgnoreCaseAndEstadoIn(
                         graduadoExistente.getId(),
-                        "Licenciatura en Desarrollo de Software"))
-                .thenReturn(Optional.empty());
+                        "Licenciatura en Desarrollo de Software",
+                        List.of(EstadoTitulo.PENDIENTE, EstadoTitulo.APROBADO)))
+                .thenReturn(List.of());
 
         when(tituloRepository.save(titulo)).thenReturn(titulo);
 
@@ -308,10 +309,11 @@ class TituloServiceTest {
                 .thenReturn(Optional.of(graduadoExistente));
 
         when(tituloRepository
-                .findByGraduado_IdAndNombreTituloIgnoreCase(
+                .findByGraduado_IdAndNombreTituloIgnoreCaseAndEstadoIn(
                         graduadoExistente.getId(),
-                        "Licenciatura en Desarrollo de Software"))
-                .thenReturn(Optional.of(new Titulo()));
+                        "Licenciatura en Desarrollo de Software",
+                        List.of(EstadoTitulo.PENDIENTE, EstadoTitulo.APROBADO)))
+                .thenReturn(List.of(new Titulo()));
 
         assertThrows(
                 IllegalArgumentException.class,
