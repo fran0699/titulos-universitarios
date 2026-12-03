@@ -1,0 +1,25 @@
+HU-2.8 - Verificacion en la aplicacion real (navegador): registro de la prueba manual
+Fecha: 2026-12-01
+Rama: claude/changes (PR #55)
+
+Entorno: aplicacion en ejecucion con mvnw spring-boot:run (classpath de pruebas) y una base H2 en archivo en lugar de PostgreSQL, que no estaba disponible. Es la misma aplicacion y el mismo codigo; solo cambia el motor de la base. Usuarios de prueba del seed (registrador1 y aprobador1).
+
+Flujo y resultado:
+1. registrador1 registra el titulo: Ana Perez, cedula 8-123-456, "Licenciatura en Ingenieria de Software". Queda PENDIENTE.
+2. aprobador1 lo aprueba desde la bandeja. Se guarda el identificador y la huella (CA1).
+   Codigo: 95785916-3d60-4879-8e61-6d8b7be80176
+   Huella: f4c593e57edf2ee3cbad7a74bd13592ce8af9aec6bb63a5007413ee60760341d
+3. /verificar/{codigo} responde 200, "Titulo valido", y muestra la huella en 8 grupos de 8, con "Huella de integridad / Integrity fingerprint": f4c593e5 7edf2ee3 cbad7a74 bd13592c e8af9aec 6bb63a50 07413ee6 0760341d. Coincide con la guardada (CA3).
+4. Cambio directo en la base (por fuera de la aplicacion): UPDATE titulo SET nombre_graduado = 'Ana Perez' (sin tilde) WHERE id = 1.
+5. /verificar/{codigo} responde 409 y muestra "No coincide con la emision / Does not match the issued record", con el codigo y la fecha de la consulta, sin nombre, titulo ni documento, y pide comunicarse con la institucion (CA4).
+6. Pestana Red (F12): la pagina responde 409 y sus estilos (verificacion.css) cargan con 200. Consola: el unico mensaje de error es el propio 409 de la pagina; sin errores de JavaScript ni de recursos.
+7. Se restaura el nombre con tilde y se borra la huella (huella_integridad = NULL). Se reinicia la aplicacion: el log muestra el update de titulo al iniciar y la verificacion vuelve a ser "Titulo valido" con la misma huella f4c593e5 7edf2ee3 cbad7a74 bd13592c e8af9aec 6bb63a50 07413ee6 0760341d (CA6, y CA5: mismo dato, misma huella).
+
+Criterios comprobados en la aplicacion real: CA1, CA2, CA3, CA4, CA5 y CA6.
+8. La credencial PDF descargada de la aplicacion (GET /titulos/1/credencial con sesion de aprobador1; 200, application/pdf) imprime "Huella de integridad (SHA-256)" y f4c593e5 7edf2ee3 cbad7a74 bd13592c e8af9aec 6bb63a50 07413ee6 0760341d, igual que la verificacion (CA2). El QR sigue en su lugar.
+Pendiente de un entorno con PostgreSQL: repetir el paso 4 en pgAdmin, si el grupo lo exige.
+
+Imagenes (docs/evidencias):
+- HU-2.8-verificacion-valida-real.png: verificacion valida con la huella (paso 7, tras el reinicio).
+- HU-2.8-verificacion-no-coincide-real.png: estado "No coincide con la emision" (paso 5); tomada con Edge sin ventana (headless) contra la aplicacion en ejecucion, tras el cambio del paso 4. No muestra la pestana Red (F12): ese resultado (409) esta descrito en el paso 6.
+- HU-2.8-credencial-real.pdf y HU-2.8-credencial-real.png: credencial descargada de la aplicacion (paso 8).

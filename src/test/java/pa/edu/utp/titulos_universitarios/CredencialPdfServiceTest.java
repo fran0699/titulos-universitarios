@@ -53,7 +53,6 @@ class CredencialPdfServiceTest {
             assertTrue(texto.contains("Fecha de emisión: 21 de octubre de 2026"));
             assertTrue(texto.contains("ID-CREDENCIAL-123"));
             assertTrue(texto.contains("No constituye una firma electrónica certificada."));
-            assertFalse(texto.contains("SHA-256"));
             assertTrue(texto.contains("Verifique este título en http://localhost:8080/verificar"));
             assertTrue(texto.contains("o escaneando el código QR"));
             assertTrue(texto.contains("Escanee para verificar"));
@@ -146,6 +145,33 @@ class CredencialPdfServiceTest {
         titulo.setIdentificador(" ");
 
         assertThrows(IllegalArgumentException.class, () -> servicio.generar(titulo));
+    }
+
+    @Test
+    void imprimeLaHuellaEnOchoGruposDeOchoConSuEtiqueta() throws Exception {
+        Titulo titulo = tituloAprobado();
+        String huella = HuellaIntegridad.calcular(titulo);
+        titulo.setHuellaIntegridad(huella);
+
+        try (var documento = Loader.loadPDF(servicio.generar(titulo))) {
+            String texto = new PDFTextStripper().getText(documento);
+
+            assertTrue(texto.contains("Huella de integridad (SHA-256)"));
+            assertTrue(texto.contains(HuellaIntegridad.formatear(huella)));
+            assertTrue(HuellaIntegridad.formatear(huella).matches("([0-9a-f]{8} ){7}[0-9a-f]{8}"));
+        }
+    }
+
+    @Test
+    void laHuellaNoSeSolapaConElQrNiConOtrosTextosYElQrSigueLegible() throws Exception {
+        Titulo titulo = tituloAprobado();
+        titulo.setHuellaIntegridad(HuellaIntegridad.calcular(titulo));
+        byte[] pdf = servicio.generar(titulo);
+
+        try (PDDocument documento = Loader.loadPDF(pdf)) {
+            assertNoSeSolapanTextosNiQr(documento);
+        }
+        assertEquals("http://localhost:8080/verificar/ID-CREDENCIAL-123", decodificarQr(pdf));
     }
 
     @Test

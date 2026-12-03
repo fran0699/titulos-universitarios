@@ -128,9 +128,14 @@ public class VerificacionService {
         Optional<ResultadoVerificacion> resultado = buscarAprobado(codigo)
                 .filter(VerificacionService::tieneDatosParaVerificar)
                 .map(this::aResultado);
-        // T-4.12.1 (HU-4.12): cada consulta cuenta como valida o no encontrada.
+        // T-4.12.1 (HU-4.12): cada consulta cuenta como valida, no encontrada o
+        // (HU-2.8) no coincide, esta ultima sin sumar hojas.
         // Aqui se cuentan la pagina publica y la API, que usan este mismo metodo.
-        indicadorEcologico.registrarVerificacion(resultado.isPresent());
+        if (resultado.isPresent() && !resultado.get().coincide()) {
+            indicadorEcologico.registrarVerificacionNoCoincide();
+        } else {
+            indicadorEcologico.registrarVerificacion(resultado.isPresent());
+        }
         return resultado;
     }
 
@@ -151,6 +156,18 @@ public class VerificacionService {
         LocalDate emision = titulo.getFechaRevision().toLocalDate();
         ZonedDateTime consulta = ZonedDateTime.now(reloj).withZoneSameInstant(PANAMA);
 
+        // T-2.8.3 (HU-2.8): se recalcula la huella con los datos actuales y se
+        // compara con la guardada al aprobar. Un titulo aprobado antes de HU-2.8
+        // que aun no la tenga (la recibe al iniciar la aplicacion) no se compara.
+        String actual = HuellaIntegridad.calcular(titulo);
+        String guardada = titulo.getHuellaIntegridad();
+        if (guardada != null && !guardada.equals(actual)) {
+            return ResultadoVerificacion.noCoincide(
+                    titulo.getIdentificador(),
+                    consulta.format(FECHA_HORA_ES),
+                    consulta.format(FECHA_HORA_EN));
+        }
+
         return new ResultadoVerificacion(
                 titulo.getNombreGraduado(),
                 graduado.getTipoDocumento().getEtiqueta(),
@@ -164,6 +181,8 @@ public class VerificacionService {
                 consulta.format(FECHA_HORA_EN),
                 emision.toString(),
                 consulta.truncatedTo(ChronoUnit.SECONDS)
-                        .format(DateTimeFormatter.ISO_OFFSET_DATE_TIME));
+                        .format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                HuellaIntegridad.formatear(guardada != null ? guardada : actual),
+                true);
     }
 }
