@@ -37,7 +37,7 @@ Los criterios de aceptación son el acuerdo de qué significa «terminado» para
 | [HU-4.5](HU-4.5.md) | Páginas de error propias | Completo (Sprint 8) |
 | [HU-4.6](HU-4.6.md) | Modo demostración y usuarios iniciales | Pendiente |
 | [HU-4.8](HU-4.8.md) | Pruebas de acceso por rol y cabeceras | Pendiente |
-| [HU-4.9](HU-4.9.md) | CSP sin estilos en línea | Pendiente |
+| [HU-4.9](HU-4.9.md) | CSP sin estilos en línea | Completado |
 
 Todas las historias pendientes tienen su archivo. Las completadas antes del Sprint 5 no tienen archivo propio: su redacción está en el Product Backlog. Se agregan aquí cuando se vuelvan a tocar.
 

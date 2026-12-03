@@ -119,7 +119,7 @@ Las pruebas usan `src/test/resources/application-test.properties`: H2 en memoria
 |---|---|---|
 | HSTS | Nikto lo marca ausente porque la aplicación corre con HTTP; la cabecera solo se envía con HTTPS | Verificar cuando haya HTTPS |
 | Páginas de error | Se ve la página genérica de Spring Boot (Whitelabel), sin detalles técnicos | HU-4.5 |
-| Estilos en línea | La CSP permite `style-src 'unsafe-inline'` porque la página de inicio de sesión de Spring los usa, y `pendientes.html` tiene 2 | HU-1.5 y HU-4.9 |
+| Estilos en línea | La CSP establece `style-src 'self'`, sin permitir `'unsafe-inline'`. Se eliminaron los estilos en línea de `pendientes.html` y `detalle.html`, trasladándolos a `titulos.css`. Se incorporaron pruebas automatizadas para prevenir estilos y scripts en línea en las plantillas HTML. | HU-1.5 y HU-4.9 |
 | Pruebas de acceso por rol | Hay pruebas con MockMvc para la credencial, la auditoría, la verificación pública y el inicio de sesión; faltan las de todas las rutas y las cabeceras | HU-4.8 |
 | Hash de integridad | La credencial y la verificación pública todavía no lo muestran | HU-2.8 |
 | Error de los filtros de auditoría | `AuditoriaController` decide bajo qué campo mostrar el error buscando en el texto del mensaje. Conviene que la excepción diga el campo, como `TituloValidationException` en el registro | Sin historia; recomendado |

@@ -1,6 +1,6 @@
 # HU-4.9 · Política de seguridad de contenido sin estilos en línea
 
-**Dueño: por asignar · Técnica · Seguridad · Prioridad Baja · 2 pts · Sprint por planificar**
+**Dueño: Marleni Barría · Técnica · Seguridad · Prioridad Baja · 2 pts · Sprint por planificar**
 
 ## Redacción
 
@@ -56,9 +56,9 @@
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-4.9.1 | CSP nueva en las dos cadenas y clase en lugar de los estilos en línea de la bandeja (CA1 a CA4). | — | — |
-| T-4.9.2 | Prueba que recorre las plantillas (CA5), pruebas de la cabecera y evidencia: capturas de la consola sin errores en cada pantalla y la cabecera en las herramientas del navegador (CA6). Actualizar la fila «Estilos en línea» de arquitectura y seguridad. | — | — |
+| T-4.9.1 | CSP nueva en las dos cadenas y clase en lugar de los estilos en línea de la bandeja (CA1 a CA4). | Marleni Barría | — |
+| T-4.9.2 | Prueba que recorre las plantillas (CA5), pruebas de la cabecera y evidencia: capturas de la consola sin errores en cada pantalla y la cabecera en las herramientas del navegador (CA6). Actualizar la fila «Estilos en línea» de arquitectura y seguridad. | Marleni Barría | — |
 
 ## Estado
 
-Pendiente.
+Completado.

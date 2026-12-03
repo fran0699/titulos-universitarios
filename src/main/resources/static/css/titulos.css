@@ -730,3 +730,23 @@ table td:last-child {
     box-sizing: border-box;
     margin: 0;
 }
+
+/* T-4.9.1 (HU-4.9): estilos de la pantalla de detalle */
+.detalle-margen-superior {
+    margin-top: 20px;
+}
+
+/* T-4.9.1 (HU-4.9): acciones de la bandeja de revisión */
+.acciones-pendientes {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.formulario-accion-pendiente {
+    margin: 0;
+    display: inline-flex;
+}
