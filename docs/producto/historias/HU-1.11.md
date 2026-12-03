@@ -1,6 +1,6 @@
 # HU-1.11 · Catálogo oficial de programas
 
-**Dueño: por asignar · Funcional · Precisión · Prioridad Alta · 5 pts · Sprint por planificar**
+**Dueño: Aldo Bovell · Funcional · Precisión · Prioridad Alta · 5 pts · Sprint 10**
 
 ## Redacción
 
@@ -56,15 +56,16 @@
 ## Dependencias
 
 - Ninguna historia pendiente.
-- Comparte el registro de títulos (P3) con [HU-2.6](HU-2.6.md), que agrega el enlace al título duplicado. Para la planificación: al mismo responsable o en sprints distintos.
+- Comparte el registro de títulos (P3) con [HU-2.6](HU-2.6.md), ya en main, que agregó el enlace al título duplicado.
+- Comparte el registro de títulos (`TituloService` y `TituloRepository`) con [HU-3.2](HU-3.2.md): HU-1.11 agrega la validación del programa y HU-3.2 cambia la consulta de duplicados, cada una en su propio método. Es un archivo compartido, no una dependencia: quien fusione después trae main.
 
 ## Tareas
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-1.11.1 | Archivo del catálogo con todos los programas, según las reglas de arriba. Subirlo temprano en un PR propio, para que el revisor tenga tiempo de compararlo. | — | — |
-| T-1.11.2 | Tabla `programas`, carga al iniciar y validación del programa al registrar (CA2, CA4 a CA6). Pruebas. | — | — |
-| T-1.11.3 | Campo «Programa» con sugerencias en P3 (CA3). Pruebas con MockMvc, evidencia (captura de las sugerencias y del error) y la fila de P3 en la tabla de estado de la guía. | — | — |
+| T-1.11.1 | Archivo del catálogo con todos los programas, según las reglas de arriba. Subirlo temprano en un PR propio, para que el revisor tenga tiempo de compararlo. | Aldo Bovell | — |
+| T-1.11.2 | Tabla `programas`, carga al iniciar y validación del programa al registrar (CA2, CA4 a CA6). Pruebas. | Aldo Bovell | — |
+| T-1.11.3 | Campo «Programa» con sugerencias en P3 (CA3). Pruebas con MockMvc, evidencia (captura de las sugerencias y del error) y la fila de P3 en la tabla de estado de la guía. | Aldo Bovell | — |
 
 ## Estado
 

@@ -53,21 +53,23 @@
 |---|---|
 | Las bases de datos locales rechazan los estados y acciones nuevos por sus restricciones CHECK (pasa con todo enum guardado como texto). | CA8: entrada en «Cambios manuales» y «Acción requerida para el equipo» en el PR. |
 | Revocar por error. | Página de confirmación con motivo (HU-2.7), auditoría y CA3. |
-| [HU-2.8](HU-2.8.md) también cambia los estados de la verificación pública. | Para la planificación: al mismo responsable o en sprints distintos. |
+| [HU-2.8](HU-2.8.md) (ya en main) también decide lo que muestra la verificación pública. | Regla de negocio: primero el estado, después la huella. |
 | Cambiar la regla de duplicados permite registrar dos veces lo mismo. | CA7 solo deja fuera los rechazados, revocados y sustituidos; pruebas con cada estado. |
 
 ## Dependencias
 
-- Necesita el detalle de [HU-2.6](HU-2.6.md) (donde van los botones) y la página de confirmación de [HU-2.7](HU-2.7.md). Para la planificación: después de las dos, o al mismo responsable.
-- Comparte la verificación pública con [HU-2.8](HU-2.8.md) (ver Riesgos).
+- Necesita el detalle de [HU-2.6](HU-2.6.md) (donde van los botones) y la página de confirmación de [HU-2.7](HU-2.7.md), ya en main.
+- Comparte la verificación pública y `VerificacionService` con [HU-2.8](HU-2.8.md) y [HU-3.5](HU-3.5.md), ya en main (ver Riesgos).
+- **Acuerdo entre [HU-3.2](HU-3.2.md) y [HU-4.8](HU-4.8.md)** (planificación del Sprint 10): HU-3.2 agrega sus rutas a la tabla «Rutas y acceso» de [arquitectura y seguridad](../../tecnico/arquitectura-y-seguridad.md#rutas-y-acceso). Si HU-3.2 entra a main antes que HU-4.8, la dueña de HU-4.8 incluye esas rutas en su prueba al traer main; si entra después, la dueña de HU-3.2 agrega sus casos a la prueba de HU-4.8.
+- Comparte el registro de títulos (`TituloService` y `TituloRepository`) con [HU-1.11](HU-1.11.md): HU-3.2 cambia la consulta de duplicados y HU-1.11 agrega la validación del programa, cada una en su propio método. Comparte `SecurityConfig` con [HU-4.9](HU-4.9.md). Son archivos compartidos, no dependencias: quien fusione después trae main.
 
 ## Tareas
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-3.2.1 | Revocar y sustituir en el servicio: estados, campos del cambio, acciones de auditoría y regla de duplicados; entrada en «Cambios manuales» (CA2 a CA4, CA7 y CA8). Pruebas. | — | — |
-| T-3.2.2 | Botones en el detalle y página de confirmación con motivo (CA1). Pruebas con MockMvc. | — | — |
-| T-3.2.3 | Estados revocado y sustituido en la verificación pública y credencial no descargable (CA5 y CA6). Pruebas y evidencia (capturas del detalle y de la verificación en los dos estados). | — | — |
+| T-3.2.1 | Revocar y sustituir en el servicio: estados, campos del cambio, acciones de auditoría y regla de duplicados; entrada en «Cambios manuales» (CA2 a CA4, CA7 y CA8). Pruebas. | Maria Gonzalez | — |
+| T-3.2.2 | Botones en el detalle y página de confirmación con motivo (CA1). Pruebas con MockMvc. | Maria Gonzalez | — |
+| T-3.2.3 | Estados revocado y sustituido en la verificación pública y credencial no descargable (CA5 y CA6). Pruebas y evidencia (capturas del detalle y de la verificación en los dos estados). | Maria Gonzalez | — |
 
 ## Estado
 
