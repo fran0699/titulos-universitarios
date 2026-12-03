@@ -103,4 +103,4 @@ Ubicación: `docs/evidencias/HU-4.6/`
 
 ## Estado
 
-Completada.
+Completo (S9). PR #58. Evidencias: las 9 capturas de la sección «Evidencias».

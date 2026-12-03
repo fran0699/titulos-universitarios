@@ -14,12 +14,46 @@ Un resumen por sprint: qué se completó, cómo se midió y qué se aprendió. S
 | 6 | 29/10/2026 | HU-2.5, HU-3.1, HU-3.4 y HU-4.11 | 12 | 155 | 2 | 5 (#31 a #35) |
 | 7 | 16/11/2026 | — (transferencia al equipo nuevo) | 0 | 156 | — | 3 (#39 a #41) |
 | 8 | 24/11/2026 | HU-2.7, HU-1.8, HU-1.5 y HU-4.5 | 9 | 205 | 2 | 8 (#42 a #49) |
+| 9 | 03/12/2026 | HU-4.12, HU-3.5, HU-2.8, HU-4.6 y HU-2.6 | 14 | 264 | 2 | 6 (#53, #54, #55, #58, #60 y #61) |
 
-- **Pts** son los puntos completados en el sprint (la velocidad). Suman 82, cuatro más que los 78 completados del [Product Backlog](../producto/product-backlog.md): HU-4.2 (Nikto, 2 pts) se contó en el Sprint 1 y en el Sprint 3, y en el Sprint 4 se retiró del backlog al pasar a ser una actividad fija del cierre.
-- **Nikto:** desde el Sprint 3 se usa siempre la versión 2.6.1, para que los hallazgos se puedan comparar. Las cifras del Sprint 1 y del Sprint 2 sirven solo como referencia. En el Sprint 7 no se escaneó: el único cambio de código fue el del PR #40. En el Sprint 8 se escaneó de nuevo, con los mismos 2 hallazgos del Sprint 6.
+- **Pts** son los puntos completados en el sprint (la velocidad). Suman 96, cuatro más que los 92 completados del [Product Backlog](../producto/product-backlog.md): HU-4.2 (Nikto, 2 pts) se contó en el Sprint 1 y en el Sprint 3, y en el Sprint 4 se retiró del backlog al pasar a ser una actividad fija del cierre.
+- **Nikto:** desde el Sprint 3 se usa siempre la versión 2.6.1, para que los hallazgos se puedan comparar. Las cifras del Sprint 1 y del Sprint 2 sirven solo como referencia. En el Sprint 7 no se escaneó: el único cambio de código fue el del PR #40. En los sprints 8 y 9 se escaneó de nuevo, con los mismos 2 hallazgos del Sprint 6.
 - En la Sprint Review del Sprint 2 se reestructuró el backlog en épicas, historias y tareas. Los commits más antiguos usan los identificadores anteriores (PB-01 a PB-11).
 
-**Avance del Product Backlog:** 30 de 97 pts al cierre del Sprint 3; 44 de 97 en el Sprint 4; 57 de 98 en el Sprint 5 (58 %); 69 de 98 en el Sprint 6 (70 %); 69 de 102 en el Sprint 7 (68 %); 78 de 102 en el Sprint 8 (76 %). El total subió a 98 con HU-4.11 y a 102 con la reestimación del refinamiento del Sprint 7.
+**Avance del Product Backlog:** 30 de 97 pts al cierre del Sprint 3; 44 de 97 en el Sprint 4; 57 de 98 en el Sprint 5 (58 %); 69 de 98 en el Sprint 6 (70 %); 69 de 102 en el Sprint 7 (68 %); 78 de 102 en el Sprint 8 (76 %); 92 de 107 en el Sprint 9 (86 %). El total subió a 98 con HU-4.11, a 102 con la reestimación del refinamiento del Sprint 7 y a 107 con las 2 innovaciones.
+
+## Sprint 9 · 26 de noviembre al 3 de diciembre de 2026
+
+**Objetivo:** construir las 2 innovaciones (la verificación para otros sistemas y el indicador de papel evitado) y lo que más se ve en la entrega del producto: la huella de integridad, el modo demostración y el detalle del título. Una historia por integrante, sin que ninguna espere a otra.
+
+**Resultado:** objetivo cumplido, con 14 de 14 pts. Las cinco historias entraron a main con sus pruebas y su evidencia. HU-2.8 cumplió los dos acuerdos que tenía con HU-3.5 y HU-4.12: la API devuelve la huella y responde 409 cuando no coincide, y el contador registra esas verificaciones como `no_coincide`.
+
+| Responsable | Historia | PR |
+|---|---|---|
+| Francisco Lata | HU-4.12 · Indicador de papel evitado (2) | #54 |
+| Aldo Bovell | HU-3.5 · Verificación para otros sistemas (3) | #60 |
+| Maria Gonzalez | HU-2.8 · Huella de integridad (3) | #55 |
+| Marleni Barria | HU-4.6 · Modo demostración y usuarios iniciales (3) | #58 |
+| Carolina Rodriguez | HU-2.6 · Detalle del título (3) | #61 |
+
+La planificación entró en el PR de documentación #53.
+
+**Mediciones:**
+
+- 264 pruebas en verde (205 heredadas y 59 nuevas: 13 de HU-4.12, 12 de HU-3.5, 24 de HU-2.8, 8 de HU-4.6 y 2 de HU-2.6) y 35 de 35 criterios de aceptación.
+- Verificación sobre `c95e128` con el flujo de la entrega: registrar un título, abrir su detalle, aprobarlo desde ahí, descargar la credencial con la huella, verificarla en la página pública y en la API, y ver las hojas evitadas en Prometheus.
+- Nikto 2.6.1 sobre `c95e128`: 8 350 peticiones, 0 errores y 2 hallazgos, los mismos de los sprints 6 y 8. La API pública, el detalle y el modo demostración no agregaron hallazgos ([informe](../evidencias/sprint-9-nikto.txt)).
+- Indicador de papel evitado: con 2 descargas de la credencial, 1 verificación válida y 1 código inventado, sumó 4 hojas (2 × 1 + 1 × 2), como indica la historia ([evidencia](../evidencias/HU-4.12-papel-evitado.txt)).
+- Código: 10 619 líneas (8 228 de código efectivo) entre producción y pruebas, 962 más de producción y 1 214 más de pruebas que al cierre del Sprint 8. Las pruebas pasaron de 0,78 a 0,88 líneas por cada línea de producción.
+
+**Pendientes técnicos que dejó el sprint:**
+
+- En `SecurityConfig` quedó repetida la regla pública de `/verificar/**`; no tiene efecto y se puede borrar.
+- La API quita los espacios de la huella sin comprobar que exista. Hoy no falla, porque los datos de emisión son obligatorios al registrar.
+
+**Lecciones**
+
+- Los acuerdos escritos en las historias permitieron que tres historias cambiaran `VerificacionService` en el mismo sprint sin esperarse: quien fusionó después trajo main y aplicó lo acordado.
 
 ## Sprint 8 · 17 al 24 de noviembre de 2026
 
@@ -156,9 +190,8 @@ La planificación entró en el PR de documentación #31.
 
 ## Próximos sprints (plan tentativo)
 
-Se reajusta en cada planificación. Quedan 29 pts (el total es 107: 102 tras la reestimación del refinamiento del Sprint 7 más los 5 pts de las 2 innovaciones). Todas las historias pendientes están refinadas en [`historias/`](../producto/historias/README.md). El reparto sigue la regla de independencia ([cómo trabajamos](../proceso/como-trabajamos.md)): nadie espera a que otro termine.
+Se reajusta en cada planificación. Quedan 15 pts (el total es 107: 102 tras la reestimación del refinamiento del Sprint 7 más los 5 pts de las 2 innovaciones). Todas las historias pendientes están refinadas en [`historias/`](../producto/historias/README.md). El reparto sigue la regla de independencia ([cómo trabajamos](../proceso/como-trabajamos.md)): nadie espera a que otro termine.
 
 | Sprint | Propuesta | Notas |
 |---|---|---|
-| 9 | HU-4.6 (3, Marleni Barria), HU-2.6 (3, Carolina Rodriguez), HU-2.8 (3, Maria Gonzalez), HU-3.5 (3, Aldo Bovell) y HU-4.12 (2, Francisco Lata): 14 pts | Las 2 innovaciones y lo que más se ve en la entrega del producto; ninguna historia espera a otra. HU-2.8 tiene acuerdos con HU-3.5 y con HU-4.12 (escritos en las tres historias). Conviene subir temprano T-2.8.1 y T-4.6.1; cuando HU-4.6 entre a main, cada uno agrega `SPRING_PROFILES_ACTIVE=demo` en IntelliJ. Revisión: Carolina revisa a Marleni, Maria a Carolina, Aldo a Maria, Francisco a Aldo y Marleni a Francisco. Al cierre, Marleni ejecuta Nikto y el Product Owner hace la verificación completa sobre main |
-| 10 | HU-3.2 (5), HU-1.11 (5), HU-4.8 (3) y HU-4.9 (2), en ese orden de prioridad, y la entrega del producto | Se confirma al planificar el Sprint 10, según el tiempo que quede antes de la entrega. Quien termine su historia del Sprint 9 antes puede adelantar una, con el acuerdo del equipo (se registra como «agregada»), si lo que necesita ya está en main: HU-3.2 necesita HU-2.6 y HU-2.8; HU-1.11, HU-2.6. HU-4.9 va al final porque cambia cómo el navegador aplica los estilos de todas las pantallas. Lo que no esté fusionado antes de la verificación final queda fuera, sin nada a medias en main |
+| 10 | HU-3.2 (5), HU-1.11 (5), HU-4.8 (3) y HU-4.9 (2), en ese orden de prioridad, y la entrega del producto | Se confirma al planificar el Sprint 10, según el tiempo que quede antes de la entrega. HU-3.2 y HU-1.11 ya no esperan a nadie: HU-2.6 y HU-2.8 están en main. HU-4.9 va al final porque cambia cómo el navegador aplica los estilos de todas las pantallas. Lo que no esté fusionado antes de la verificación final queda fuera, sin nada a medias en main |

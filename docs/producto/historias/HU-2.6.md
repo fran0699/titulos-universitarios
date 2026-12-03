@@ -81,4 +81,4 @@ Los dos primeros siguen en la guía como diseño objetivo y se anotan en su tabl
 
 ## Estado
 
-Pendiente.
+Completo (S9). PR #61. Evidencias: [detalle de un título pendiente](../../evidencias/HU-2.6-detalle-pendiente.png) y [detalle después de aprobar, con el historial](../../evidencias/HU-2.6-detalle-aprobado.png).

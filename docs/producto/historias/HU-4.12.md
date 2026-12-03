@@ -43,4 +43,4 @@ Se descargan credenciales y se verifican títulos; en Prometheus se consulta `ti
 
 ## Estado
 
-Pendiente.
+Completo (S9). PR #54. Evidencias: [contadores antes y después](../../evidencias/HU-4.12-papel-evitado.txt) y [consulta en Prometheus](../../evidencias/HU-4.12-prometheus.png).
