@@ -1,13 +1,13 @@
 # Product Backlog
 
-**Actualizado:** 03/12/2026 (cierre del Sprint 9). **Total:** 107 pts, 92 completados (86 %). Durante el sprint, cada historia cambia su estado en su propio Pull Request; los totales (encabezado, épicas y resumen) se actualizan una sola vez al cierre, para que los Pull Requests del sprint no choquen entre sí ([cómo trabajamos](../proceso/como-trabajamos.md#qué-documentación-actualiza-cada-pull-request)).
+**Actualizado:** 04/12/2026 (cierre del Sprint 10). **Total:** 107 pts, 107 completados (100 %). Durante el sprint, cada historia cambia su estado en su propio Pull Request; los totales (encabezado, épicas y resumen) se actualizan una sola vez al cierre, para que los Pull Requests del sprint no choquen entre sí ([cómo trabajamos](../proceso/como-trabajamos.md#qué-documentación-actualiza-cada-pull-request)).
 
 Estructura: Product Backlog → épicas (EP-0X) → historias de usuario (HU-X.Y) → tareas (T-X.Y.Z). Cada historia es la unidad asignable, tiene un dueño y cabe en un sprint; los puntos y la prioridad se asignan a la historia, y el peso de una épica es la suma de sus historias. Tipos: Funcional, Técnica, Investigación y Entorno. Cada historia se asocia a al menos uno de los tres requisitos del cliente ([visión y MVP](vision-y-mvp.md)): Precisión, Seguridad o Verificabilidad internacional.
 
 Las historias que ya tienen criterios de aceptación detallados enlazan a su archivo en [`historias/`](historias/). El estado «Completo (Sn)» indica el sprint en que se terminó.
 
 
-## EP-01 · Registro y validación de títulos — 37 pts (32 completados)
+## EP-01 · Registro y validación de títulos — 37 pts (37 completados)
 
 | ID | Tipo | Historia de usuario | Pilar | Prioridad | Pts | Estado |
 |---|---|---|---|---|---|---|
@@ -36,17 +36,17 @@ Las historias que ya tienen criterios de aceptación detallados enlazan a su arc
 | [HU-2.7](historias/HU-2.7.md) | Funcional | Como aprobador, quiero confirmar en una página aparte antes de rechazar un título, para no rechazar uno por error, porque el rechazo no se puede deshacer. | Precisión | Media | 1 | Completo (S8) |
 | [HU-2.8](historias/HU-2.8.md) | Funcional | Como verificador (un empleador u otra institución), quiero que la credencial y la verificación pública muestren la misma huella de integridad, y que la verificación me avise si los datos del título cambiaron después de emitir la credencial, para confiar en que lo que tengo en la mano corresponde al registro oficial. | Precisión / Verificabilidad internacional | Alta | 3 | Completo (S9) |
 
-## EP-03 · Verificación pública y ciclo de vida del título — 19 pts (14 completados)
+## EP-03 · Verificación pública y ciclo de vida del título — 19 pts (19 completados)
 
 | ID | Tipo | Historia de usuario | Pilar | Prioridad | Pts | Estado |
 |---|---|---|---|---|---|---|
 | [HU-3.1](historias/HU-3.1.md) | Funcional | Como empleador, institución o el propio graduado, quiero consultar un título con su código de verificación, escribiéndolo o desde el QR de la credencial, sin iniciar sesión, para comprobar que es auténtico y válido. | Verificabilidad internacional | Alta | 5 | Completo (S6) |
-| [HU-3.2](historias/HU-3.2.md) | Funcional | Como aprobador, quiero revocar un título emitido, o marcarlo como sustituido por otro corregido, indicando el motivo, para que la verificación pública muestre su estado real. | Verificabilidad internacional | Media | 5 | Pendiente |
+| [HU-3.2](historias/HU-3.2.md) | Funcional | Como aprobador, quiero revocar un título emitido, o marcarlo como sustituido por otro corregido, indicando el motivo, para que la verificación pública muestre su estado real. | Verificabilidad internacional | Media | 5 | Completo (S10) |
 | [HU-3.3](historias/HU-3.3.md) | Técnica | Como institución, necesito que cada registro, aprobación y rechazo de un título quede en un registro de auditoría que no se pueda modificar, con quién lo hizo y cuándo, para rastrear cualquier cambio en un título. | Seguridad | Alta (antes Media) | 3 | Completo (S5) |
 | [HU-3.4](historias/HU-3.4.md) | Funcional | Como aprobador, quiero consultar el registro de auditoría filtrando por fechas, acción y usuario, para rastrear quién registró, aprobó o rechazó cada título y cuándo. | Seguridad | Alta (antes Media) | 3 | Completo (S6) |
 | [HU-3.5](historias/HU-3.5.md) | Funcional | Como sistema de otra institución o empresa (por ejemplo, de contratación o admisión), quiero consultar un título con su código de verificación en una dirección que responda en un formato que mi sistema pueda leer, para verificar títulos de forma automática sin abrir la página. | Verificabilidad internacional | Alta | 3 | Completo (S9) |
 
-## EP-04 · Calidad, seguridad y operación — 26 pts (21 completados)
+## EP-04 · Calidad, seguridad y operación — 26 pts (26 completados)
 
 | ID | Tipo | Historia de usuario | Pilar | Prioridad | Pts | Estado |
 |---|---|---|---|---|---|---|
@@ -57,23 +57,23 @@ Las historias que ya tienen criterios de aceptación detallados enlazan a su arc
 | [HU-4.5](historias/HU-4.5.md) | Técnica | Como institución, necesito páginas de error propias (403, 404 y 500) que no muestren detalles técnicos del servidor. | Seguridad | Media | 2 | Completo (S8) |
 | [HU-4.6](historias/HU-4.6.md) | Entorno | Como equipo, queremos un modo demostración, apagado por defecto, con usuarios de prueba y botones que llenen el acceso de cada rol, y que fuera de ese modo los usuarios iniciales se creen con datos de variables de entorno, para presentar la aplicación con rapidez sin dejar credenciales de prueba en la versión oficial. | Seguridad | Alta | 3 | Completo (S9) |
 | [HU-4.7](historias/HU-4.7.md) | Técnica | Como institución, necesito que el servidor valide y normalice cada campo del formulario de registro y que la base de datos lo respalde con restricciones, para no guardar títulos con datos inválidos, duplicados o manipulados. | Seguridad / Precisión | Alta | 3 | Completo (S5) |
-| [HU-4.8](historias/HU-4.8.md) | Técnica | Como equipo, queremos pruebas de integración con MockMvc de las reglas por rol y de las cabeceras de seguridad, para detectar automáticamente si un cambio abre un acceso indebido. | Seguridad | Media | 3 | Pendiente |
-| [HU-4.9](historias/HU-4.9.md) | Técnica | Como institución, necesito una política de seguridad de contenido (CSP) que no permita estilos en línea, para reducir el riesgo de inyección de código. | Seguridad | Baja | 2 | Pendiente |
+| [HU-4.8](historias/HU-4.8.md) | Técnica | Como equipo, queremos pruebas de integración con MockMvc de las reglas por rol y de las cabeceras de seguridad, para detectar automáticamente si un cambio abre un acceso indebido. | Seguridad | Media | 3 | Completo (S10) |
+| [HU-4.9](historias/HU-4.9.md) | Técnica | Como institución, necesito una política de seguridad de contenido (CSP) que no permita estilos en línea, para reducir el riesgo de inyección de código. | Seguridad | Baja | 2 | Completo (S10) |
 | [HU-4.10](historias/HU-4.10.md) | Técnica | Como institución, necesito que las métricas solo las lea un usuario técnico de Prometheus, sin acceso a las pantallas, y que HTTP Basic solo funcione en `/actuator/**`, para que una contraseña filtrada de Prometheus no permita registrar ni aprobar títulos. | Seguridad | Alta | 2 | Completo (S5) |
 | [HU-4.11](historias/HU-4.11.md) | Técnica | Como usuario del sistema, quiero que al iniciar sesión la aplicación me lleve a una pantalla válida aunque el navegador haya pedido archivos automáticos, para no ver un error 404 después de entrar. | Seguridad | Alta | 1 | Completo (S6) |
 | [HU-4.12](historias/HU-4.12.md) | Técnica | Como institución, quiero que el sistema cuente las credenciales emitidas y las verificaciones en línea y calcule las hojas de papel que se evitaron, visible en Prometheus, para medir el impacto ambiental del sistema. | Verificabilidad internacional | Alta | 2 | Completo (S9) |
 
-**Total del Product Backlog: 107 pts (98 del Sprint 6 + 4 de la reestimación del Sprint 7 + 5 de las 2 innovaciones) — completados 92 pts (86 %).**
+**Total del Product Backlog: 107 pts (98 del Sprint 6 + 4 de la reestimación del Sprint 7 + 5 de las 2 innovaciones) — completados 107 pts (100 %).**
 
 ## Resumen por épica
 
 | Épica | Pts | Completados |
 |---|---|---|
-| EP-01 · Registro y validación de títulos | 37 | 32 |
+| EP-01 · Registro y validación de títulos | 37 | 37 |
 | EP-02 · Aprobación y emisión de la credencial | 25 | 25 |
-| EP-03 · Verificación pública y ciclo de vida del título | 19 | 14 |
-| EP-04 · Calidad, seguridad y operación | 26 | 21 |
-| **Total** | **107** | **92 (86 %)** |
+| EP-03 · Verificación pública y ciclo de vida del título | 19 | 19 |
+| EP-04 · Calidad, seguridad y operación | 26 | 26 |
+| **Total** | **107** | **107 (100 %)** |
 
 ## Cobertura de los tres requisitos del cliente
 
@@ -85,6 +85,7 @@ Ningún pilar queda sin al menos una historia asociada.
 
 ## Cambios recientes
 
+- **Sprint 10 (cierre):** HU-3.2, HU-1.11, HU-4.8 y HU-4.9 completas (15 pts). Las 4 épicas quedan completas y el Product Backlog termina en 107 de 107 pts.
 - **Sprint 9 (cierre):** HU-4.12, HU-3.5, HU-2.8, HU-4.6 y HU-2.6 completas (14 pts), entre ellas las 2 innovaciones; EP-02 queda completa. El backlog queda en 92 de 107 pts; quedan 15, de HU-3.2, HU-1.11, HU-4.8 y HU-4.9.
 
 - **Innovaciones (25/11/2026):** se agregan HU-3.5 (verificación para otros sistemas, 3 pts) y HU-4.12 (indicador de papel evitado, 2 pts), las 2 innovaciones elegidas por el equipo. El total sube de 102 a 107 pts; quedan 29 por completar.

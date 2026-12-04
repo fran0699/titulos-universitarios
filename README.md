@@ -12,21 +12,23 @@ Más detalle en [visión y MVP](docs/producto/vision-y-mvp.md).
 
 ## Estado
 
-**Cierre del Sprint 9 (03/12/2026): las 2 innovaciones, la huella de integridad, el detalle del título y el modo demostración.** 92 de 107 pts del backlog (86 %), 264 pruebas en verde y 2 hallazgos de Nikto en el último escaneo (los mismos de los sprints 6 y 8).
+**Cierre del Sprint 10 (03/12/2026): Product Backlog completo.** 107 de 107 pts (100 %), 438 pruebas en verde y 2 hallazgos de Nikto en el último escaneo (los mismos de los sprints 6, 8 y 9).
 
-| Funciona hoy | Lo que sigue (Sprint 10) |
-|---|---|
-| Página de inicio de sesión propia y cierre de sesión por rol, sin error 404 aunque el navegador pida archivos automáticos | Revocar o sustituir un título, con confirmación (HU-3.2) |
-| Modo demostración con botones de acceso rápido; fuera de él, los usuarios iniciales se crean con variables de entorno | Catálogo oficial de programas (HU-1.11) |
-| Registro del graduado (por cédula o pasaporte) y de su título, validado en el servidor y en la base de datos | Pruebas de acceso de todas las rutas (HU-4.8) y CSP sin estilos en línea (HU-4.9) |
-| Lista de títulos con búsqueda, filtro por estado y paginación, y detalle de cada título con su historial | |
-| Bandeja de revisión: aprobar o rechazar (con una página de confirmación antes de rechazar), con identificador único al aprobar | |
-| Credencial PDF con un código QR que abre su verificación pública y la huella de integridad del título | |
-| Verificación pública bilingüe, sin iniciar sesión, con el documento enmascarado y un aviso si los datos cambiaron después de emitir la credencial | |
-| Verificación para otros sistemas: `GET /api/verificar/{código}` responde en JSON | |
-| Registro de auditoría que no se puede modificar, y su consulta con filtros para el aprobador | |
-| Páginas de error propias (403, 404 y 500), sin detalles técnicos | |
-| Métricas para Prometheus con un usuario técnico, incluido el indicador de papel evitado | |
+| Funciona hoy |
+|---|
+| Página de inicio de sesión propia y cierre de sesión por rol, sin error 404 aunque el navegador pida archivos automáticos |
+| Modo demostración con botones de acceso rápido; fuera de él, los usuarios iniciales se crean con variables de entorno |
+| Registro del graduado (por cédula o pasaporte) y de su título, validado en el servidor y en la base de datos, con el programa elegido del catálogo oficial de la universidad |
+| Lista de títulos con búsqueda, filtro por estado y paginación, y detalle de cada título con su historial |
+| Bandeja de revisión: aprobar o rechazar (con una página de confirmación antes de rechazar), con identificador único al aprobar |
+| Revocar o sustituir un título aprobado, con confirmación y motivo obligatorio |
+| Credencial PDF con un código QR que abre su verificación pública y la huella de integridad del título |
+| Verificación pública bilingüe, sin iniciar sesión, con el documento enmascarado, un aviso si los datos cambiaron después de emitir la credencial y los estados revocado y sustituido |
+| Verificación para otros sistemas: `GET /api/verificar/{código}` responde en JSON |
+| Registro de auditoría que no se puede modificar, y su consulta con filtros para el aprobador |
+| Páginas de error propias (403, 404 y 500), sin detalles técnicos |
+| Política de seguridad de contenido sin estilos ni scripts en línea, y pruebas automáticas del acceso de cada rol a cada ruta |
+| Métricas para Prometheus con un usuario técnico, incluido el indicador de papel evitado |
 
 ## Stack
 

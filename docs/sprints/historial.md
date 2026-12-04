@@ -15,12 +15,41 @@ Un resumen por sprint: qué se completó, cómo se midió y qué se aprendió. S
 | 7 | 16/11/2026 | — (transferencia al equipo nuevo) | 0 | 156 | — | 3 (#39 a #41) |
 | 8 | 24/11/2026 | HU-2.7, HU-1.8, HU-1.5 y HU-4.5 | 9 | 205 | 2 | 8 (#42 a #49) |
 | 9 | 03/12/2026 | HU-4.12, HU-3.5, HU-2.8, HU-4.6 y HU-2.6 | 14 | 264 | 2 | 6 (#53, #54, #55, #58, #60 y #61) |
+| 10 | 03/12/2026 | HU-3.2, HU-1.11, HU-4.8 y HU-4.9 | 15 | 438 | 2 | 6 (#64 a #69) |
 
-- **Pts** son los puntos completados en el sprint (la velocidad). Suman 96, cuatro más que los 92 completados del [Product Backlog](../producto/product-backlog.md): HU-4.2 (Nikto, 2 pts) se contó en el Sprint 1 y en el Sprint 3, y en el Sprint 4 se retiró del backlog al pasar a ser una actividad fija del cierre.
-- **Nikto:** desde el Sprint 3 se usa siempre la versión 2.6.1, para que los hallazgos se puedan comparar. Las cifras del Sprint 1 y del Sprint 2 sirven solo como referencia. En el Sprint 7 no se escaneó: el único cambio de código fue el del PR #40. En los sprints 8 y 9 se escaneó de nuevo, con los mismos 2 hallazgos del Sprint 6.
+- **Pts** son los puntos completados en el sprint (la velocidad). Suman 111, cuatro más que los 107 completados del [Product Backlog](../producto/product-backlog.md): HU-4.2 (Nikto, 2 pts) se contó en el Sprint 1 y en el Sprint 3, y en el Sprint 4 se retiró del backlog al pasar a ser una actividad fija del cierre.
+- **Nikto:** desde el Sprint 3 se usa siempre la versión 2.6.1, para que los hallazgos se puedan comparar. Las cifras del Sprint 1 y del Sprint 2 sirven solo como referencia. En el Sprint 7 no se escaneó: el único cambio de código fue el del PR #40. En los sprints 8, 9 y 10 se escaneó de nuevo, con los mismos 2 hallazgos del Sprint 6.
 - En la Sprint Review del Sprint 2 se reestructuró el backlog en épicas, historias y tareas. Los commits más antiguos usan los identificadores anteriores (PB-01 a PB-11).
 
-**Avance del Product Backlog:** 30 de 97 pts al cierre del Sprint 3; 44 de 97 en el Sprint 4; 57 de 98 en el Sprint 5 (58 %); 69 de 98 en el Sprint 6 (70 %); 69 de 102 en el Sprint 7 (68 %); 78 de 102 en el Sprint 8 (76 %); 92 de 107 en el Sprint 9 (86 %). El total subió a 98 con HU-4.11, a 102 con la reestimación del refinamiento del Sprint 7 y a 107 con las 2 innovaciones.
+**Avance del Product Backlog:** 30 de 97 pts al cierre del Sprint 3; 44 de 97 en el Sprint 4; 57 de 98 en el Sprint 5 (58 %); 69 de 98 en el Sprint 6 (70 %); 69 de 102 en el Sprint 7 (68 %); 78 de 102 en el Sprint 8 (76 %); 92 de 107 en el Sprint 9 (86 %); 107 de 107 en el Sprint 10 (100 %). El total subió a 98 con HU-4.11, a 102 con la reestimación del refinamiento del Sprint 7 y a 107 con las 2 innovaciones.
+
+## Sprint 10 · 3 de diciembre de 2026
+
+**Objetivo:** completar las 4 historias que quedaban en el Product Backlog y entregar el producto verificado. Una historia por responsable, sin que ninguna espere a otra, con hora límite para fusionar a las 4:00 p. m.: lo que no estuviera en main a esa hora quedaba fuera, sin nada a medias.
+
+**Resultado:** objetivo cumplido, con 15 de 15 pts: las 4 historias entraron a main antes de la hora límite y el Product Backlog quedó completo (107 de 107 pts). Los acuerdos escritos en la planificación se cumplieron: HU-4.8 incluyó las rutas de revocar y sustituir de HU-3.2, que entró antes, y HU-4.9 dejó en la prueba de HU-4.8 el valor nuevo de la CSP.
+
+| Responsable | Historia | PR |
+|---|---|---|
+| Maria Gonzalez | HU-3.2 · Revocar o sustituir un título (5) | #64 |
+| Aldo Bovell | HU-1.11 · Catálogo oficial de programas (5) | #66 y #67 |
+| Carolina Rodriguez | HU-4.8 · Pruebas de acceso por rol y cabeceras (3) | #68 |
+| Francisco Lata | HU-4.9 · CSP sin estilos en línea (2) | #69 |
+
+La planificación entró en el PR de documentación #65.
+
+**Mediciones:**
+
+- 438 pruebas en verde (264 heredadas y 174 nuevas: 29 de HU-3.2, 21 de HU-1.11, 121 de HU-4.8 y 3 de HU-4.9) y 26 de 26 criterios de aceptación.
+- Verificación sobre `84e952c`, con la base de datos creada desde cero y la consola del navegador abierta: registrar un título eligiendo el programa del catálogo, aprobarlo, descargar la credencial, verificarla en la página pública y en la API, cambiar un dato en la base («No coincide con la emisión»), revocarlo («Revocado · Revoked») y consultar la auditoría. Sin errores de CSP.
+- Nikto 2.6.1 sobre `84e952c`: 8 350 peticiones, 0 errores y 2 hallazgos, los mismos de los sprints 6, 8 y 9 ([informe](../evidencias/sprint-10-nikto.txt)).
+- Tiempos con Prometheus, de promedio: verificación 44 ms, API 99 ms, auditoría 140 ms y credencial PDF 682 ms, todos por debajo de las metas; el recorrido evitó 11 hojas de papel ([detalle](../evidencias/sprint-10-rendimiento.txt)).
+- Código: 13 003 líneas (10 063 de código efectivo) entre producción y pruebas, 918 más de producción y 1 466 más de pruebas que al cierre del Sprint 9. Las pruebas pasaron de 0,88 a 0,98 líneas de código efectivo por cada línea de producción.
+
+**Lecciones**
+
+- Una hora límite fija, con la regla de no dejar nada a medias en main, permitió cerrar el backlog sin arriesgar la entrega: cada historia entró solo completa y con CircleCI en verde.
+- Los acuerdos escritos en la planificación (las rutas nuevas y el valor de la CSP) hicieron que el orden de las fusiones no importara: quien fusionó después trajo main y aplicó lo acordado.
 
 ## Sprint 9 · 26 de noviembre al 3 de diciembre de 2026
 
@@ -188,10 +217,6 @@ La planificación entró en el PR de documentación #31.
 - Ejecutar Nikto siempre con la versión 2.6.1 y anotar el commit.
 - Usar `HU-`/`T-` en commits y evidencias.
 
-## Próximos sprints (plan tentativo)
+## Cierre del proyecto
 
-Se reajusta en cada planificación. Quedan 15 pts (el total es 107: 102 tras la reestimación del refinamiento del Sprint 7 más los 5 pts de las 2 innovaciones). Todas las historias pendientes están refinadas en [`historias/`](../producto/historias/README.md). El reparto sigue la regla de independencia ([cómo trabajamos](../proceso/como-trabajamos.md)): nadie espera a que otro termine.
-
-| Sprint | Propuesta | Notas |
-|---|---|---|
-| 10 | HU-3.2 (5, Maria Gonzalez), HU-1.11 (5, Aldo Bovell), HU-4.8 (3, Carolina Rodriguez) y HU-4.9 (2, Marleni Barria): 15 pts, y la entrega del producto | Una historia por integrante; ninguna espera a otra. El Product Owner prepara la entrega y hace el cierre. Acuerdos escritos en las historias: HU-3.2 y HU-4.8 (rutas nuevas en la prueba de acceso) y HU-4.8 y HU-4.9 (valor de la CSP); los aplica quien fusione después. En la planificación, HU-4.9 ajustó CA4 (tres estilos en línea, no dos). El catálogo de HU-1.11 sube temprano en un PR propio; HU-4.9 va al final por prioridad. Revisión: Aldo revisa a Maria, Carolina a Aldo, Marleni a Carolina y Maria a Marleni. Hora límite para fusionar: 3 de diciembre a las 4:00 p. m.; lo que no esté fusionado queda fuera, sin nada a medias en main. Al cierre, el Product Owner ejecuta Nikto y hace la verificación completa sobre main |
+El Product Backlog quedó completo en el Sprint 10: 107 de 107 pts, con las 4 épicas terminadas. No quedan historias ni sprints planificados.
