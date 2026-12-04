@@ -1,6 +1,6 @@
 # HU-4.9 · Política de seguridad de contenido sin estilos en línea
 
-**Dueño: Marleni Barria · Técnica · Seguridad · Prioridad Baja · 2 pts · Sprint 10**
+**Dueño: Francisco Lata · Técnica · Seguridad · Prioridad Baja · 2 pts · Sprint 10**
 
 ## Redacción
 
@@ -50,15 +50,15 @@
 
 - Necesitaba la página de inicio de sesión propia ([HU-1.5](HU-1.5.md)), en main desde el Sprint 8.
 - Comparte la bandeja de revisión y el detalle con [HU-2.6](HU-2.6.md) y [HU-2.7](HU-2.7.md), y `SecurityConfig` con [HU-3.2](HU-3.2.md): archivos compartidos, no dependencias; quien fusione después trae main.
-- **Acuerdo entre [HU-4.8](HU-4.8.md) y [HU-4.9](HU-4.9.md)** (planificación del Sprint 10): la prueba de las cabeceras de HU-4.8 (CA4) compara la CSP con el valor que tenga main. Si HU-4.9 entra después, su dueña deja en esa prueba el valor nuevo; si entra antes, HU-4.8 prueba ese valor.
+- **Acuerdo entre [HU-4.8](HU-4.8.md) y [HU-4.9](HU-4.9.md)** (planificación del Sprint 10): la prueba de las cabeceras de HU-4.8 (CA4) compara la CSP con el valor que tenga main. Si HU-4.9 entra después, su dueño deja en esa prueba el valor nuevo; si entra antes, HU-4.8 prueba ese valor.
 
 ## Tareas
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-4.9.1 | CSP nueva en las dos cadenas y clases en lugar de los estilos en línea de la bandeja y del detalle (CA1 a CA4). | Marleni Barria | — |
-| T-4.9.2 | Prueba que recorre las plantillas (CA5), pruebas de la cabecera y evidencia: capturas de la consola sin errores en cada pantalla y la cabecera en las herramientas del navegador (CA6). Actualizar la fila «Estilos en línea» de arquitectura y seguridad. | Marleni Barria | — |
+| T-4.9.1 | CSP nueva en las dos cadenas y clases en lugar de los estilos en línea de la bandeja y del detalle (CA1 a CA4). | Francisco Lata | #69 |
+| T-4.9.2 | Prueba que recorre las plantillas (CA5), pruebas de la cabecera y evidencia: capturas de la consola sin errores en cada pantalla y la cabecera en las herramientas del navegador (CA6). Actualizar la fila «Estilos en línea» de arquitectura y seguridad. | Francisco Lata | #69 |
 
 ## Estado
 
-Pendiente.
+Completo (S10). PR #69. Evidencias: consola del navegador sin errores de CSP en el [inicio de sesión](../../evidencias/HU-4.9-consola-login.png), la [bandeja de revisión](../../evidencias/HU-4.9-consola-bandeja.png) y el [detalle del título](../../evidencias/HU-4.9-consola-detalle.png).

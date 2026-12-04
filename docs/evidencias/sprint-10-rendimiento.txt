@@ -1,0 +1,36 @@
+Cierre del Sprint 10 · tiempos de respuesta y papel evitado con Prometheus
+=========================================================================
+
+Fecha: 03/12/2026
+Versión medida: main, commit 84e952c
+Equipo: laptop con Windows, PostgreSQL local y Prometheus en Docker Desktop
+Consultas: docs/prometheus.md, secciones «Tiempo de respuesta por ruta» e
+«Indicador de papel evitado (HU-4.12)»
+
+Cómo se generaron las peticiones
+--------------------------------
+Base de datos creada desde cero y aplicación con el perfil demo. Recorrido de
+la verificación de cierre: registrar un título eligiendo el programa del
+catálogo, aprobarlo, descargar la credencial PDF, verificarla en la página
+pública y en la API, cambiar el nombre del graduado en la base de datos
+(«No coincide con la emisión»), revocar el título («Revocado») y consultar la
+auditoría. La aplicación no se reinició entre las peticiones y la medición.
+
+Tiempo promedio por ruta (ms)
+-----------------------------
+
+Ruta                       Estado   Promedio   Meta
+/verificar/{codigo}        200      44,3       menos de 1 s
+/verificar/{codigo}        409      18,2       menos de 1 s
+/verificar/{codigo}        410      18,1       menos de 1 s
+/api/verificar/{codigo}    200      99,4       menos de 1 s
+/auditoria                 200      139,9      —
+/titulos/{id}/credencial   200      682,2      menos de 2 s
+
+Todas las rutas con meta quedan por debajo de ella. La credencial es la más
+lenta porque genera el PDF y el código QR en cada descarga.
+
+Papel evitado
+-------------
+titulos_papel_evitado_hojas_total = 11 hojas al terminar el recorrido
+(1 hoja por credencial descargada y 2 por cada verificación válida).

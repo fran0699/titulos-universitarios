@@ -67,10 +67,10 @@
 
 | Tarea | Qué se hace | Responsable | PR |
 |---|---|---|---|
-| T-3.2.1 | Revocar y sustituir en el servicio: estados, campos del cambio, acciones de auditoría y regla de duplicados; entrada en «Cambios manuales» (CA2 a CA4, CA7 y CA8). Pruebas. | Maria Gonzalez | — |
-| T-3.2.2 | Botones en el detalle y página de confirmación con motivo (CA1). Pruebas con MockMvc. | Maria Gonzalez | — |
-| T-3.2.3 | Estados revocado y sustituido en la verificación pública y credencial no descargable (CA5 y CA6). Pruebas y evidencia (capturas del detalle y de la verificación en los dos estados). | Maria Gonzalez | — |
+| T-3.2.1 | Revocar y sustituir en el servicio: estados, campos del cambio, acciones de auditoría y regla de duplicados; entrada en «Cambios manuales» (CA2 a CA4, CA7 y CA8). Pruebas. | Maria Gonzalez | #64 |
+| T-3.2.2 | Botones en el detalle y página de confirmación con motivo (CA1). Pruebas con MockMvc. | Maria Gonzalez | #64 |
+| T-3.2.3 | Estados revocado y sustituido en la verificación pública y credencial no descargable (CA5 y CA6). Pruebas y evidencia (capturas del detalle y de la verificación en los dos estados). | Maria Gonzalez | #64 |
 
 ## Estado
 
-En revisión (S10). PR #64. Evidencias: [detalle aprobado con los botones](../../evidencias/HU-3.2-detalle-aprobado-con-botones.png), [confirmación con motivo](../../evidencias/HU-3.2-confirmar-revocacion.png), [error de motivo](../../evidencias/HU-3.2-confirmar-error-motivo.png), [detalle revocado](../../evidencias/HU-3.2-detalle-revocado.png), [detalle sustituido](../../evidencias/HU-3.2-detalle-sustituido.png), [verificación de un revocado](../../evidencias/HU-3.2-verificacion-revocado.png) y [verificación de un sustituido](../../evidencias/HU-3.2-verificacion-sustituido.png).
+Completo (S10). PR #64. Evidencias: [detalle aprobado con los botones](../../evidencias/HU-3.2-detalle-aprobado-con-botones.png), [confirmación con motivo](../../evidencias/HU-3.2-confirmar-revocacion.png), [error de motivo](../../evidencias/HU-3.2-confirmar-error-motivo.png), [detalle revocado](../../evidencias/HU-3.2-detalle-revocado.png), [detalle sustituido](../../evidencias/HU-3.2-detalle-sustituido.png), [verificación de un revocado](../../evidencias/HU-3.2-verificacion-revocado.png) y [verificación de un sustituido](../../evidencias/HU-3.2-verificacion-sustituido.png).

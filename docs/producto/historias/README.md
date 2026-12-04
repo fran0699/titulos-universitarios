@@ -29,15 +29,15 @@ Los criterios de aceptación son el acuerdo de qué significa «terminado» para
 | [HU-4.12](HU-4.12.md) | Indicador de papel evitado | Completo (Sprint 9) |
 | [HU-1.5](HU-1.5.md) | Página de inicio de sesión propia | Completo (Sprint 8) |
 | [HU-1.8](HU-1.8.md) | Búsqueda y paginación de títulos | Completo (Sprint 8) |
-| [HU-1.11](HU-1.11.md) | Catálogo oficial de programas | Pendiente |
+| [HU-1.11](HU-1.11.md) | Catálogo oficial de programas | Completo (Sprint 10) |
 | [HU-2.6](HU-2.6.md) | Detalle del título | Completo (Sprint 9) |
 | [HU-2.7](HU-2.7.md) | Página de confirmación antes de rechazar | Completo (Sprint 8) |
 | [HU-2.8](HU-2.8.md) | Huella de integridad | Completo (Sprint 9) |
-| [HU-3.2](HU-3.2.md) | Revocar o sustituir un título | Pendiente |
+| [HU-3.2](HU-3.2.md) | Revocar o sustituir un título | Completo (Sprint 10) |
 | [HU-4.5](HU-4.5.md) | Páginas de error propias | Completo (Sprint 8) |
 | [HU-4.6](HU-4.6.md) | Modo demostración y usuarios iniciales | Completo (Sprint 9) |
-| [HU-4.8](HU-4.8.md) | Pruebas de acceso por rol y cabeceras | Pendiente |
-| [HU-4.9](HU-4.9.md) | CSP sin estilos en línea | Pendiente |
+| [HU-4.8](HU-4.8.md) | Pruebas de acceso por rol y cabeceras | Completo (Sprint 10) |
+| [HU-4.9](HU-4.9.md) | CSP sin estilos en línea | Completo (Sprint 10) |
 
 Todas las historias pendientes tienen su archivo. Las completadas antes del Sprint 5 no tienen archivo propio: su redacción está en el Product Backlog. Se agregan aquí cuando se vuelvan a tocar.
 

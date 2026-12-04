@@ -42,7 +42,7 @@ Se definió en la planificación del Sprint 5 (20/10/2026) como la cadena mínim
 | Saber quién hizo qué | HU-3.3 (registro) y HU-3.4 (consulta) | Completo |
 | Seguridad transversal | HU-4.3, HU-4.10 y HU-4.11 | Completo |
 
-El MVP se completó al cierre del **Sprint 6** (29/10/2026). Sus métricas de calidad, seguridad, trazabilidad y operación están en el [historial de sprints](../sprints/historial.md).
+El MVP se completó al cierre del **Sprint 6** (29/10/2026). Las historias postergadas se completaron después, y el Product Backlog quedó completo en el **Sprint 10** (03/12/2026). Sus métricas de calidad, seguridad, trazabilidad y operación están en el [historial de sprints](../sprints/historial.md).
 
 ## Decisiones de alcance
 
